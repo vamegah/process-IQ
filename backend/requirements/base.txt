@@ -14,8 +14,11 @@ psycopg==3.3.10
 psycopg-binary==3.3.10
 
 # Background work and cache
-celery==5.7.0
+# The [redis] extra installs what kombu's Redis transport imports (packaging). Without it the worker
+# fails with "No module named 'packaging'". packaging is pinned to the version kombu 5.7 requires.
+celery[redis]==5.7.0
 redis==8.2.1
+packaging==26.3
 
 # ADR-002: token authentication
 djangorestframework-simplejwt==5.5.1
