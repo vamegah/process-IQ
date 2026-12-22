@@ -74,6 +74,7 @@ INSTALLED_APPS = [
     "drf_spectacular",
     "apps.accounts",
     "apps.organizations",
+    "apps.audit_logs",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
