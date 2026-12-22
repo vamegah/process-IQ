@@ -5,6 +5,7 @@ from django.urls import path
 from rest_framework import exceptions, serializers
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from config.common.idempotency import IdempotentCreateMixin
@@ -82,6 +83,16 @@ class IdempotentCreateView(IdempotentCreateMixin, _CreateBase, APIView):
         return self.create(request)
 
 
+class ThrottledView(APIView):
+    authentication_classes = []
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "login"
+
+    def post(self, request):
+        return Response({"ok": True})
+
+
 def plain_crash(request):
     raise RuntimeError("secret internal detail")
 
@@ -90,6 +101,7 @@ handler500 = "config.common.error_views.server_error"
 
 urlpatterns = [
     path("plain-crash/", plain_crash),
+    path("throttled/", ThrottledView.as_view()),
     path("ok/", OkView.as_view()),
     path("validation/", ValidationView.as_view()),
     path("protected/", ProtectedView.as_view()),
