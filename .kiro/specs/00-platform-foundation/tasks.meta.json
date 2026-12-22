@@ -177,6 +177,18 @@
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1797978739815
       }
+    ],
+    "9.1 Implement login, refresh and logout": [
+      {
+        "executionId": "15fc205d-8642-4086-8bef-2dad6d5d5c9a",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797979612844
+      },
+      {
+        "executionId": "15fc205d-8642-4086-8bef-2dad6d5d5c9a",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797980337841
+      }
     ]
   }
 }

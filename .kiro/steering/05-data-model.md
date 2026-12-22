@@ -32,6 +32,8 @@ unless it is a pure lookup/join table.
   `kaizen_suggestions`
 - Governance: `users`, `roles`, `user_site_roles`, `knowledge_documents`,
   `knowledge_chunks`, `approval_requests`, `audit_logs`
+- Token blacklist (simplejwt token blacklist, ADR-002):
+  `token_blacklist_outstandingtoken`, `token_blacklist_blacklistedtoken`
 - Data management (spec 01): `product_families`, `downtime_records`,
   `capacity_input_records`, `imports`, `import_row_errors`, `lineage_records`,
   `unit_definitions`, `data_sources`, `data_source_mappings`,

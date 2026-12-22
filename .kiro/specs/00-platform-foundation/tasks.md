@@ -99,7 +99,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - _Requirements: 7.4, 7.5, 7.6_
 
 - [ ] 9. Authentication and user endpoints
-- [ ] 9.1 Implement login, refresh and logout
+- [x] 9.1 Implement login, refresh and logout
   - Add the simplejwt blacklist app (ADR-002); list its two tables in `05-data-model.md` (R-06)
   - `POST /auth/login/` by email and password, with the `login` throttle; identical 401 `invalid_credentials` body for unknown email, wrong password, inactive account and a disabled local IdP
   - `POST /auth/refresh/` (401 `invalid_refresh_token` when expired, invalid or blacklisted) and `POST /auth/logout/` (blacklists the refresh token)
