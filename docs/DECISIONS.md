@@ -153,4 +153,4 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 Items noticed during work that are not in any task (R-10). Add them here instead of implementing them.
 
-_(empty)_
+- **BL-001 Database-level append-only protection for `audit_logs`** (noticed in task 8.1, PR #15). The ORM blocks updates and deletes, but raw SQL with the application's database role could still change rows. Before production, add a PostgreSQL trigger that rejects `UPDATE` and `DELETE` on `audit_logs`, or revoke those privileges from the application role. Proposed home: spec 06 security baseline (Requirement 11). Needs a migration and a test that raw `UPDATE`/`DELETE` fail.
