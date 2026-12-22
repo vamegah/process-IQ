@@ -55,11 +55,11 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/config/settings.py`, `backend/config/settings_test.py`, `backend/config/common/tests/**`, `.env.example`
   - _Requirements: 1.9, 10.6, 10.8_
 
-- [x] 4. Checkpoint
+- [ ] 4. Checkpoint
   - Run `python manage.py check`, `python manage.py makemigrations --check --dry-run` and `python -m pytest -q`; ask the user if anything is unclear before continuing
 
-- [ ] 5. Accounts: User and Role models
-- [ ] 5.1 Create the custom User model and Role model
+- [x] 5. Accounts: User and Role models
+- [x] 5.1 Create the custom User model and Role model
   - Before starting: ask the user to approve resetting the dev Postgres volume with `docker compose down -v`, because the dev database already has Django's default user table
   - `User` with email as the unique login field, `full_name`, `is_active`; set `AUTH_USER_MODEL = "accounts.User"` before the first migration
   - `Role` with a data migration that creates the twelve ERD roles

@@ -72,7 +72,10 @@ INSTALLED_APPS = [
     "django_filters",
     "corsheaders",
     "drf_spectacular",
+    "apps.accounts",
 ]
+
+AUTH_USER_MODEL = "accounts.User"
 
 MIDDLEWARE = [
     # First, so every response (including errors from later middleware) gets X-Request-ID (Requirement 10.3).
