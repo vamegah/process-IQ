@@ -7,6 +7,8 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from config.common.idempotency import IdempotentCreateMixin
+
 
 class _NameSerializer(serializers.Serializer):
     name = serializers.CharField(max_length=10)
@@ -61,6 +63,25 @@ class CrashView(APIView):
         raise RuntimeError("secret internal detail")
 
 
+IDEMPOTENT_RECORDS = []  # test-only in-memory "table"; tests clear it
+
+
+class _CreateBase:
+    def create(self, request, *args, **kwargs):
+        if request.data.get("fail"):
+            raise exceptions.ValidationError({"name": ["bad"]})
+        IDEMPOTENT_RECORDS.append(request.data.get("name"))
+        return Response({"id": len(IDEMPOTENT_RECORDS), "name": request.data.get("name")}, status=201)
+
+
+class IdempotentCreateView(IdempotentCreateMixin, _CreateBase, APIView):
+    authentication_classes = []
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        return self.create(request)
+
+
 def plain_crash(request):
     raise RuntimeError("secret internal detail")
 
@@ -75,4 +96,5 @@ urlpatterns = [
     path("forbidden/", ForbiddenView.as_view()),
     path("not-found/", DjangoNotFoundView.as_view()),
     path("crash/", CrashView.as_view()),
+    path("idempotent-create/", IdempotentCreateView.as_view()),
 ]
