@@ -1,7 +1,13 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 
-from .models import Role, User
+from .models import Role, User, UserSiteRole
+
+
+@admin.register(UserSiteRole)
+class UserSiteRoleAdmin(admin.ModelAdmin):
+    list_display = ("user", "site", "role")
+    list_filter = ("site", "role")
 
 
 @admin.register(User)

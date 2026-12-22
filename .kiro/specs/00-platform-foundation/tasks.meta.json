@@ -127,6 +127,18 @@
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1797976661030
       }
+    ],
+    "7.1 Create UserSiteRole and the site scope helpers": [
+      {
+        "executionId": "0e425355-b419-4268-bc34-86e0e6d6f9f8",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797977001856
+      },
+      {
+        "executionId": "0e425355-b419-4268-bc34-86e0e6d6f9f8",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797977372010
+      }
     ]
   }
 }

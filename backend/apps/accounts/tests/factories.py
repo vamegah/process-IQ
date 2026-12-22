@@ -6,6 +6,12 @@ from apps.accounts.models import User
 _counter = itertools.count(1)
 
 
+def make_user_site_role(user, site, role_name):
+    from apps.accounts.models import Role, UserSiteRole
+
+    return UserSiteRole.objects.create(user=user, site=site, role=Role.objects.get(name=role_name))
+
+
 def random_password():
     return secrets.token_urlsafe(16)
 

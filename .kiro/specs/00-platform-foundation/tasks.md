@@ -76,7 +76,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
 
 - [ ] 7. Accounts: site roles and permissions
-- [ ] 7.1 Create UserSiteRole and the site scope helpers
+- [x] 7.1 Create UserSiteRole and the site scope helpers
   - `UserSiteRole` (user, site, role), unique per triple
   - `apps/accounts/scoping.py`: `accessible_site_ids(user)` and `roles_at_site(user, site)`
   - Files: `backend/apps/accounts/**`
