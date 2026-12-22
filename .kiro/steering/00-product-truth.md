@@ -46,6 +46,17 @@ IN SCOPE, by spec:
 - **06** Approval requests and matrices, separation of duties, delegation, SLA, governance gates, AI use-case registry, model release gate, security baseline
 - **07** Configuration: pilot programs, feature flags, SSO, retention, KPI baselines and success criteria, integration roadmap, bundles, health, decisions panel
 
+Added by ERD v1.1 (ADR-010):
+- **03** also: product-mix settings, labor skill modeling, scenario templates, capacity plan freeze
+- **04** also: lesson reuse at investigation start, summary and knowledge drafts, hash-verifiable investigation timeline
+- **05** also: 8-Step and A3 workflows, pattern detection, corrective-action drafts, shift visibility, effectiveness classification, bottleneck-to-project, knowledge gaps, voice capture, procedure change impact
+- **06** also: engineering change proposals, seven new approval action types
+- **08** Process control and quality intelligence: recipes, signal ingestion (summaries, no live streams), multivariate and recipe-aware monitoring, anomalies, control plans, MSA health, disposition suggestions, `/process-monitoring`
+- **09** Golden profiles (proposed limits only), replication bundles, site-transfer readiness gate, virtual trials, `/golden-profiles`, `/transfers`
+- **10** Customer quality and governance — all Phase 4
+
+Specified but Phase 4 (do not build until an ADR opens Phase 4): edge data contracts, process knowledge graph, ML defect classification, virtual metrology, cleanliness analytics, customer views and evidence packs, multi-site capacity pooling, autoencoder models.
+
 OUT OF SCOPE for v1.0 (reject any task touching these):
 - Autonomous control of equipment; write-back to PLC, SCADA or any external system
 - Live MES / ERP / QMS / CMMS / IoT / planning integrations (Phase 4)
@@ -79,7 +90,7 @@ If a proposed feature serves none of these, it is out of scope. Say so.
 ## Canonical glossary (use these exact names; see docs/GLOSSARY.md)
 | Concept | Canonical name | Do NOT call it |
 |---|---|---|
-| A DMAIC effort | `Investigation` | Case, Ticket, Issue |
+| A problem-solving effort (DMAIC, 8-Step or A3; ADR-010) | `Investigation` | Case, Ticket, Issue |
 | A single AI output item | `Finding` | Result, Insight, Output |
 | A suspected cause | `RootCause` (validation_status) | Root cause (unqualified) |
 | A tracked fix | `CorrectiveAction` | Fix, Remediation, Task |
@@ -96,9 +107,17 @@ If a proposed feature serves none of these, it is out of scope. Say so.
 | A first-deployment scope | `PilotProgram` | Trial |
 | A registered origin of data | `DataSource` | Connector (as a model name) |
 | A required review | `GovernanceGate` | Checkpoint |
+| An abnormal condition from an approved model | `AnomalyEvent` | Alert (as a model name) |
+| A monitored-metric plan | `ControlPlan` | Monitoring plan |
+| Proposed best-run targets and limits | `GoldenProfile` | Golden batch (as a model name) |
+| A move of a product or process between sites | `SiteTransfer` | Migration |
+| A controlled change to validated settings | `EngineeringChangeProposal` | Change request |
+| A model estimate of a quality value | `VMPrediction` | Measurement |
+| A customer audit bundle | `EvidencePack` | Report |
 
 ## Build order (non-negotiable — see 02-anti-drift-rules.md R-07)
 00 platform foundation → 01 manufacturing data → 02 analytics engine → 03 capacity intelligence
-→ 04 AI investigation → 05 quality, risk and improvement → 06 approvals and governance → 07 configuration.
+→ 04 AI investigation → 05 quality, risk and improvement → 06 approvals and governance → 07 configuration
+→ 08 process control and quality intelligence → 09 golden profiles and transfers → 10 customer quality and governance.
 
 **Do not build agents before the data foundation and analytics engine exist.** If asked to, refuse and reference this file.

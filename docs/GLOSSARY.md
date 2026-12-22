@@ -8,7 +8,7 @@ Sources: the canonical glossary in `.kiro/steering/00-product-truth.md` and the 
 
 | Concept | Canonical name | Do NOT call it |
 |---|---|---|
-| A DMAIC effort | `Investigation` | Case, Ticket, Issue |
+| A problem-solving effort (DMAIC, 8-Step or A3; ADR-010) | `Investigation` | Case, Ticket, Issue |
 | A single AI output item | `Finding` | Result, Insight, Output |
 | A suspected cause | `RootCause` (validation_status) | Root cause (unqualified) |
 | A tracked fix | `CorrectiveAction` | Fix, Remediation, Task |
@@ -25,6 +25,13 @@ Sources: the canonical glossary in `.kiro/steering/00-product-truth.md` and the 
 | A first-deployment scope | `PilotProgram` | Trial |
 | A registered origin of data | `DataSource` | Connector (as a model name) |
 | A required review | `GovernanceGate` | Checkpoint |
+| An abnormal condition from an approved model | `AnomalyEvent` | Alert (as a model name) |
+| A monitored-metric plan | `ControlPlan` | Monitoring plan |
+| Proposed best-run targets and limits | `GoldenProfile` | Golden batch (as a model name) |
+| A move of a product or process between sites | `SiteTransfer` | Migration |
+| A controlled change to validated settings | `EngineeringChangeProposal` | Change request |
+| A model estimate of a quality value | `VMPrediction` | Measurement |
+| A customer audit bundle | `EvidencePack` | Report |
 
 Each spec's `requirements.md` glossary defines the terms that spec uses. Terms defined in an earlier spec are referenced, not redefined.
 

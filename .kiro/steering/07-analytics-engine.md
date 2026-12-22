@@ -24,6 +24,16 @@ This package is the **only** place statistics are computed (R-02).
 | `scenario_service.py` | Deterministic what-if recalculation through `capacity_service` (no random sampling) |
 | `kpi_test_service.py` | Two-sample t-test, two-proportion test, control-chart shift test for KPI change |
 
+| `multivariate_service.py` | PCA and PLS anomaly scoring, contributing-signal attribution, recipe-aware comparison (autoencoder: Phase 4) — spec 08 |
+| `msa_health_service.py` | Gage R&R drift, calibration status, measurement variation trends — spec 08 |
+| `virtual_metrology_service.py` | Prediction models, validation metrics, prediction confidence (Phase 4) — spec 08 |
+| `golden_profile_service.py` | Best-run identification, stability check, proposed centerlines and limits — spec 09 |
+| `pattern_detection_service.py` | Recurring issue, emerging risk and repeated root-cause detection with explanation — spec 05 |
+| `effectiveness_service.py` | Wraps `kpi_test_service`; classifies meaningful change, temporary fluctuation or inconclusive — spec 05 |
+
+Models trained with randomness store their seed, so retraining on the same data reproduces them (R-14).
+Golden profile limits are proposals; control limits always come from `spc_service` (ADR-010).
+
 Statistics not in this table need an ADR before they are built (R-17).
 
 ## Function contract (every service)

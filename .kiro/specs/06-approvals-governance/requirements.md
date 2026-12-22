@@ -166,3 +166,35 @@ Specs 01, 03, 04 and 05 create pending Approval_Requests. This spec routes and d
 6. THE ProcessIQ_Backend SHALL run scheduled database backups and a documented restore test whose result is recorded.
 7. THE Repository SHALL contain a security incident and AI incident response procedure.
 8. WHEN a dashboard page loads a normal dataset of one Site and one year of records, THE ProcessIQ_Frontend SHALL render it within the response time agreed in the design.
+
+<!-- ERD v1.1 additions (ADR-010). Requirements 12 and 13 extend this spec; Requirements 1 to 11 are unchanged.
+     ERD v1.1 coverage: FR-GOVX-07, FR-GOVX-08, FR-CFG-GOVX-04, FR-CFG-GOVX-06 (ECP routing default),
+     AC-GOVX-04, AC-58, and the new Action_Types from ADR-010 decision 7. -->
+
+### Requirement 12: Engineering change proposals
+
+**User Story:** As a Manufacturing Engineer, I want every change to validated parameters to go through an engineering change proposal, so that no validated setting changes without risk review and authorized approval.
+
+#### Acceptance Criteria
+
+1. THE ProcessIQ_Backend SHALL store each Engineering_Change_Proposal with title, description, affected parameters, risk assessment, status, requester, approver and implementation record.
+2. IF a proposed change touches validated process parameters, torque settings, pressure limits, welding parameters or work instructions, THEN THE ProcessIQ_Backend SHALL require it to be an Engineering_Change_Proposal.
+3. WHEN a User calls `POST /api/v1/engineering-change-proposals/{id}/approve/`, THE ProcessIQ_Backend SHALL create a pending Approval_Request of Action_Type `process_change` whose subject is the Engineering_Change_Proposal, routed by the Approval_Matrix.
+4. IF `POST /api/v1/engineering-change-proposals/{id}/implement/` is called before the Approval_Request is approved, THEN THE ProcessIQ_Backend SHALL reject it.
+5. IF an Agent_Identity or a User without the required Role at the Site records an implementation, THEN THE ProcessIQ_Backend SHALL reject it.
+6. WHEN an authorized User records an implementation, THE ProcessIQ_Backend SHALL store the implementing User and time and append an AuditLog row.
+7. THE ProcessIQ_Backend SHALL make the risk assessment fields configurable and SHALL route Engineering_Change_Proposals through the existing Approval_Matrix by default.
+8. THE Tool_Registry SHALL provide `create_engineering_change_proposal`, which creates the proposal in draft and SHALL NOT approve or implement it.
+9. THE ProcessIQ_Backend SHALL expose `GET, POST /api/v1/engineering-change-proposals/`.
+
+### Requirement 13: Additional action types
+
+**User Story:** As an Administrator, I want approval routing for the new controlled actions, so that every v1.1 approval follows the same rules.
+
+#### Acceptance Criteria
+
+1. THE ProcessIQ_Backend SHALL support the additional Action_Types `monitoring_model_approval`, `classification_model_approval`, `vm_model_approval`, `golden_profile_approval`, `transfer_apply`, `capacity_plan_freeze` and `evidence_pack_export`.
+2. WHEN the ProcessIQ_Backend is first deployed, THE ProcessIQ_Backend SHALL seed a default Approval_Rule for each additional Action_Type, marked `pending_uct_confirmation`.
+3. THE ProcessIQ_Backend SHALL apply separation of duties (Requirement 3) to every additional Action_Type.
+
+Additional glossary terms for Requirements 12 and 13: **Engineering_Change_Proposal** is a controlled proposal to change a validated parameter or work instruction, with its risk assessment, decided by an Approval_Request. **Tool_Registry** is defined in spec 04.

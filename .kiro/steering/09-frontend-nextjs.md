@@ -24,6 +24,12 @@ frontend/src/
 `/login` (public), `/dashboard`, `/ai-assistant`, `/production`, `/quality`,
 `/investigations`, `/analytics`, `/lean`, `/capacity`, `/risk`, `/audits`,
 `/improvements`, `/knowledge`, `/reports`, `/admin`, `/admin/configuration`.
+Added by ERD v1.1 (ADR-010): `/process-monitoring`, `/golden-profiles`,
+`/transfers`, `/customer-quality` (Phase 4), `/problem-solving`, `/knowledge/gaps`.
+`/analytics` also shows multivariate monitoring, VM predictions and MSA health;
+`/capacity` also shows pooling (Phase 4), product-mix capacity and plan freeze.
+VM predictions, virtual trial results and golden profile values are labeled as
+prediction, simulated or proposed; never style them like measured or approved values.
 
 `/capacity` holds its ten views (Overview, Production Capacity, Equipment
 Utilization, Labor & Shift Planning, Demand Forecasting, Bottleneck Analysis,

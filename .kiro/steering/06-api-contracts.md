@@ -94,6 +94,43 @@ Configuration (07): GET/POST `/config/pilot-programs/` · GET/PATCH `/config/pil
 · GET/POST `/config/data-contracts/` · GET `/config/integration-roadmap/blockers/`
 · POST `/config/bundles/export/` · POST `/config/bundles/import/` · GET `/config/health/`
 
+## Added by ERD v1.1 (ADR-010)
+Capacity (03): GET/POST `/capacity/pool-views/` · GET `/capacity/pool-views/{id}/entries/`
+· POST `/capacity/plans/{id}/freeze/` · GET/POST `/capacity/labor-skills/` · GET/POST `/capacity/scenario-templates/`
+
+Investigations and knowledge (04, 05): GET `/investigations/{id}/reuse-suggestions/`
+· POST `/investigations/{id}/drafts/` · POST `/investigations/{id}/drafts/{draft_id}/approve/`
+· GET `/investigations/{id}/timeline/` · GET/POST `/problem-solving/workflows/`
+· GET/POST `/problem-solving/workflows/{id}/steps/` · POST `/problem-solving/workflows/{id}/advance/`
+· GET `/improvements/patterns/` · POST `/improvements/patterns/{id}/link/`
+· GET `/improvements/shift-visibility/` · POST `/improvements/{id}/effectiveness/`
+· GET `/knowledge/gaps/` · POST `/knowledge/gaps/{id}/assign/` · POST `/knowledge/voice-capture/`
+· POST `/knowledge/voice-capture/{id}/confirm/` · GET `/knowledge/documents/{id}/change-impacts/`
+
+Approvals (06): GET/POST `/engineering-change-proposals/` · POST `/engineering-change-proposals/{id}/approve/`
+· POST `/engineering-change-proposals/{id}/implement/`
+
+Process control and quality (08): GET/POST `/process/monitoring/models/`
+· POST `/process/monitoring/models/{id}/approve/` · POST `/process/monitoring/signals/ingest/`
+· GET `/process/monitoring/anomalies/` · POST `/process/monitoring/anomalies/{id}/triage/`
+· GET/POST `/process/control-plans/` · GET/POST `/process/control-plans/{id}/items/`
+· GET/POST `/process/recipes/` · GET/POST `/process/edge-contracts/`
+· GET/POST `/quality/defect-classification/models/` · POST `/quality/defect-classification/models/{id}/approve/`
+· POST `/quality/defect-classification/predict/` · POST `/quality/defect-classification/results/{id}/review/`
+· GET/POST `/quality/virtual-metrology/models/` · POST `/quality/virtual-metrology/predict/`
+· GET `/quality/msa-health/` · GET `/quality/msa-health/{metric_id}/`
+· GET `/quality/nonconformances/{id}/disposition-suggestions/` · GET/POST `/quality/cleanliness-records/`
+
+Golden profiles and transfers (09): GET/POST `/golden-profiles/` · POST `/golden-profiles/{id}/approve/`
+· POST `/golden-profiles/{id}/bundles/` · GET/POST `/transfers/` · GET `/transfers/{id}/readiness/`
+· POST `/transfers/{id}/apply/` · POST `/process/virtual-trials/`
+
+Customer quality (10, Phase 4): GET/POST `/customer-quality/views/` · GET `/customer-quality/views/{id}/data/`
+· GET/POST `/customer-quality/evidence-packs/` · POST `/customer-quality/evidence-packs/{id}/approve/`
+· POST `/customer-quality/evidence-packs/{id}/generate/`
+
+Configuration groups 23.17 to 23.22 are served by the owning spec's endpoints and `/config/` patterns.
+
 No endpoint in this file may write to an external system.
 
 ## Standards

@@ -216,3 +216,50 @@ The design principle is: AI recommends, the Analytics_Engine calculates, evidenc
 1. WHEN an authorized User activates a Kill_Switch, THE ProcessIQ_Backend SHALL refuse every new AI call in its scope from the next request onward.
 2. WHEN a Kill_Switch is active, THE ProcessIQ_Backend SHALL stop in-scope runs at their next step and record status `stopped_by_kill_switch`.
 3. WHEN a Kill_Switch is activated or released, THE ProcessIQ_Backend SHALL append an AuditLog row.
+
+<!-- ERD v1.1 additions (ADR-010). Requirements 16 to 18 extend this spec; Requirements 1 to 15 are unchanged.
+     ERD v1.1 coverage: FR-KNWX-05, FR-KNWX-06, FR-CI-05 and FR-CI-06 (summary and knowledge-entry drafts),
+     FR-GOVX-05, FR-GOVX-06, FR-CFG-KNWX-03, FR-CFG-KNWX-07 (lesson reuse default), FR-CFG-CI-03,
+     FR-CFG-GOVX-05, AC-KNWX-03, AC-GOVX-03, AC-46 (drafts part), AC-50, AC-57.
+     Corrective-action drafts are completed in spec 05 Requirement 16. -->
+
+### Requirement 16: Lesson reuse at investigation start
+
+**User Story:** As a Manufacturing Engineer, I want similar past investigations and approved fixes shown when I open a new one, so that I do not start from scratch.
+
+#### Acceptance Criteria
+
+1. WHEN an Investigation is created, THE ProcessIQ_Backend SHALL search earlier Investigations, approved fixes and approved Knowledge_Documents and store lesson-reuse suggestions above the configured minimum relevance score.
+2. WHEN a User calls `GET /api/v1/investigations/{id}/reuse-suggestions/`, THE ProcessIQ_Backend SHALL return each suggestion with its relevance score and matched reason.
+3. WHEN a User dismisses a suggestion, THE ProcessIQ_Backend SHALL record the dismissal reason and the User.
+4. THE ProcessIQ_Backend SHALL suggest only records from the Investigation's Site and the caller's Accessible_Sites.
+5. THE Tool_Registry SHALL provide `suggest_lesson_reuse`.
+6. WHEN the ProcessIQ_Backend is first deployed, THE ProcessIQ_Backend SHALL seed lesson reuse as enabled, with the Pending_Confirmation_Flag.
+
+### Requirement 17: Investigation documentation drafts
+
+**User Story:** As a Quality Engineer, I want summaries and knowledge entries drafted from the investigation trail, so that documentation is quick but still reviewed.
+
+#### Acceptance Criteria
+
+1. WHEN a User calls `POST /api/v1/investigations/{id}/drafts/`, THE ProcessIQ_Backend SHALL generate a summary or knowledge-entry draft from the Investigation's stored records and link it to the AgentExecution that produced it.
+2. THE ProcessIQ_Backend SHALL store every draft with status `draft` and SHALL NOT publish it or save it as a controlled record without approval.
+3. WHEN an authorized User calls `POST /api/v1/investigations/{id}/drafts/{draft_id}/approve/`, THE ProcessIQ_Backend SHALL save the draft as its controlled record and record the approver.
+4. IF an agent identity attempts to approve a draft, THEN THE ProcessIQ_Backend SHALL reject it.
+5. THE Tool_Registry SHALL provide `generate_investigation_draft`.
+6. THE ProcessIQ_Backend SHALL make the enabled draft types and their approval requirements configurable, and SHALL seed drafts as requiring approval.
+
+### Requirement 18: Investigation timeline
+
+**User Story:** As an Auditor / Compliance Reviewer, I want an immutable, verifiable timeline of each investigation, so that I can show it was not altered.
+
+#### Acceptance Criteria
+
+1. WHEN a User calls `GET /api/v1/investigations/{id}/timeline/`, THE ProcessIQ_Backend SHALL return a chronological timeline of Evidence, Findings, human decisions, approvals and verification events built from stored records.
+2. WHEN a timeline is generated, THE ProcessIQ_Backend SHALL store it with a hash of its contents and the generation time.
+3. IF code attempts to change a stored timeline, THEN THE ProcessIQ_Backend SHALL reject the operation.
+4. WHEN a stored timeline's hash is recomputed from its contents, THE ProcessIQ_Backend SHALL report whether it matches.
+5. THE Tool_Registry SHALL provide `generate_investigation_timeline`.
+6. THE ProcessIQ_Backend SHALL make timeline generation and the hash policy configurable and SHALL seed both as enabled.
+
+Additional glossary term for Requirements 16 to 18: **Pending_Confirmation_Flag** is defined in spec 07.
