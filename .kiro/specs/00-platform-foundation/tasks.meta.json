@@ -158,6 +158,25 @@
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1797978039095
       }
+    ],
+    "8.1 Create the AuditLog model and record_event service": [
+      {
+        "executionId": "848f6ef0-28a0-4efa-ba99-3ba0fe7dc15b",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797978334648
+      },
+      {
+        "executionId": "848f6ef0-28a0-4efa-ba99-3ba0fe7dc15b",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797978739540
+      }
+    ],
+    "8. Audit log": [
+      {
+        "executionId": "848f6ef0-28a0-4efa-ba99-3ba0fe7dc15b",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797978739815
+      }
     ]
   }
 }

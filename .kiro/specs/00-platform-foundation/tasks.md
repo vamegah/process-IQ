@@ -89,8 +89,8 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/apps/accounts/permissions.py`, `backend/apps/accounts/scoping.py`, `backend/apps/accounts/tests/**`
   - _Requirements: 3.2, 3.3, 3.4, 3.5, 3.6_
 
-- [ ] 8. Audit log
-- [ ] 8.1 Create the AuditLog model and record_event service
+- [x] 8. Audit log
+- [x] 8.1 Create the AuditLog model and record_event service
   - `AuditLog` with nullable `actor`, `action`, `resource_type`, `resource_id`, server-set UTC `timestamp`, JSON `metadata`
   - `save()` raises for existing rows, `delete()` raises, queryset `update()` and `delete()` raise; read-only admin; no API write views
   - `apps/audit_logs/services.py`: `record_event(actor, action, resource_type, resource_id, metadata)`
