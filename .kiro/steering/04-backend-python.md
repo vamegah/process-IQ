@@ -28,8 +28,9 @@ fileMatchPattern: "backend/**/*.py"
 ```
 backend/apps/
   accounts/ organizations/ production/ quality/
-  investigations/ analytics_engine/ improvements/
+  investigations/ analytics_engine/ capacity/ improvements/
   risk_management/ audits/ knowledge/ approvals/ audit_logs/
+  configuration/
 backend/ai_engine/
   orchestrator/ agents/ tools/ prompts/ schemas/ evaluations/
 ```

@@ -88,10 +88,28 @@ function AssertPath([string]$path) {
     if ($isPrefix -and ($rel.StartsWith($rule, [StringComparison]::OrdinalIgnoreCase) -or $name.StartsWith($rule, [StringComparison]::OrdinalIgnoreCase))) { throw "Blocked path: $rel" }
   }
   $area = PathArea $rel
-  if ($area -and $area.Name -in @($policy.future.($area.Kind))) {
-    throw "Blocked: $rel belongs to '$($area.Name)', which is built by a later spec (R-07). Current spec: $($policy.currentSpec). Phase 1 areas: $(@($policy.phase1.($area.Kind)) -join ', ')"
+  if ($area) {
+    $scope = PhaseAreas $policy $area.Kind
+    if ($area.Name -in $scope.Future -and $area.Name -notin $scope.Open) {
+      $owner = $scope.Owner[$area.Name]
+      throw "Blocked: $rel belongs to '$($area.Name)', which spec $owner builds (R-07). Current spec: $($policy.currentSpec). Open areas: $(@($scope.Open) -join ', ')"
+    }
   }
   $rel
+}
+
+# Splits one area kind into areas open now (current and earlier specs) and areas owned by later specs.
+function PhaseAreas($policy, [string]$kind) {
+  $order = @($policy.specOrder)
+  $current = [array]::IndexOf($order, [string]$policy.currentSpec)
+  if ($current -lt 0) { throw "currentSpec '$($policy.currentSpec)' is not in specOrder" }
+  $open = @(); $future = @(); $owner = @{}
+  for ($i = 0; $i -lt $order.Count; $i++) {
+    $names = @($policy.specAreas.($order[$i]).$kind)
+    foreach ($n in $names) { if (-not $owner.ContainsKey($n)) { $owner[$n] = $order[$i] } }
+    if ($i -le $current) { $open += $names } else { $future += $names }
+  }
+  [pscustomobject]@{ Open = $open; Future = $future; Owner = $owner }
 }
 
 function ChangedPaths {

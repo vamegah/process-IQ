@@ -111,6 +111,30 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
+## ADR-007 — ERD v1.0 becomes the product baseline
+
+- **Status:** proposed
+- **Date:** 2026-12-22
+- **Supersedes:** the scope ledger, build order, fixed route list, fixed agent list, table list and endpoint list in `.kiro/steering/00-product-truth.md`, `05-data-model.md`, `06-api-contracts.md`, `08-ai-agents.md` and `09-frontend-nextjs.md` as they stood before this ADR. ADR-001 to ADR-006 are unchanged.
+- **Needed by:** all specs
+
+**Context.** The user supplied the UCT ProcessIQ Enterprise Requirements Document (ERD) v1.0 with Section 23 (configuration and governance). It adds Capacity Intelligence, three capacity agents, multi-site capacity analysis, FMEA, 6S audit and mobile audit capture UIs, a configuration domain for the ten open decisions, and new tables and endpoints. The previous product truth listed several of these as out of scope.
+
+**Decision.**
+- The ERD is the product baseline. The steering files are rewritten from it in the same change as this ADR.
+- Product truths T1 to T7 stay in force, because the ERD requires each of them. T8 is added: no agent identity may approve any approval, governance or model-release decision (ERD FR-APP-05, FR-APM-05, FR-GOV-11).
+- R-02 still applies. Every number shown to a user, including capacity, forecasts and scenarios, comes from the deterministic analytics engine. The Demand Forecasting Agent calls `forecast_demand`, which runs a deterministic forecasting method in `forecast_service`. It never produces a number itself.
+- The work is split into eight specs in the ERD's engineering order: 00 platform foundation, 01 manufacturing data, 02 analytics engine, 03 capacity intelligence, 04 AI investigation, 05 quality, risk and improvement, 06 approvals, governance and security, 07 configuration. `docs/ROADMAP.md` maps every ERD requirement to a spec.
+- Work already merged on `main` (spec 00 tasks 1, 2, 3.1 and 3.2) stays. Spec 00 is revised, and its design and tasks are regenerated next.
+
+**Consequences.**
+- Out of scope for v1.0, from ERD Section 5.2: autonomous equipment control, write-back to PLC, SCADA or any external system, replacing MES, ERP, QMS, CMMS or planning systems, automatic approval of engineering changes, automatic release of nonconforming product, unvalidated financial savings, and unauthorized use of UCT proprietary data.
+- Live integrations remain Phase 4. Specs 01 and 07 build the registry, mock connectors and gating only.
+- Actions that need approval in specs 03, 04 and 05 are recorded as pending until spec 06 delivers approval routing. No spec may add a path that skips approval.
+- ERD Section 15 features rated "C" (could have) are deferred and listed in `docs/ROADMAP.md`.
+
+---
+
 ## Backlog
 
 Items noticed during work that are not in any task (R-10). Add them here instead of implementing them.

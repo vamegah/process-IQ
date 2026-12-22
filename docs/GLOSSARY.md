@@ -18,6 +18,15 @@ Sources: the canonical glossary in `.kiro/steering/00-product-truth.md` and the 
 | Proof attached to an investigation | `Evidence` | Attachment, File |
 | A site-scoped human approval | `ApprovalRequest` | Sign-off |
 | Measured KPI | `ProcessMetric` | Metric (unqualified) |
+| A what-if capacity calculation | `CapacityScenario` | Simulation (as a model name) |
+| A capacity planning record | `CapacityPlan` | Schedule |
+| Forecast demand | `DemandForecast` | Prediction |
+| A capacity limit | `CapacityConstraint` | Blocker |
+| A first-deployment scope | `PilotProgram` | Trial |
+| A registered origin of data | `DataSource` | Connector (as a model name) |
+| A required review | `GovernanceGate` | Checkpoint |
+
+Each spec's `requirements.md` glossary defines the terms that spec uses. Terms defined in an earlier spec are referenced, not redefined.
 
 ## Platform foundation terms
 

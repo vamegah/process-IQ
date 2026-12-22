@@ -45,6 +45,57 @@ POST `/improvements/{id}/actions/` · POST `/improvements/{id}/metrics/`
 POST `/improvements/{id}/verify/`
 GET/POST `/audits/` · POST `/fmea/` · GET `/fmea/{id}/`
 
+## Added by ADR-004 and ADR-007
+POST `/production/workstations/`
+
+## Capacity (spec 03)
+GET `/capacity/overview/` · GET `/capacity/resources/`
+POST `/capacity/analyze/` · POST `/capacity/forecast/` · POST `/capacity/simulate/`
+GET `/capacity/bottlenecks/` · GET `/capacity/gaps/`
+POST `/capacity/scenarios/` · GET `/capacity/scenarios/{id}/`
+
+## Approvals (spec 06)
+GET `/approvals/pending/` · POST `/approvals/{id}/decide/` · GET `/approvals/sla-breaches/`
+
+## Audits offline capture (spec 05)
+POST `/audits/offline-sync/` · GET `/audits/offline-drafts/`
+
+## Configuration (specs 01, 04, 05, 06, 07)
+Data sources (01): GET/POST `/config/data-sources/` · PATCH `/config/data-sources/{id}/`
+· GET/POST `/config/data-sources/{id}/mappings/` · POST `/config/data-sources/{id}/test-connection/`
+· POST `/config/data-sources/{id}/sync/` · GET `/config/data-sources/health/`
+
+AI (04): GET/POST `/config/ai-providers/` · GET/POST `/config/ai-models/`
+· POST `/config/ai-models/{id}/approve/` · GET/PUT `/config/residency-policies/{site_id}/`
+· GET/POST `/config/redaction-profiles/` · POST `/config/ai-kill-switch/` · GET `/config/ai-audit-logs/`
+
+Audit capture (05): GET/PUT `/config/audit-capture/{site_id}/` · POST `/config/devices/register/`
+
+Approvals and governance (06): GET/POST `/config/approval-matrices/`
+· GET/POST `/config/approval-matrices/{id}/rules/` · GET/POST `/config/delegations/`
+· GET/POST `/config/governance-gates/` · GET/POST `/config/governance-gates/{id}/checklists/`
+· POST `/config/governance-gates/{id}/review/` · GET/POST `/config/ai-use-cases/`
+· POST `/config/ai-use-cases/{id}/classify/` · POST `/config/model-releases/`
+· GET `/config/governance/dashboard/`
+
+Configuration (07): GET/POST `/config/pilot-programs/` · GET/PATCH `/config/pilot-programs/{id}/`
+· POST `/config/pilot-programs/{id}/activate/` · POST `/config/pilot-programs/{id}/close/`
+· GET `/config/feature-flags/` · GET/POST `/config/identity-providers/`
+· PATCH `/config/identity-providers/{id}/` · POST `/config/identity-providers/{id}/test/`
+· GET/POST `/config/identity-providers/{id}/role-mappings/` · POST `/config/identity-providers/{id}/set-default/`
+· GET/POST `/config/retention-policies/` · PATCH `/config/retention-policies/{id}/`
+· POST `/config/retention-policies/{id}/approve/` · GET `/config/retention-runs/`
+· POST `/config/retention-runs/dry-run/` · GET/POST `/config/legal-holds/`
+· GET/POST `/config/kpi-definitions/` · GET/POST `/config/kpi-baselines/`
+· POST `/config/kpi-baselines/{id}/approve/` · GET/POST `/config/success-criteria/`
+· POST `/config/success-criteria/{id}/evaluate/` · GET `/config/success-criteria/{id}/evaluations/`
+· GET/POST `/config/integration-roadmap/` · PATCH `/config/integration-roadmap/{id}/`
+· POST `/config/integration-roadmap/{id}/checks/` · POST `/config/integration-roadmap/{id}/activate/`
+· GET/POST `/config/data-contracts/` · GET `/config/integration-roadmap/blockers/`
+· POST `/config/bundles/export/` · POST `/config/bundles/import/` · GET `/config/health/`
+
+No endpoint in this file may write to an external system.
+
 ## Standards
 - Pagination, filtering, sorting on all list endpoints.
 - Typed serializers; request validation errors → 400 with field details.
