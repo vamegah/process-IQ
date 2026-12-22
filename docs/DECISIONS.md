@@ -135,6 +135,20 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
+## ADR-009 — Deactivated sites are hidden from users
+
+- **Status:** proposed
+- **Date:** 2026-12-22
+- **Needed by:** task 7.2
+
+**Context.** Task 7.1 counted a Site with `is_active` false as accessible because the requirements were silent. The user decided deactivated sites must be hidden.
+
+**Decision.** A deactivated Site is not an Accessible_Site for any User (Requirement 3.6). Site lists exclude it and requests to its resources return 403, the same as any other inaccessible site. Assignments (UserSiteRole rows) are kept, so reactivating the site restores access.
+
+**Consequences.** `accessible_site_ids` and `roles_at_site` filter on `site__is_active=True`. Reactivation needs no data migration.
+
+---
+
 ## Backlog
 
 Items noticed during work that are not in any task (R-10). Add them here instead of implementing them.

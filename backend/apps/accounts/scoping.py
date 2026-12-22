@@ -12,10 +12,12 @@ def _site_pk(site):
 
 
 def accessible_site_ids(user):
-    """Ids of Sites where the user holds at least one UserSiteRole."""
+    """Ids of active Sites where the user holds at least one UserSiteRole (Requirement 3.6)."""
     if not _usable(user):
         return set()
-    return set(UserSiteRole.objects.filter(user=user).values_list("site_id", flat=True))
+    return set(
+        UserSiteRole.objects.filter(user=user, site__is_active=True).values_list("site_id", flat=True)
+    )
 
 
 def roles_at_site(user, site):
@@ -23,7 +25,9 @@ def roles_at_site(user, site):
     if not _usable(user):
         return set()
     return set(
-        UserSiteRole.objects.filter(user=user, site_id=_site_pk(site)).values_list("role__name", flat=True)
+        UserSiteRole.objects.filter(user=user, site_id=_site_pk(site), site__is_active=True).values_list(
+            "role__name", flat=True
+        )
     )
 
 

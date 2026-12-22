@@ -61,6 +61,19 @@ def test_has_role_at_site():
     assert not has_role_at_site(user, site, ["Administrator"])
 
 
+def test_deactivated_site_is_excluded_and_restored_on_reactivation():
+    user, active, inactive = make_user(), make_site(), make_site(is_active=False)
+    make_user_site_role(user, active, "Technician")
+    make_user_site_role(user, inactive, "Administrator")
+    assert accessible_site_ids(user) == {active.id}
+    assert roles_at_site(user, inactive) == set()
+    assert not has_role_at_site(user, inactive, ["Administrator"])
+    inactive.is_active = True
+    inactive.save()
+    assert accessible_site_ids(user) == {active.id, inactive.id}
+    assert roles_at_site(user, inactive) == {"Administrator"}
+
+
 def test_protect_on_delete_role_and_site():
     user, site = make_user(), make_site()
     make_user_site_role(user, site, "Technician")

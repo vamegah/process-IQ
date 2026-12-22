@@ -26,7 +26,7 @@ This revision follows ADR-007, which makes the ERD the product baseline. Tasks 1
 - **ProductionLine**: A production line belonging to one Site and one Department.
 - **Workstation**: A station on a ProductionLine, ordered by an integer `sequence`.
 - **UserSiteRole**: The assignment of one Role to one User at one Site.
-- **Accessible_Site**: A Site for which the requesting User has at least one UserSiteRole.
+- **Accessible_Site**: An active Site (is_active true) for which the requesting User has at least one UserSiteRole.
 - **Access_Token**: A short-lived credential that authorizes API requests.
 - **Refresh_Token**: A longer-lived credential used only to obtain a new Access_Token.
 - **AuditLog**: The append-only record of actor, action, resource type, resource id, timestamp and metadata.
@@ -75,6 +75,7 @@ This revision follows ADR-007, which makes the ERD the product baseline. Tasks 1
 3. IF a request body or query supplies a `site_id` that is not an Accessible_Site of the caller, THEN THE ProcessIQ_Backend SHALL return HTTP 403.
 4. THE ProcessIQ_Backend SHALL enforce Site scope and Role checks in DRF permission classes on every endpoint.
 5. WHEN a User holds different Roles at different Sites, THE ProcessIQ_Backend SHALL evaluate permissions using the Role held at the Site of the requested resource.
+6. IF a Site is deactivated, THEN THE ProcessIQ_Backend SHALL exclude it from every User's Accessible_Sites, so it no longer appears in site lists and requests to its resources return HTTP 403.
 
 ### Requirement 4: Production line management
 
