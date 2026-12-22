@@ -41,7 +41,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - **Validates: Requirements 10.2, 10.3, 10.5**
   - Files: `backend/config/common/tests/**`
 
-- [ ] 3.5 Implement the idempotency helper
+- [x] 3.5 Implement the idempotency helper
   - `backend/config/common/idempotency.py`: for create POSTs with an `Idempotency-Key` header, store status and body per user and key in the cache for 24 hours and replay the stored response on repeats, even when the body differs
   - Unit tests with Django's local-memory cache
   - Files: `backend/config/common/idempotency.py`, `backend/config/common/tests/**`

@@ -36,6 +36,18 @@
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1797971658363
       }
+    ],
+    "3.5 Implement the idempotency helper": [
+      {
+        "executionId": "4bdfdbea-e080-4105-834c-412c7408c346",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797971956747
+      },
+      {
+        "executionId": "4bdfdbea-e080-4105-834c-412c7408c346",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797972043438
+      }
     ]
   }
 }
