@@ -1,0 +1,21 @@
+# Runtime dependencies. Exact pins only (R-01); each package is covered by an ADR in docs/DECISIONS.md.
+# Versions verified against PyPI and installed into backend/.venv on 2026-12-21 (Python 3.12.10).
+
+# ADR-001: modular Django monolith
+Django==6.1.4
+djangorestframework==3.18.3
+django-filter==26.2
+django-cors-headers==4.9.0
+drf-spectacular==0.30.0
+python-dotenv==1.2.4
+
+# PostgreSQL driver
+psycopg==3.3.10
+psycopg-binary==3.3.10
+
+# Background work and cache
+celery==5.7.0
+redis==8.2.1
+
+# ADR-002: token authentication
+djangorestframework-simplejwt==5.5.1

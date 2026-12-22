@@ -1,0 +1,24 @@
+{
+  "currentSpec": "00-platform-foundation",
+  "note": "Update phase1/future when a new spec opens (R-07). Areas not listed in either set (backend/config, frontend/src/components, docs, ...) are not phase-gated.",
+  "phase1": {
+    "backendApps": ["accounts", "organizations", "production", "audit_logs"],
+    "backendPackages": [],
+    "frontendRoutes": ["dashboard", "production", "admin"],
+    "frontendFeatures": ["production"]
+  },
+  "future": {
+    "backendApps": ["quality", "investigations", "analytics_engine", "improvements", "risk_management", "audits", "knowledge", "approvals"],
+    "backendPackages": ["ai_engine"],
+    "frontendRoutes": ["ai-assistant", "quality", "investigations", "analytics", "lean", "risk", "audits", "improvements", "knowledge", "reports"],
+    "frontendFeatures": ["ai", "quality", "analytics", "investigations", "improvements", "audits"]
+  },
+  "blockedPaths": [
+    ".git/",
+    ".env",
+    ".env."
+  ],
+  "allowedPaths": [
+    ".env.example"
+  ]
+}

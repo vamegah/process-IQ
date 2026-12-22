@@ -1,0 +1,56 @@
+{
+  "autoCommit": false,
+  "autoPush": false,
+  "allowedBranchRegex": "^(task|feature|fix|chore|spec|docs)/[A-Za-z0-9._/-]+$",
+  "protectedBranches": ["main", "master", "production"],
+  "deniedShellPatternsNote": "Each git pattern is limited to one command segment ([^;|&\\r\\n]*), so text after ; | or & is never read as part of the git command.",
+  "deniedShellPatterns": [
+    { "pattern": "(?i)\\bgit\\s+(?:-c\\s+\\S+\\s+|-\\S+\\s+)*push\\b[^;|&\\r\\n]*(?:--force\\b|--force-with-lease\\b|\\s-f\\b|\\s\\+\\S)", "reason": "force push is not allowed" },
+    { "pattern": "(?i)\\bgit\\s+(?:-c\\s+\\S+\\s+|-\\S+\\s+)*push\\b[^;|&\\r\\n]*\\s(?:\\S*:)?(?:refs/heads/)?(?:main|master)(?=\\s|$|[;|&])", "reason": "direct push to the main branch; changes reach main only through a pull request" },
+    { "pattern": "(?i)\\bgit\\s+(?:-c\\s+\\S+\\s+|-\\S+\\s+)*reset\\b[^;|&\\r\\n]*--hard\\b", "reason": "hard reset discards uncommitted work" },
+    { "pattern": "(?i)\\bgit\\s+(?:-c\\s+\\S+\\s+|-\\S+\\s+)*clean\\b[^;|&\\r\\n]*\\s-[a-z]*f", "reason": "forced clean deletes untracked files" },
+    { "pattern": "(?i)\\bgit\\s+(?:-c\\s+\\S+\\s+|-\\S+\\s+)*branch\\b[^;|&\\r\\n]*\\s-D\\b", "reason": "forced branch deletion" },
+    { "pattern": "(?i)\\bgit\\s+(?:-c\\s+\\S+\\s+|-\\S+\\s+)*(?:commit|push|merge|rebase)\\b[^;|&\\r\\n]*--no-verify\\b", "reason": "skipping repository hooks" },
+    { "pattern": "(?i)\\bgit\\s+(?:-c\\s+\\S+\\s+)*config\\b", "reason": "changing repository or user settings" },
+    { "pattern": "(?i)\\brm\\s+-[a-z]*r[a-z]*f|\\brm\\s+-[a-z]*f[a-z]*r", "reason": "recursive forced delete" }
+  ],
+  "checksNote": "Mirrors .kiro/steering/03-verification.md. A check is skipped when requiresPath does not exist yet. executable may be a repository-relative path.",
+  "checks": [
+    {
+      "name": "Django system check",
+      "executable": "backend/.venv/Scripts/python.exe",
+      "arguments": ["manage.py", "check"],
+      "workingDirectory": "backend",
+      "requiresPath": "backend/manage.py"
+    },
+    {
+      "name": "No missing migrations",
+      "executable": "backend/.venv/Scripts/python.exe",
+      "arguments": ["manage.py", "makemigrations", "--check", "--dry-run"],
+      "workingDirectory": "backend",
+      "requiresPath": "backend/manage.py"
+    },
+    {
+      "name": "Backend tests",
+      "executable": "backend/.venv/Scripts/python.exe",
+      "arguments": ["-m", "pytest", "-q"],
+      "workingDirectory": "backend",
+      "requiresPath": "backend/manage.py",
+      "allowedExitCodes": [0, 5]
+    },
+    {
+      "name": "Frontend lint",
+      "executable": "npm.cmd",
+      "arguments": ["run", "lint"],
+      "workingDirectory": "frontend",
+      "requiresPath": "frontend/package.json"
+    },
+    {
+      "name": "Frontend type check",
+      "executable": "npx.cmd",
+      "arguments": ["tsc", "--noEmit"],
+      "workingDirectory": "frontend",
+      "requiresPath": "frontend/tsconfig.json"
+    }
+  ]
+}
