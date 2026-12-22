@@ -108,7 +108,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/apps/accounts/**`, `backend/config/settings*.py`, `backend/config/urls.py`, `.kiro/steering/05-data-model.md`
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 7.1, 7.2, 10.8_
 
-- [ ] 9.2 Write property test for login failures
+- [x] 9.2 Write property test for login failures
   - **Property 10: Login failures reveal nothing**
   - **Validates: Requirements 1.2, 1.3, 7.2**
   - Files: `backend/apps/accounts/tests/**`
