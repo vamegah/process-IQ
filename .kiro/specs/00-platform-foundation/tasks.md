@@ -29,7 +29,7 @@ This plan builds Milestone 1 (platform foundation) from `design.md`: documents a
   - Files: `backend/manage.py`, `backend/config/**`, `backend/requirements/**`, `backend/pytest.ini`
   - _Requirements: 10.1, 10.6, 11.2_
 
-- [ ] 3.2 Implement shared backend building blocks
+- [x] 3.2 Implement shared backend building blocks
   - `backend/config/common/models.py`: abstract `TimeStampedModel` (UUID `id`, `created_at`, `updated_at`)
   - `backend/config/common/exceptions.py`: DRF exception handler that returns a Controlled_Error_Response for every error, with field messages in `details` for validation errors and no stack trace for 500
   - `backend/config/common/middleware.py`: request-id middleware that echoes or generates `X-Request-ID` on every response

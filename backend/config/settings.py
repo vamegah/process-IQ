@@ -54,6 +54,8 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    # First, so every response (including errors from later middleware) gets X-Request-ID (Requirement 10.3).
+    "config.common.middleware.RequestIDMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "corsheaders.middleware.CorsMiddleware",
@@ -130,6 +132,8 @@ REST_FRAMEWORK = {
         "rest_framework.filters.OrderingFilter",
     ],
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    # Every error becomes a Controlled_Error_Response (Requirements 10.2, 10.5).
+    "EXCEPTION_HANDLER": "config.common.exceptions.exception_handler",
 }
 
 # ADR-002. Lifetimes come from the environment (design.md: 15 minutes and 7 days by default).
