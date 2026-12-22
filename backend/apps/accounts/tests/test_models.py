@@ -7,7 +7,7 @@ from django.db import IntegrityError, transaction
 from apps.accounts.models import Role, User
 from apps.accounts.roles import ROLE_NAMES
 
-from .factories import make_user
+from .factories import make_user, random_password
 
 EXPECTED = {
     "Technician", "Manufacturing Engineer", "Quality Engineer", "Production Supervisor",
@@ -27,16 +27,17 @@ def test_roles_are_twelve():
 
 @pytest.mark.django_db
 def test_create_user_normalizes_email_and_hashes_password():
-    user = make_user(email="Someone@EXAMPLE.com", password="s3cret-pass-xyz")
+    raw = random_password()
+    user = make_user(email="Someone@EXAMPLE.com", password=raw)
     assert user.email == "Someone@example.com"
-    assert user.password != "s3cret-pass-xyz"
-    assert user.check_password("s3cret-pass-xyz")
+    assert user.password != raw
+    assert user.check_password(raw)
 
 
 @pytest.mark.django_db
 def test_create_user_requires_email():
     with pytest.raises(ValueError):
-        User.objects.create_user("", "pw", full_name="X")
+        User.objects.create_user("", random_password(), full_name="X")
 
 
 @pytest.mark.django_db
