@@ -75,18 +75,19 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/apps/organizations/**`, `backend/config/settings*.py`
   - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
 
-- [ ] 7. Accounts: site roles and permissions
+- [x] 7. Accounts: site roles and permissions
 - [x] 7.1 Create UserSiteRole and the site scope helpers
   - `UserSiteRole` (user, site, role), unique per triple
   - `apps/accounts/scoping.py`: `accessible_site_ids(user)` and `roles_at_site(user, site)`
   - Files: `backend/apps/accounts/**`
   - _Requirements: 3.1, 3.5_
 
-- [ ] 7.2 Implement the HasSiteRole permission class
+- [x] 7.2 Implement the HasSiteRole permission class
   - `apps/accounts/permissions.py`: resolve the site on the server (object, `site_id` query, or parent named in the body); return 403 for an inaccessible site or a missing role from the view's `required_roles` for the method
   - Unit tests for each resolution path
-  - Files: `backend/apps/accounts/permissions.py`, `backend/apps/accounts/tests/**`
-  - _Requirements: 3.2, 3.3, 3.4, 3.5_
+  - Exclude deactivated Sites in `apps/accounts/scoping.py` (`accessible_site_ids`, `roles_at_site`) with tests (Requirement 3.6, ADR-009)
+  - Files: `backend/apps/accounts/permissions.py`, `backend/apps/accounts/scoping.py`, `backend/apps/accounts/tests/**`
+  - _Requirements: 3.2, 3.3, 3.4, 3.5, 3.6_
 
 - [ ] 8. Audit log
 - [ ] 8.1 Create the AuditLog model and record_event service

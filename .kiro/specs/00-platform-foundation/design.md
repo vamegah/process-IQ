@@ -105,6 +105,7 @@ The login view checks `PROCESSIQ_LOCAL_IDP_ENABLED` on every request. When it is
 2. If that site is not an Accessible_Site of the user, the view returns 403 (Requirement 3.2, 3.3). It never returns an empty list for a forbidden site.
 3. If the user has no role from `required_roles` at that site, the view returns 403 (Requirement 3.5, 4.2).
 4. List views without `site_id` filter `get_queryset()` to all Accessible_Sites (Requirement 3.1, 4.4, 5.4).
+5. A Site with `is_active` false is never an Accessible_Site, so it drops out of lists and requests to it return 403 (Requirement 3.6, ADR-009).
 
 A site id in the request body is used only after it passes check 2. A test walks the URL configuration and checks that every view except login and refresh has `IsAuthenticated`, and that every site-owned view has `HasSiteRole` (Requirement 3.4).
 
