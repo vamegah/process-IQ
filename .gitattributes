@@ -1,0 +1,3 @@
+# Store and check out text files with LF so Linux CI runners and Docker builds
+# see the same bytes as Windows workstations.
+* text=auto eol=lf

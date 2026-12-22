@@ -1,0 +1,9 @@
+# Development and test dependencies. Exact pins only (R-01).
+-r base.txt
+
+# Test runner (.kiro/steering/04-backend-python.md)
+pytest==9.2.0
+pytest-django==4.14.0
+
+# ADR-003: property-based tests
+hypothesis==6.177.1

@@ -1,0 +1,28 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Enforce spec-first implementation",
+      "description": "Block writes to a backend app, ai_engine, frontend route or frontend feature until a .kiro/specs/*/design.md names it",
+      "enabled": true,
+      "trigger": "PreToolUse",
+      "matcher": "fs_write|str_replace|fs_append|smart_relocate",
+      "timeout": 30,
+      "action": {
+        "type": "command",
+        "command": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .kiro/hooks/scripts/verify-contract.ps1 -Mode PreWrite"
+      }
+    },
+    {
+      "name": "Audit spec coverage after task execution",
+      "description": "Check that every changed file in a phase-gated area is named by a spec design",
+      "enabled": true,
+      "trigger": "PostTaskExec",
+      "timeout": 60,
+      "action": {
+        "type": "command",
+        "command": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .kiro/hooks/scripts/verify-contract.ps1 -Mode Audit"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@4.8.0"],
+      "description": "Up-to-date library documentation for Django, DRF, Celery, Next.js, TanStack Query, pgvector"
+    },
+    "postgres-schema": {
+      "command": "npx",
+      "args": ["-y", "@bytebase/dbhub@0.6.2", "--dsn", "postgresql://localhost/processiq"],
+      "description": "Inspect the live ProcessIQ PostgreSQL schema (database name matches docker-compose POSTGRES_DB)"
+    }
+  }
+}
