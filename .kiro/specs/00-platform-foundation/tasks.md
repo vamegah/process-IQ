@@ -113,7 +113,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - **Validates: Requirements 1.2, 1.3, 7.2**
   - Files: `backend/apps/accounts/tests/**`
 
-- [ ] 9.3 Write property test for Production login rejection
+- [x] 9.3 Write property test for Production login rejection
   - **Property 13: Production rejects every local login**
   - **Validates: Requirements 1.8**
   - Files: `backend/apps/accounts/tests/**`
