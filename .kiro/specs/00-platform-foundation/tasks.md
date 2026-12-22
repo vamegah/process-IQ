@@ -68,8 +68,8 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/apps/accounts/**`, `backend/config/settings*.py`
   - _Requirements: 2.2, 6.4_
 
-- [ ] 6. Organizations: Organization, Site, Department
-- [ ] 6.1 Create the hierarchy models and migrations
+- [x] 6. Organizations: Organization, Site, Department
+- [x] 6.1 Create the hierarchy models and migrations
   - `Organization`, `Site` (IANA timezone validated, unique per organization), `Department` (unique per site), all with `on_delete=PROTECT`
   - Example tests for an invalid timezone and `test_multiple_organizations`
   - Files: `backend/apps/organizations/**`, `backend/config/settings*.py`
