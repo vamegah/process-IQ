@@ -61,7 +61,14 @@ class CrashView(APIView):
         raise RuntimeError("secret internal detail")
 
 
+def plain_crash(request):
+    raise RuntimeError("secret internal detail")
+
+
+handler500 = "config.common.error_views.server_error"
+
 urlpatterns = [
+    path("plain-crash/", plain_crash),
     path("ok/", OkView.as_view()),
     path("validation/", ValidationView.as_view()),
     path("protected/", ProtectedView.as_view()),

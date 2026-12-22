@@ -28,7 +28,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/config/common/**`, `backend/config/settings*.py`
   - _Requirements: 6.3, 6.4, 10.2, 10.3, 10.5_
 
-- [ ] 3.3 Return the error shape for requests that never reach a DRF view
+- [x] 3.3 Return the error shape for requests that never reach a DRF view
   - `backend/config/common/error_views.py`: `bad_request`, `permission_denied`, `page_not_found` and `server_error` views returning a Controlled_Error_Response as JSON (`bad_request`, `permission_denied`, `not_found`, `server_error`), with no stack trace
   - Wire them as `handler400`, `handler403`, `handler404` and `handler500` in `backend/config/urls.py`
   - Example test `test_unmatched_path_error_shape` for an unmatched `/api/v1/` path and a disallowed host
