@@ -17,7 +17,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `docker-compose.yml`, `.env.example`, `.gitignore`, `backend/Dockerfile`, `frontend/Dockerfile`, `README.md`
   - _Requirements: 10.7, 11.1, 11.3_
 
-- [ ] 3. Django project, settings and shared backend code
+- [x] 3. Django project, settings and shared backend code
 - [x] 3.1 Create the Django project and pinned requirements
   - Django project, settings from environment variables, DRF defaults, `/api/v1/` root, pinned `base.txt` and `dev.txt`, pytest config
   - Files: `backend/manage.py`, `backend/config/**`, `backend/requirements/**`, `backend/pytest.ini`
@@ -47,7 +47,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/config/common/idempotency.py`, `backend/config/common/tests/**`
   - _Requirements: 4.6_
 
-- [ ] 3.6 Add the environment guard and rate-limiting configuration
+- [x] 3.6 Add the environment guard and rate-limiting configuration
   - `backend/config/settings.py`: read `PROCESSIQ_ENVIRONMENT` (local, development, staging, production; anything else raises `ImproperlyConfigured`) and `PROCESSIQ_LOCAL_IDP_ENABLED` (default true outside production, false in production); raise `ImproperlyConfigured` naming both settings when production and the local IdP are both set
   - Add DRF `ScopedRateThrottle` settings with a `login` scope from `LOGIN_THROTTLE_RATE` (default `10/min`); check that 429 responses keep `Retry-After` and use code `throttled`
   - Add the three variables to `.env.example`

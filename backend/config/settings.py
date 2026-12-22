@@ -36,6 +36,27 @@ def env_int(name, default):
     return int(env(name, str(default)))
 
 
+_ENVIRONMENTS = ("local", "development", "staging", "production")
+PROCESSIQ_ENVIRONMENT = str(env("PROCESSIQ_ENVIRONMENT", "local") or "local").strip().lower()
+if PROCESSIQ_ENVIRONMENT not in _ENVIRONMENTS:
+    raise ImproperlyConfigured(
+        f"PROCESSIQ_ENVIRONMENT must be one of {', '.join(_ENVIRONMENTS)}; got {PROCESSIQ_ENVIRONMENT!r}."
+    )
+
+# An empty value counts as unset. Default: enabled outside production, disabled in production.
+_local_idp_raw = str(env("PROCESSIQ_LOCAL_IDP_ENABLED", "") or "").strip()
+if _local_idp_raw:
+    PROCESSIQ_LOCAL_IDP_ENABLED = env_bool("PROCESSIQ_LOCAL_IDP_ENABLED")
+else:
+    PROCESSIQ_LOCAL_IDP_ENABLED = PROCESSIQ_ENVIRONMENT != "production"
+
+# Requirement 1.9: refuse to start in Production with the local email/password login enabled.
+if PROCESSIQ_ENVIRONMENT == "production" and PROCESSIQ_LOCAL_IDP_ENABLED:
+    raise ImproperlyConfigured(
+        "PROCESSIQ_ENVIRONMENT=production conflicts with PROCESSIQ_LOCAL_IDP_ENABLED=true. "
+        "Disable PROCESSIQ_LOCAL_IDP_ENABLED in production."
+    )
+
 SECRET_KEY = env("DJANGO_SECRET_KEY", required=True)
 DEBUG = env_bool("DJANGO_DEBUG", False)
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
@@ -131,6 +152,8 @@ REST_FRAMEWORK = {
         "django_filters.rest_framework.DjangoFilterBackend",
         "rest_framework.filters.OrderingFilter",
     ],
+    # Views opt in with ScopedRateThrottle and throttle_scope (Requirement 10.8).
+    "DEFAULT_THROTTLE_RATES": {"login": env("LOGIN_THROTTLE_RATE", "10/min")},
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     # Every error becomes a Controlled_Error_Response (Requirements 10.2, 10.5).
     "EXCEPTION_HANDLER": "config.common.exceptions.exception_handler",
