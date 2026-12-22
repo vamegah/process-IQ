@@ -7,7 +7,9 @@ Only endpoints listed in .kiro/steering/06-api-contracts.md may be added.
 from django.contrib import admin
 from django.urls import include, path
 
-api_v1_patterns = []
+api_v1_patterns = [
+    path("", include("apps.accounts.urls")),
+]
 
 handler400 = "config.common.error_views.bad_request"
 handler403 = "config.common.error_views.permission_denied"
