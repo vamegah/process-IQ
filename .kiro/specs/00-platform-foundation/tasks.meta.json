@@ -1,5 +1,10 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "3.4 Write property test for error shape and request id": {
+      "status": "passed",
+      "lastRunTimestamp": 1797971642469
+    }
+  },
   "executionHistory": {
     "1. Record decisions and project documents": [
       {
@@ -18,6 +23,18 @@
         "executionId": "a72a305e-5e7f-4b34-9cab-a39027ecae4e",
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1797971207206
+      }
+    ],
+    "3.4 Write property test for error shape and request id": [
+      {
+        "executionId": "16905936-f1e6-4381-b6e7-5c2de12584e4",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797971573930
+      },
+      {
+        "executionId": "16905936-f1e6-4381-b6e7-5c2de12584e4",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797971658363
       }
     ]
   }

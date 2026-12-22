@@ -35,7 +35,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/config/common/**`, `backend/config/urls.py`
   - _Requirements: 10.2, 10.3_
 
-- [ ] 3.4 Write property test for error shape and request id
+- [x] 3.4 Write property test for error shape and request id
   - **Property 11: Error responses share one shape and carry a request id**
   - Generate paths (matched and unmatched), methods, bodies and incoming `X-Request-ID` values
   - **Validates: Requirements 10.2, 10.3, 10.5**
