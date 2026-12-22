@@ -32,6 +32,33 @@ unless it is a pure lookup/join table.
   `kaizen_suggestions`
 - Governance: `users`, `roles`, `user_site_roles`, `knowledge_documents`,
   `knowledge_chunks`, `approval_requests`, `audit_logs`
+- Data management (spec 01): `product_families`, `downtime_records`,
+  `capacity_input_records`, `imports`, `import_row_errors`, `lineage_records`,
+  `unit_definitions`, `data_sources`, `data_source_mappings`,
+  `data_source_schedules`, `data_source_health_events`
+- Analytics (spec 02): `analysis_results`
+- Capacity (spec 03): `capacity_plans`, `capacity_resources`,
+  `resource_availability`, `demand_forecasts`, `capacity_requirements`,
+  `capacity_snapshots`, `production_schedules`, `capacity_scenarios`,
+  `capacity_constraints`, `shift_calendars`, `skill_qualifications`
+- AI (spec 04): `ai_model_providers`, `ai_model_configs`, `ai_residency_policies`,
+  `ai_redaction_profiles`, `ai_audit_logs`, `ai_kill_switches`
+- Quality and improvement (spec 05): `audit_templates`, `audit_schedules`,
+  `audit_capture_settings`, `offline_audit_drafts`, `device_registrations`
+- Approvals and governance (spec 06): `approval_matrices`, `approval_rules`,
+  `approval_rule_conditions`, `approver_delegations`, `approval_records`,
+  `notification_preferences`, `governance_gates`, `gate_checklists`,
+  `gate_reviews`, `ai_use_case_registry`, `model_release_records`,
+  `governance_reviews`
+- Configuration (spec 07): `pilot_programs`, `pilot_scopes`, `pilot_feature_flags`,
+  `pilot_success_criteria`, `identity_providers`, `idp_claim_mappings`,
+  `idp_role_mappings`, `session_policies`, `break_glass_accounts`,
+  `retention_policies`, `retention_runs`, `legal_holds`, `retention_exceptions`,
+  `kpi_definitions`, `kpi_baselines`, `kpi_targets`, `success_criteria`,
+  `criteria_evaluations`, `integration_roadmap_items`,
+  `integration_readiness_checks`, `data_contracts`, `integration_mock_connectors`
+
+Tables a spec's design adds beyond this list need an ADR and an update here (R-06).
 
 ## Invariants (enforce in model validation, not just the UI)
 - `root_causes.validation_status` defaults to `"hypothesis"`.

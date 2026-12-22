@@ -11,7 +11,15 @@ fileMatchPattern: "backend/apps/accounts/**, backend/apps/approvals/**, backend/
 - `Quality Engineer` — quality analysis, FMEA, verification
 - `Production Supervisor` — review line performance, assign actions
 - `Operations Manager` — approve improvement projects, review results
+- `Capacity Planner` — capacity plans, demand forecasts, scenarios, resource constraints
+- `Supply Chain / Materials Planner` — material availability, lead times, inventory constraints
+- `Maintenance Planner` — equipment availability, downtime, maintenance constraints
+- `Data Owner` — data access, retention and integration scope
 - `Administrator` — users, config, access
+- `Auditor / Compliance Reviewer` — review audit trails, approvals, evidence, controlled records
+- `IT / Security` — identity, integrations, security, monitoring, infrastructure
+
+Roles are fixed by ADR-007 (ERD Section 6).
 
 Permissions are `user_site_roles` (user × site × role), enforced in DRF
 permission classes. **Never** trust a site id from the request body (R-12).

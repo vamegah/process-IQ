@@ -9,15 +9,21 @@ Pattern: **Orchestrator owns the workflow. Specialists do bounded tasks.**
 A specialist may never approve its own recommendation or change a controlled
 setting (R-04).
 
-## Agents (names are fixed — do not add or rename)
-`orchestrator` (supervisor) and specialists:
-`quality`, `root_cause`, `six_sigma`, `lean`, `fmea`, `kaizen`,
-`production`, `knowledge`.
+## Agents (names are fixed by ADR-007 — do not add or rename)
+`orchestrator` (supervisor) and twelve specialists:
+`process_monitoring`, `quality`, `root_cause`, `six_sigma`, `lean`, `fmea`,
+`kaizen`, `production`, `knowledge`, `capacity_planning`,
+`demand_forecasting`, `resource_optimization`.
 
-Build order within this package:
+All agents are delivered by spec 04. Build order within this package:
 `orchestrator` → `knowledge` → `quality` → `root_cause` → `six_sigma`
-→ (later specs) `lean` → `fmea` → `kaizen` → `production`.
-Do not create all eight at once (R-07).
+→ `process_monitoring` → `lean` → `production` → `capacity_planning`
+→ `demand_forecasting` → `resource_optimization` → `fmea` → `kaizen`.
+Do not create them all at once (R-07).
+
+`demand_forecasting` obtains every forecast value from the `forecast_demand`
+tool, which runs a deterministic method in `forecast_service`. It never
+predicts a number itself (R-02).
 
 ## Agent execution contract — structured output ONLY
 Every agent returns this JSON shape. No free-form prose as the primary output.
@@ -64,7 +70,8 @@ Rules for output:
 `calculate_control_chart`, `calculate_process_capability`, `calculate_gage_rr`,
 `calculate_takt_time`, `analyze_bottlenecks`, `retrieve_approved_documents`,
 `create_fmea_draft`, `create_improvement_proposal`,
-`request_engineering_approval`.
+`request_engineering_approval`, `calculate_capacity`, `analyze_capacity_gap`,
+`simulate_capacity_scenario`, `forecast_demand`.
 
 Tools are thin wrappers over analytics_engine services or DB queries.
 Tools contain no statistics — they call the deterministic services.

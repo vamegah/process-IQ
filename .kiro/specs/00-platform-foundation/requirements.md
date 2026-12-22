@@ -2,22 +2,24 @@
 
 ## Introduction
 
-This spec covers Milestone 1 of UCT ProcessIQ, the platform foundation (build order step 1). Users log in, select an authorized Site, manage ProductionLines and Workstations, and see a Dashboard shell. Every action that matters is written to an append-only AuditLog.
+Spec 00 of UCT ProcessIQ (ERD v1.0, Phase 0 "Foundation"). It delivers login, role-based and site-scoped access, the Organization → Site → Department → ProductionLine → Workstation hierarchy, the append-only AuditLog, consistent API behavior, the Next.js shell with the Manufacturing Intelligence Dashboard frame, and the Docker development environment.
 
-This milestone serves business objective 5 (institutionalize improvement) by establishing traceability and access control that later specs depend on. It contains no AI agents, no analytics engine, no data imports, no defects and no investigations.
+This revision follows ADR-007, which makes the ERD the product baseline. Tasks 1, 2, 3.1 and 3.2 of the earlier plan are already merged and remain valid.
 
-The exit criteria from the architecture document are: users can log in, navigate the application, select an authorized manufacturing site, manage production lines and view manufacturing information.
+**ERD coverage:** FR-ADM-01, FR-ADM-02, FR-ADM-03, FR-ADM-06, FR-DATA-01 (hierarchy part), FR-DATA-ARCH-01, FR-DATA-ARCH-02, FR-DASH-01 (frame), FR-DASH-09, FR-IDP-08, FR-CFG-07 (identity part), API standards in Section 12.3, NFR-01, NFR-04, NFR-05, NFR-06, NFR-09, NFR-11, NFR-14, and acceptance criteria AC-01, AC-02 and AC-20.
 
-Source acceptance criteria covered: AC-01 (login and site access) and AC-02 (create production lines and workstations). Audit trail support from AC-12 is covered for the actions this milestone introduces.
+**Delivered by later specs:** enterprise OIDC/SAML single sign-on, claim mapping, JIT provisioning, MFA and break-glass accounts (spec 07); products and production orders (spec 01); dashboard values from real records (specs 01 to 05).
 
 ## Glossary
 
 - **ProcessIQ_Backend**: The Django REST Framework service that exposes the `/api/v1/` API.
 - **ProcessIQ_Frontend**: The Next.js (App Router, TypeScript) web application.
 - **Repository**: The UCT ProcessIQ monorepo containing frontend, backend and configuration.
+- **Environment**: One of Local, Development, Staging or Production, read from the `PROCESSIQ_ENVIRONMENT` setting.
+- **Local_Development_IdP**: The built-in email and password login used only outside Production.
 - **Dashboard**: The `/dashboard` page of the ProcessIQ_Frontend.
 - **User**: A person with an account in ProcessIQ_Backend.
-- **Role**: One of Technician, Manufacturing Engineer, Quality Engineer, Production Supervisor, Operations Manager, Administrator.
+- **Role**: One of Technician, Manufacturing Engineer, Quality Engineer, Production Supervisor, Operations Manager, Capacity Planner, Supply Chain / Materials Planner, Maintenance Planner, Data Owner, Administrator, Auditor / Compliance Reviewer, IT / Security.
 - **Organization**: The top-level owner of Sites.
 - **Site**: A manufacturing location belonging to one Organization. It is the unit of data isolation.
 - **Department**: A named grouping within a Site.
@@ -28,12 +30,13 @@ Source acceptance criteria covered: AC-01 (login and site access) and AC-02 (cre
 - **Access_Token**: A short-lived credential that authorizes API requests.
 - **Refresh_Token**: A longer-lived credential used only to obtain a new Access_Token.
 - **AuditLog**: The append-only record of actor, action, resource type, resource id, timestamp and metadata.
-- **KPI_Tile**: A Dashboard tile showing one of First Pass Yield, Open Defects, OEE or Active Improvements.
+- **KPI_Tile**: A Dashboard tile showing one ERD FR-DASH-01 measure: First Pass Yield, Open Defects, OEE, Active Improvements, Capacity Utilization, Demand Forecast, Capacity Gap or Remaining Capacity.
 - **Illustrative_Data_Label**: A visible label reading "Illustrative data" attached to any demonstration value.
 - **Request_Correlation_ID**: The value of the `X-Request-ID` response header.
 - **Controlled_Error_Response**: A JSON body of the form `{"error": {"code", "message", "details"}}`.
 
 ## Requirements
+
 ### Requirement 1: Authentication
 
 **User Story:** As any User, I want to log in and stay logged in, so that I can access my Site's data without re-entering credentials constantly.
@@ -47,6 +50,8 @@ Source acceptance criteria covered: AC-01 (login and site access) and AC-02 (cre
 5. IF a User submits an expired or invalid Refresh_Token to `POST /api/v1/auth/refresh/`, THEN THE ProcessIQ_Backend SHALL return HTTP 401.
 6. WHEN an authenticated User calls `POST /api/v1/auth/logout/`, THE ProcessIQ_Backend SHALL invalidate that User's Refresh_Token.
 7. IF a request to a protected endpoint carries no valid Access_Token, THEN THE ProcessIQ_Backend SHALL return HTTP 401.
+8. WHILE the Environment is Production, THE ProcessIQ_Backend SHALL reject every Local_Development_IdP login with HTTP 401.
+9. IF the ProcessIQ_Backend starts with the Environment set to Production and the Local_Development_IdP enabled, THEN THE ProcessIQ_Backend SHALL refuse to start and report the conflicting setting.
 
 ### Requirement 2: User profile and roles
 
@@ -55,7 +60,7 @@ Source acceptance criteria covered: AC-01 (login and site access) and AC-02 (cre
 #### Acceptance Criteria
 
 1. WHEN an authenticated User calls `GET /api/v1/users/me/`, THE ProcessIQ_Backend SHALL return that User's id, email, full name and UserSiteRole assignments.
-2. WHEN an authenticated User calls `GET /api/v1/roles/`, THE ProcessIQ_Backend SHALL return the six Roles.
+2. WHEN an authenticated User calls `GET /api/v1/roles/`, THE ProcessIQ_Backend SHALL return the twelve Roles.
 3. WHEN a User holding the Administrator Role at a Site calls `GET /api/v1/users/`, THE ProcessIQ_Backend SHALL return only Users who hold a UserSiteRole at Sites where the caller is an Administrator.
 4. IF a User who does not hold the Administrator Role at any Site calls `GET /api/v1/users/`, THEN THE ProcessIQ_Backend SHALL return HTTP 403.
 
@@ -105,11 +110,12 @@ Source acceptance criteria covered: AC-01 (login and site access) and AC-02 (cre
 1. THE ProcessIQ_Backend SHALL store Organization, Site, Department, ProductionLine and Workstation records in a hierarchy in which every Workstation is reachable to a Site.
 2. THE ProcessIQ_Backend SHALL store each Site with a name, location and IANA timezone.
 3. THE ProcessIQ_Backend SHALL store all timestamps in UTC.
-4. THE ProcessIQ_Backend SHALL assign every record in this milestone a UUID primary key.
+4. THE ProcessIQ_Backend SHALL assign every record in this spec a UUID primary key.
+5. THE ProcessIQ_Backend SHALL support more than one Organization, Site and Department in one deployment.
 
 ### Requirement 7: Audit log
 
-**User Story:** As an auditor, I want important actions recorded permanently, so that every change is traceable.
+**User Story:** As an Auditor / Compliance Reviewer, I want important actions recorded permanently, so that every change is traceable.
 
 #### Acceptance Criteria
 
@@ -118,14 +124,15 @@ Source acceptance criteria covered: AC-01 (login and site access) and AC-02 (cre
 3. WHEN a ProductionLine or Workstation is created or changed, THE ProcessIQ_Backend SHALL append an AuditLog row recording the actor, action, resource type and resource id.
 4. THE ProcessIQ_Backend SHALL store each AuditLog row with a UTC timestamp.
 5. IF code attempts to update or delete an existing AuditLog row, THEN THE ProcessIQ_Backend SHALL reject the operation.
+6. THE ProcessIQ_Backend SHALL expose no API endpoint that updates or deletes an AuditLog row.
 
 ### Requirement 8: Dashboard shell
 
-**User Story:** As any User, I want a Dashboard that shows my selected Site and key tiles, so that I have a starting point in the application.
+**User Story:** As any User, I want a Dashboard that shows my selected Site and the key measures, so that I have a starting point in the application.
 
 #### Acceptance Criteria
 
-1. WHEN a User opens `/dashboard`, THE ProcessIQ_Frontend SHALL show the selected Site and four KPI_Tiles for First Pass Yield, Open Defects, OEE and Active Improvements.
+1. WHEN a User opens `/dashboard`, THE ProcessIQ_Frontend SHALL show the selected Site and eight KPI_Tiles.
 2. WHILE Dashboard data is loading, THE ProcessIQ_Frontend SHALL show a loading state.
 3. IF Dashboard data fails to load, THEN THE ProcessIQ_Frontend SHALL show an error state.
 4. IF a User has no Accessible_Sites, THEN THE ProcessIQ_Frontend SHALL show an empty state on the Dashboard.
@@ -144,6 +151,9 @@ Source acceptance criteria covered: AC-01 (login and site access) and AC-02 (cre
 4. THE ProcessIQ_Frontend SHALL show explicit loading, empty and error states on every view that fetches data.
 5. WHEN a User opens `/production`, THE ProcessIQ_Frontend SHALL list ProductionLines and Workstations for the selected Site.
 6. IF the selected Site has no ProductionLines, THEN THE ProcessIQ_Frontend SHALL show an empty state on `/production`.
+7. THE ProcessIQ_Frontend SHALL display timestamps in the selected Site's timezone.
+8. THE ProcessIQ_Frontend SHALL make every shell page operable by keyboard alone.
+9. THE ProcessIQ_Frontend SHALL pass automated WCAG 2.1 AA checks on the `/login`, `/dashboard`, `/production` and `/admin` pages.
 
 ### Requirement 10: API standards
 
@@ -152,12 +162,13 @@ Source acceptance criteria covered: AC-01 (login and site access) and AC-02 (cre
 #### Acceptance Criteria
 
 1. THE ProcessIQ_Backend SHALL serve all endpoints under `/api/v1/`.
-2. THE ProcessIQ_Backend SHALL return a Controlled_Error_Response for every error response.
+2. THE ProcessIQ_Backend SHALL return a Controlled_Error_Response for every error response, including requests to paths that match no route.
 3. THE ProcessIQ_Backend SHALL include a Request_Correlation_ID on every response.
-4. THE ProcessIQ_Backend SHALL publish an OpenAPI schema at `/api/schema/` covering every endpoint in this milestone.
+4. THE ProcessIQ_Backend SHALL publish an OpenAPI schema at `/api/schema/` covering every endpoint in this spec.
 5. IF a request body fails validation, THEN THE ProcessIQ_Backend SHALL return HTTP 400 with field-level details.
 6. THE ProcessIQ_Backend SHALL read secrets only from environment variables.
 7. THE Repository SHALL contain an `.env.example` file and no real secrets.
+8. THE ProcessIQ_Backend SHALL provide a rate-limiting mechanism that later specs apply to specific endpoints, returning HTTP 429 with a Controlled_Error_Response when a limit is exceeded.
 
 ### Requirement 11: Development environment
 
@@ -165,6 +176,7 @@ Source acceptance criteria covered: AC-01 (login and site access) and AC-02 (cre
 
 #### Acceptance Criteria
 
-1. THE Repository SHALL provide a Docker Compose definition that starts the frontend, backend, PostgreSQL and Redis services.
+1. THE Repository SHALL provide a Docker Compose definition that starts the frontend, backend, Celery worker, PostgreSQL and Redis services.
 2. WHEN the Docker Compose stack is started with a populated `.env` file, THE ProcessIQ_Backend SHALL connect to PostgreSQL and apply database migrations successfully.
 3. THE Repository SHALL contain a README describing how to start the stack and run the verification commands.
+4. WHEN a commit is pushed or a pull request targets `main`, THE Repository's CI workflow SHALL run the policy, backend and frontend checks.

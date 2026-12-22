@@ -19,6 +19,12 @@ This package is the **only** place statistics are computed (R-02).
 | `takt_service.py` | Takt vs cycle time |
 | `bottleneck_service.py` | Throughput, station constraint |
 | `fmea_service.py` | Severity / Occurrence / Detection / Action Priority |
+| `capacity_service.py` | Available / required capacity, utilization, cushion, gap, throughput, labor and equipment capacity (ERD 9.3) |
+| `forecast_service.py` | Naive, moving average and seasonal naive forecasts; MAPE and bias |
+| `scenario_service.py` | Deterministic what-if recalculation through `capacity_service` (no random sampling) |
+| `kpi_test_service.py` | Two-sample t-test, two-proportion test, control-chart shift test for KPI change |
+
+Statistics not in this table need an ADR before they are built (R-17).
 
 ## Function contract (every service)
 - Pure function. Input: list/array of values + params. Output: plain dict.

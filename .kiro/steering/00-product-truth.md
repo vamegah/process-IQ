@@ -8,58 +8,60 @@ This file is the single source of truth for *what we are building*.
 If any other document, comment, or your own inference contradicts this file,
 **this file wins**. Do not "improve" the scope.
 
+Baseline: UCT ProcessIQ Enterprise Requirements Document (ERD) v1.0 with Section 23, adopted by ADR-007.
+Spec-by-spec mapping of every ERD requirement: `docs/ROADMAP.md`.
+
 ## Identity
 - Name: **UCT ProcessIQ**
-- Category: AI-powered Manufacturing Process Improvement Platform
+- Category: AI-Powered Manufacturing Process Excellence and Capacity Intelligence Platform
 - Tagline: "From manufacturing data to measurable improvement."
 - Current release: **standalone enterprise web app, Version 1.0**
-- Data source for v1: **simulated manufacturing datasets + user-uploaded CSV/Excel only.**
+- Data source for v1: **simulated manufacturing datasets + user-uploaded CSV/Excel.** Integrations are registry, mock connectors and gating only until Phase 4.
+- Design principle: **AI recommends; deterministic analytics calculates; evidence is traceable; humans approve controlled changes.**
 
 ## What ProcessIQ IS
-1. A manufacturing intelligence + continuous-improvement platform.
+1. A manufacturing engineering and capacity intelligence layer that complements UCT's MES, ERP, QMS, CMMS, planning and IoT systems.
 2. A decision-support system that produces **evidence-backed recommendations**.
-3. A human-in-the-loop system: engineers approve all process changes.
+3. A human-in-the-loop system: authorized humans approve every controlled change.
 4. A deterministic analytics engine wrapped in a multi-agent reasoning layer.
 
 ## What ProcessIQ IS NOT (do not build these)
-- NOT an autonomous manufacturing control system.
-- NOT connected to real MES / ERP / QMS / CMMS / IoT in v1.
+- NOT an autonomous manufacturing control system. No write-back to PLC, SCADA or validated equipment parameters.
+- NOT a replacement for MES, ERP, QMS, CMMS or planning systems. No writes to any external system in v1.0.
 - NOT a chatbot with a manufacturing theme.
 - NOT an educational / tutorial tool.
-- NOT a financial-savings calculator (no savings claims without validated baselines).
-- NOT a document-generation toy. Reports must be derived from stored records.
+- NOT a financial-savings calculator. No savings or cost figure without a validated baseline cost and an approved calculation.
+- NOT a document-generation toy. Reports are built only from stored records.
+- NOT allowed to use UCT proprietary production data without authorization.
 
-## Scope Ledger — MVP (v1.0)
+## Scope — v1.0 (ERD Section 5.1)
 
-IN SCOPE:
-- Auth + RBAC + site-scoped access
-- Organization → Site → ProductionLine → Workstation hierarchy
-- CSV/Excel import with validation
-- Defects, nonconformances, inspection records
-- Analytics: SPC, Cp/Cpk, FPY, OEE, Pareto, takt time, bottleneck
-- DMAIC investigation records with evidence links
-- AI investigation workflow (Orchestrator + Quality + Root Cause + Six Sigma + Knowledge)
-- Corrective actions + engineering approval gate
-- Kaizen improvement projects + metrics
-- Dashboard, AI Assistant UI, investigation workspace
-- Audit log of all important actions
+IN SCOPE, by spec:
+- **00** Auth (local dev IdP outside Production), 12 roles, site-scoped RBAC, org → site → department → line → workstation, audit log, API standards, app shell and dashboard frame
+- **01** Products, orders, CSV/Excel imports with validation, manufacturing records, lineage, Data Source Registry with mock connectors, data quality, units
+- **02** Analytics engine: SPC, capability, MSA, yield, OEE, Pareto, takt, bottleneck, FMEA scoring, capacity, demand forecasting, scenarios, KPI change tests
+- **03** Capacity Intelligence: resources, shifts, availability, demand, plans, analysis, gaps, bottlenecks, material readiness, scenarios, reports, `/capacity`
+- **04** DMAIC investigations, evidence, AI Assistant, orchestrator + 12 specialist agents, tool registry, knowledge center, AI model / residency / redaction / kill switch
+- **05** Nonconformances, CAPA with verification, FMEA UI, 6S audits with photos and capture modes, Kaizen, PDCA projects, improvement verification, reports
+- **06** Approval requests and matrices, separation of duties, delegation, SLA, governance gates, AI use-case registry, model release gate, security baseline
+- **07** Configuration: pilot programs, feature flags, SSO, retention, KPI baselines and success criteria, integration roadmap, bundles, health, decisions panel
 
 OUT OF SCOPE for v1.0 (reject any task touching these):
-- MES/ERP/QMS/CMMS/IoT live integrations
-- Predictive maintenance
-- Multi-site rollups (multi-site *data model* yes; cross-site *analytics* no)
-- Digital 6S audits UI (model may exist; no UI)
-- FMEA full UI (model may exist; no UI)
-- Autonomous parameter changes of any kind
-- Mobile native apps
-- LLM-computed statistics
+- Autonomous control of equipment; write-back to PLC, SCADA or any external system
+- Live MES / ERP / QMS / CMMS / IoT / planning integrations (Phase 4)
+- Automatic approval of engineering changes; automatic release of nonconforming product
+- Unvalidated financial savings calculations
+- Everything in the "Deferred" list of `docs/ROADMAP.md` (predictive maintenance, multi-site benchmarking, digital twin, optimization solver, causal analytics, real-time SPC streaming, knowledge graph, offline PWA beyond D-08, computer vision, approval analytics, energy KPIs)
+- LLM-computed numbers of any kind
 
-## The five business objectives (every feature must serve one)
-1. Improve quality — find defects, find causes, reduce rework.
-2. Improve productivity — find bottlenecks, motion, waiting.
-3. Improve process stability — detect abnormal variation.
-4. Improve operational efficiency — throughput and flow.
-5. Institutionalize improvement — capture knowledge, verify results.
+## Business objectives (every feature must serve one)
+- BO-01 Improve quality — defects, root causes, less rework and scrap.
+- BO-02 Improve productivity — bottlenecks, waiting, motion.
+- BO-03 Improve process stability — variation and abnormal conditions.
+- BO-04 Improve operational efficiency — utilization, throughput, flow.
+- BO-05 Institutionalize continuous improvement — knowledge, CAPA, verification.
+- BO-06 Improve capacity decisions — demand versus capacity across sites, lines, workstations, labor, equipment, shifts and materials.
+- BO-07 Enable evidence-based engineering — recommendations traceable to data, calculations, documents and human decisions.
 
 If a proposed feature serves none of these, it is out of scope. Say so.
 
@@ -67,11 +69,12 @@ If a proposed feature serves none of these, it is out of scope. Say so.
 - **T1.** Every AI finding is either (a) tied to `evidence_ids`, or (b) explicitly flagged
   `verification_required: true` and `validation_status: "hypothesis"`.
 - **T2.** An AI hypothesis is NEVER rendered in the UI as a confirmed root cause.
-- **T3.** All statistics are computed by `backend/apps/analytics_engine/`, never by an LLM.
-- **T4.** No controlled manufacturing change happens without `approval_requests` approval.
+- **T3.** All numbers — statistics, KPIs, capacity, forecasts, scenarios — are computed by `backend/apps/analytics_engine/`, never by an LLM.
+- **T4.** No controlled manufacturing change, disposition, capacity commitment or gated configuration change happens without an approved `ApprovalRequest`.
 - **T5.** All sample/demo numbers in the UI are visibly labeled "Illustrative data".
 - **T6.** Authorization is enforced server-side; hiding a button is not a control.
-- **T7.** Historical measurements, conclusions, and document versions are never overwritten.
+- **T7.** Historical measurements, conclusions, snapshots and document versions are never overwritten.
+- **T8.** No agent identity may approve any approval request, governance gate, model release or root-cause validation.
 
 ## Canonical glossary (use these exact names; see docs/GLOSSARY.md)
 | Concept | Canonical name | Do NOT call it |
@@ -86,16 +89,16 @@ If a proposed feature serves none of these, it is out of scope. Say so.
 | Proof attached to an investigation | `Evidence` | Attachment, File |
 | A site-scoped human approval | `ApprovalRequest` | Sign-off |
 | Measured KPI | `ProcessMetric` | Metric (unqualified) |
+| A what-if capacity calculation | `CapacityScenario` | Simulation (as a model name) |
+| A capacity planning record | `CapacityPlan` | Schedule |
+| Forecast demand | `DemandForecast` | Prediction |
+| A capacity limit | `CapacityConstraint` | Blocker |
+| A first-deployment scope | `PilotProgram` | Trial |
+| A registered origin of data | `DataSource` | Connector (as a model name) |
+| A required review | `GovernanceGate` | Checkpoint |
 
 ## Build order (non-negotiable — see 02-anti-drift-rules.md R-07)
-1. Platform foundation (auth, org/site, line/workstation, dashboard shell)
-2. Manufacturing data management (imports, defects, inspections)
-3. Analytics engine (deterministic, tested)
-4. AI orchestration + investigation workflow
-5. Lean / FMEA / Kaizen / corrective actions
-6. Dashboard + UX polish
-7. Governance + validation
-8. Deployment readiness
+00 platform foundation → 01 manufacturing data → 02 analytics engine → 03 capacity intelligence
+→ 04 AI investigation → 05 quality, risk and improvement → 06 approvals and governance → 07 configuration.
 
-**Do not build 8 independent agents before the data foundation and analytics
-engine exist.** If asked to, refuse and reference this file.
+**Do not build agents before the data foundation and analytics engine exist.** If asked to, refuse and reference this file.
