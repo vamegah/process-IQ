@@ -55,7 +55,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/config/settings.py`, `backend/config/settings_test.py`, `backend/config/common/tests/**`, `.env.example`
   - _Requirements: 1.9, 10.6, 10.8_
 
-- [ ] 4. Checkpoint
+- [x] 4. Checkpoint
   - Run `python manage.py check`, `python manage.py makemigrations --check --dry-run` and `python -m pytest -q`; ask the user if anything is unclear before continuing
 
 - [ ] 5. Accounts: User and Role models
