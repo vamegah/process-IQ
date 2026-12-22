@@ -55,3 +55,18 @@ class Role(TimeStampedModel):
 
     def __str__(self):
         return self.name
+
+
+class UserSiteRole(TimeStampedModel):
+    user = models.ForeignKey(User, on_delete=models.PROTECT, related_name="site_roles")
+    site = models.ForeignKey("organizations.Site", on_delete=models.PROTECT, related_name="user_roles")
+    role = models.ForeignKey(Role, on_delete=models.PROTECT, related_name="user_site_roles")
+
+    class Meta:
+        db_table = "user_site_roles"
+        constraints = [
+            models.UniqueConstraint(fields=["user", "site", "role"], name="unique_user_site_role"),
+        ]
+
+    def __str__(self):
+        return f"{self.user_id} / {self.site_id} / {self.role_id}"
