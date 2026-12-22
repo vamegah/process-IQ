@@ -108,6 +108,25 @@
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1797974683642
       }
+    ],
+    "6.1 Create the hierarchy models and migrations": [
+      {
+        "executionId": "7c7f3b0e-a1f4-45a3-9464-107193b4463b",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797976396487
+      },
+      {
+        "executionId": "7c7f3b0e-a1f4-45a3-9464-107193b4463b",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797976660678
+      }
+    ],
+    "6. Organizations: Organization, Site, Department": [
+      {
+        "executionId": "7c7f3b0e-a1f4-45a3-9464-107193b4463b",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797976661030
+      }
     ]
   }
 }

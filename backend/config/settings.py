@@ -73,6 +73,7 @@ INSTALLED_APPS = [
     "corsheaders",
     "drf_spectacular",
     "apps.accounts",
+    "apps.organizations",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
