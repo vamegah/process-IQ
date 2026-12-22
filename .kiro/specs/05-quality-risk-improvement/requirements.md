@@ -180,3 +180,128 @@ Spec 05 of UCT ProcessIQ (ERD v1.0 Sections 8.6 to 8.10 and 23.8, Phase 3 "Impro
 1. THE ProcessIQ_Frontend SHALL show on the Dashboard the CorrectiveActions and improvement proposals awaiting approval at the selected Site.
 2. THE ProcessIQ_Frontend SHALL show on the Dashboard ImprovementProject progress and before-and-after verification status.
 3. WHERE a Dashboard value is not derived from stored records, THE ProcessIQ_Frontend SHALL show an Illustrative_Data_Label next to it.
+
+<!-- ERD v1.1 additions (ADR-010). Requirements 14 to 23 extend this spec; Requirements 1 to 13 are unchanged.
+     ERD v1.1 coverage: FR-CI-01 to FR-CI-04, FR-CI-05 and FR-CI-06 (corrective-action drafts), FR-CI-07 to FR-CI-10,
+     FR-CAPX-04, FR-KNWX-01 to FR-KNWX-04, FR-KNWX-07 to FR-KNWX-09, FR-CFG-CI-01, 02, 04, 05, 06,
+     FR-CFG-KNWX-01, 02, 04, 07 (voice default), the pattern_detection_service and effectiveness_service rows,
+     the Pattern Detection agent, the /problem-solving and /knowledge/gaps routes, and acceptance criteria
+     AC-CI-01 to AC-CI-05, AC-CAPX-02, AC-KNWX-01, AC-KNWX-02, AC-KNWX-04, AC-42, AC-44 to AC-49, AC-51.
+     effectiveness_service wraps kpi_test_service (spec 02) and adds the "inconclusive" result (ADR-010 decision 6). -->
+
+### Requirement 14: 8-Step and A3 problem solving
+
+**User Story:** As a Manufacturing Engineer, I want 8-Step and A3 workflows alongside DMAIC, so that each problem uses the method that fits it.
+
+#### Acceptance Criteria
+
+1. WHEN an Investigation is created, THE ProcessIQ_Backend SHALL record its methodology as one of `dmaic`, `8step` or `a3` from those enabled for the Site.
+2. THE ProcessIQ_Backend SHALL store each problem-solving workflow with methodology, current step, status and owner, and each step with number, name, status, content, completer and completion time.
+3. WHEN a User calls `POST /api/v1/problem-solving/workflows/{id}/advance/`, THE ProcessIQ_Backend SHALL move the workflow to its next step and record any AI assistance used in the completed step.
+4. WHEN an Investigation changes methodology, THE ProcessIQ_Backend SHALL keep the earlier workflow and its history unchanged and start a new workflow.
+5. THE ProcessIQ_Backend SHALL expose `GET, POST /api/v1/problem-solving/workflows/` and `GET, POST /api/v1/problem-solving/workflows/{id}/steps/`.
+6. WHEN a User opens `/problem-solving`, THE ProcessIQ_Frontend SHALL list workflows for the selected Site with methodology, current step and owner.
+
+### Requirement 15: Pattern detection
+
+**User Story:** As a Quality Engineer, I want recurring issues and repeated causes detected across investigations, so that systemic problems are not treated as one-offs.
+
+#### Acceptance Criteria
+
+1. THE ProcessIQ_Backend SHALL detect recurring issues, emerging risks and repeated root causes with the Analytics_Engine `pattern_detection_service` across Investigations and Manufacturing_Records at the caller's Accessible_Sites.
+2. THE ProcessIQ_Backend SHALL store each detected pattern with type, scope, detection time, severity, status, Evidence references and linked Investigations.
+3. THE `pattern_detection_service` SHALL return, for each pattern, the rule and data that produced it.
+4. WHEN a User calls `POST /api/v1/improvements/patterns/{id}/link/`, THE ProcessIQ_Backend SHALL link the pattern to an Investigation.
+5. THE ProcessIQ_Backend SHALL provide the Pattern Detection Specialist_Agent and the `detect_investigation_patterns` tool.
+6. THE ProcessIQ_Backend SHALL make pattern detection sensitivity and scope configurable.
+7. THE ProcessIQ_Backend SHALL expose `GET /api/v1/improvements/patterns/`.
+
+### Requirement 16: Corrective action drafts
+
+**User Story:** As a Quality Engineer, I want corrective actions drafted from the investigation trail, so that I start from a complete draft that I still approve.
+
+#### Acceptance Criteria
+
+1. WHEN a corrective-action draft is generated under spec 04 Requirement 17, THE ProcessIQ_Backend SHALL store it as a draft and SHALL NOT create a CorrectiveAction from it.
+2. WHEN an authorized User approves a corrective-action draft, THE ProcessIQ_Backend SHALL create the CorrectiveAction from it and record the approver.
+3. IF an agent identity attempts to approve a corrective-action draft, THEN THE ProcessIQ_Backend SHALL reject it.
+
+### Requirement 17: Shift visibility
+
+**User Story:** As a Production Supervisor, I want improvement status by shift and role, so that work handed over between shifts is not lost.
+
+#### Acceptance Criteria
+
+1. THE ProcessIQ_Backend SHALL record per Site and shift the number of open Investigations, overdue CorrectiveActions and active improvement initiatives on the configured schedule.
+2. WHEN a User calls `GET /api/v1/improvements/shift-visibility/`, THE ProcessIQ_Backend SHALL return the counts per shift and role for the caller's Accessible_Sites.
+3. THE ProcessIQ_Backend SHALL make the shift visibility schedule and role visibility configurable.
+
+### Requirement 18: Effectiveness verification classification
+
+**User Story:** As an Operations Manager, I want every improvement result classified, so that a fluctuation or an unclear result is never reported as success.
+
+#### Acceptance Criteria
+
+1. WHEN a User calls `POST /api/v1/improvements/{id}/effectiveness/`, THE ProcessIQ_Backend SHALL evaluate the change with the Analytics_Engine `effectiveness_service` and classify it as `meaningful_change`, `temporary_fluctuation` or `inconclusive`.
+2. THE ProcessIQ_Backend SHALL store each result with metric, baseline value, after value, statistical test, confidence level and classification.
+3. IF the data is insufficient for the configured test, THEN THE `effectiveness_service` SHALL return `inconclusive` and SHALL NOT return `meaningful_change`.
+4. THE ProcessIQ_Backend SHALL make the default statistical test and confidence level configurable, and SHALL seed a 95 percent confidence level.
+5. THE Analytics_Engine SHALL include known-answer, edge-case and reproducibility tests for `effectiveness_service` and `pattern_detection_service`.
+
+### Requirement 19: Bottleneck to improvement project
+
+**User Story:** As a Manufacturing Engineer, I want a capacity bottleneck turned into an improvement project, so that constraints lead directly to improvement work.
+
+#### Acceptance Criteria
+
+1. WHEN an authorized User converts a Capacity_Constraint, THE ProcessIQ_Backend SHALL create a Lean or Kaizen ImprovementProject linked to it with baseline and target Improvement_Metrics.
+2. THE ProcessIQ_Backend SHALL obtain the baseline value from the stored Analysis_Result that found the constraint.
+3. THE Tool_Registry SHALL provide `convert_bottleneck_to_project`, which creates the ImprovementProject in draft and SHALL NOT approve it.
+
+### Requirement 20: Knowledge-gap detection
+
+**User Story:** As a Manufacturing Engineer, I want missing, outdated or concentrated knowledge flagged, so that critical know-how gets written down.
+
+#### Acceptance Criteria
+
+1. THE ProcessIQ_Backend SHALL detect knowledge gaps of type `missing`, `outdated` or `concentrated` from approved-knowledge coverage, document age and personnel concentration.
+2. THE ProcessIQ_Backend SHALL store each gap with topic, process, equipment, type, concentration score, status and assignee, and create a documentation backlog item.
+3. WHEN a User views a gap, THE ProcessIQ_Frontend SHALL show the signals that produced it.
+4. WHEN a User calls `POST /api/v1/knowledge/gaps/{id}/assign/`, THE ProcessIQ_Backend SHALL record the assignee.
+5. WHEN a User opens `/knowledge/gaps`, THE ProcessIQ_Frontend SHALL show the documentation backlog for the selected Site.
+6. THE ProcessIQ_Backend SHALL make the document age and concentration thresholds configurable and SHALL expose `GET /api/v1/knowledge/gaps/` and the `get_knowledge_gaps` tool.
+
+### Requirement 21: Voice capture
+
+**User Story:** As a Technician, I want to report issues by voice, so that I can record problems on the shop floor without typing.
+
+#### Acceptance Criteria
+
+1. WHEN a User submits audio to `POST /api/v1/knowledge/voice-capture/`, THE ProcessIQ_Backend SHALL transcribe it with the configured provider and store the transcript with status `pending_confirmation`.
+2. IF a transcript has not been confirmed by its User, THEN THE ProcessIQ_Backend SHALL NOT save it to any Investigation or report.
+3. WHEN the User calls `POST /api/v1/knowledge/voice-capture/{id}/confirm/`, THE ProcessIQ_Backend SHALL save the confirmed transcript to its linked record with the submitting User's identity and append an AuditLog row.
+4. THE ProcessIQ_Backend SHALL apply the Site's Residency_Policy and Redaction_Profile to every transcription call.
+5. THE ProcessIQ_Backend SHALL make voice capture enablement, languages and transcription provider configurable per Site, and SHALL seed voice capture as disabled until approved.
+6. THE Tool_Registry SHALL provide `transcribe_voice_capture`.
+
+### Requirement 22: Procedure change impact
+
+**User Story:** As a Quality Engineer, I want to see what a procedure revision affects before it is approved, so that open work is updated with it.
+
+#### Acceptance Criteria
+
+1. WHEN a work instruction or SOP Knowledge_Document revision is submitted, THE ProcessIQ_Backend SHALL list the open Investigations, CorrectiveActions, FMEA_Items and training records that reference the document.
+2. WHEN a User calls `GET /api/v1/knowledge/documents/{id}/change-impacts/`, THE ProcessIQ_Backend SHALL return that impact list with its summary.
+3. THE ProcessIQ_Frontend SHALL show the impact list in the document version view and link it to the revision's Approval_Request.
+4. THE ProcessIQ_Backend SHALL make the checked record types configurable and SHALL provide the `get_procedure_change_impact` tool.
+
+### Requirement 23: Configuration defaults for improvement extensions
+
+**User Story:** As an Administrator, I want the new improvement methods to start from safe defaults, so that sites opt in deliberately.
+
+#### Acceptance Criteria
+
+1. WHEN the ProcessIQ_Backend is first deployed, THE ProcessIQ_Backend SHALL seed DMAIC as enabled and 8-Step and A3 as disabled for every Site, each with the Pending_Confirmation_Flag.
+2. THE Configuration_UI SHALL list every seeded value from Requirements 14 to 22 in the "Decisions requiring confirmation" panel until it is confirmed.
+
+Additional glossary terms for Requirements 14 to 23: **Manufacturing_Record** is defined in spec 01; **Capacity_Constraint** in spec 03; **Specialist_Agent**, **Tool_Registry**, **Residency_Policy** and **Redaction_Profile** in spec 04; **Approval_Request** in spec 06; **Pending_Confirmation_Flag** and **Configuration_UI** in spec 07.

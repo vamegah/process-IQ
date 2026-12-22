@@ -149,6 +149,36 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
+## ADR-010 — ERD v1.1 additions and their conflict resolutions
+
+- **Status:** proposed
+- **Date:** 2026-12-22
+- **Extends:** ADR-007 (ERD v1.0 baseline). No earlier ADR is edited.
+- **Needed by:** specs 03 to 10
+
+**Context.** The user supplied the ERD v1.1 specification update package: process control and monitoring, quality intelligence, capacity extensions, continuous improvement extensions, knowledge extensions, golden-batch replication and customer governance. The package asks for conflicts to be flagged, not resolved silently. The user accepted the resolutions below. Details are in `docs/CHANGELOG.md`.
+
+**Decision.**
+1. **Agents.** Seven new specialist agents: `recipe_context`, `defect_classification`, `virtual_metrology`, `golden_batch`, `transfer_readiness`, `pattern_detection`, `customer_evidence`. The package lists eight, but the Process Monitoring agent already exists, so its responsibilities are extended instead.
+2. **Tables.** The package's groups define 38 tables (the summary says 34). `customers` and `customer_products` are added because `customer_id` has no owning table. Total: 40.
+3. **Phase 4.** Edge data contracts, the process knowledge graph, ML defect classification, virtual metrology, cleanliness analytics, customer views and evidence packs, and multi-site capacity pooling are specified now and marked Phase 4. They are not built in v1.0 until a new ADR opens Phase 4.
+4. **Dependencies.** PCA and PLS need a library ADR before they are added. Autoencoder models and the voice transcription provider each need their own ADR. Autoencoders are Phase 4.
+5. **Golden profiles.** A golden profile proposes centerlines and limits that take effect only through an approved `golden_profile_approval` request. `spc_service` keeps calculating control limits from the actual process.
+6. **Duplicates.** FR-CAPX-03 restates FR-CAP-05 and FR-GOVX-09 restates FR-GLD-04; both IDs are kept and mapped to one implementation. `effectiveness_service` wraps `kpi_test_service` and adds the `inconclusive` result.
+7. **Engineering change proposals.** An ECP is a record decided by an `ApprovalRequest` of action type `process_change`. New action types: `monitoring_model_approval`, `classification_model_approval`, `vm_model_approval`, `golden_profile_approval`, `transfer_apply`, `capacity_plan_freeze`, `evidence_pack_export`.
+8. **Glossary.** `Investigation` becomes a problem-solving effort using DMAIC, 8-Step or A3.
+9. **Customer access.** Customer-scoped data needs both customer authorization and site access.
+10. **Placement.** Each v1.1 item goes in the spec that owns its domain and dependencies. The package's roadmap phase is recorded as metadata.
+
+**Spec placement.** FR-CAPX (except 04) extends spec 03. Lesson reuse, drafts and the investigation timeline extend spec 04. 8-Step and A3, pattern detection, corrective-action drafts, shift visibility, effectiveness, bottleneck-to-project, knowledge gaps, voice capture and procedure impact extend spec 05. ECPs and the new action types extend spec 06. New spec 08 holds groups A and B. New spec 09 holds group F. New spec 10 holds group G.
+
+**Consequences.**
+- Existing requirement and acceptance IDs are unchanged. New requirements are appended.
+- New backend apps `process_control`, `golden_profiles` and `customer_quality`, and new routes `/process-monitoring`, `/golden-profiles`, `/transfers`, `/customer-quality`, `/problem-solving` and `/knowledge/gaps`, are added to steering and the phase-scope policy.
+- Spec 00 is not affected.
+
+---
+
 ## Backlog
 
 Items noticed during work that are not in any task (R-10). Add them here instead of implementing them.

@@ -1,72 +1,199 @@
 {
-  "currentSpec": "00-platform-foundation",
-  "note": "Areas of the current spec and every earlier spec are open; areas of later specs are blocked (R-07). To start a spec, set currentSpec to its name. Areas not listed for any spec (backend/config, frontend/src/components, docs, ...) are not phase-gated.",
-  "specOrder": [
-    "00-platform-foundation",
-    "01-manufacturing-data",
-    "02-analytics-engine",
-    "03-capacity-intelligence",
-    "04-ai-investigation",
-    "05-quality-risk-improvement",
-    "06-approvals-governance",
-    "07-configuration"
-  ],
-  "specAreas": {
-    "00-platform-foundation": {
-      "backendApps": ["accounts", "organizations", "production", "audit_logs"],
-      "backendPackages": [],
-      "frontendRoutes": ["dashboard", "production", "admin"],
-      "frontendFeatures": ["production"]
-    },
-    "01-manufacturing-data": {
-      "backendApps": ["quality"],
-      "backendPackages": [],
-      "frontendRoutes": ["quality"],
-      "frontendFeatures": ["quality"]
-    },
-    "02-analytics-engine": {
-      "backendApps": ["analytics_engine"],
-      "backendPackages": [],
-      "frontendRoutes": ["analytics"],
-      "frontendFeatures": ["analytics"]
-    },
-    "03-capacity-intelligence": {
-      "backendApps": ["capacity"],
-      "backendPackages": [],
-      "frontendRoutes": ["capacity"],
-      "frontendFeatures": ["capacity"]
-    },
-    "04-ai-investigation": {
-      "backendApps": ["investigations", "knowledge"],
-      "backendPackages": ["ai_engine"],
-      "frontendRoutes": ["ai-assistant", "investigations", "knowledge"],
-      "frontendFeatures": ["ai", "investigations"]
-    },
-    "05-quality-risk-improvement": {
-      "backendApps": ["risk_management", "audits", "improvements"],
-      "backendPackages": [],
-      "frontendRoutes": ["risk", "audits", "improvements", "lean", "reports"],
-      "frontendFeatures": ["improvements", "audits"]
-    },
-    "06-approvals-governance": {
-      "backendApps": ["approvals"],
-      "backendPackages": [],
-      "frontendRoutes": [],
-      "frontendFeatures": []
-    },
-    "07-configuration": {
-      "backendApps": ["configuration"],
-      "backendPackages": [],
-      "frontendRoutes": [],
-      "frontendFeatures": ["configuration"]
-    }
-  },
-  "blockedPaths": [
-    ".git/",
-    ".env",
-    ".env."
-  ],
-  "allowedPaths": [
-    ".env.example"
-  ]
+    "currentSpec":  "00-platform-foundation",
+    "note":  "Areas of the current spec and every earlier spec are open; areas of later specs are blocked (R-07). To start a spec, set currentSpec to its name. Areas not listed for any spec (backend/config, frontend/src/components, docs, ...) are not phase-gated.",
+    "specOrder":  [
+                      "00-platform-foundation",
+                      "01-manufacturing-data",
+                      "02-analytics-engine",
+                      "03-capacity-intelligence",
+                      "04-ai-investigation",
+                      "05-quality-risk-improvement",
+                      "06-approvals-governance",
+                      "07-configuration",
+                      "08-process-control-quality",
+                      "09-golden-profiles-transfers",
+                      "10-customer-quality-governance"
+                  ],
+    "specAreas":  {
+                      "00-platform-foundation":  {
+                                                     "backendApps":  [
+                                                                         "accounts",
+                                                                         "organizations",
+                                                                         "production",
+                                                                         "audit_logs"
+                                                                     ],
+                                                     "backendPackages":  [
+
+                                                                         ],
+                                                     "frontendRoutes":  [
+                                                                            "dashboard",
+                                                                            "production",
+                                                                            "admin"
+                                                                        ],
+                                                     "frontendFeatures":  [
+                                                                              "production"
+                                                                          ]
+                                                 },
+                      "01-manufacturing-data":  {
+                                                    "backendApps":  [
+                                                                        "quality"
+                                                                    ],
+                                                    "backendPackages":  [
+
+                                                                        ],
+                                                    "frontendRoutes":  [
+                                                                           "quality"
+                                                                       ],
+                                                    "frontendFeatures":  [
+                                                                             "quality"
+                                                                         ]
+                                                },
+                      "02-analytics-engine":  {
+                                                  "backendApps":  [
+                                                                      "analytics_engine"
+                                                                  ],
+                                                  "backendPackages":  [
+
+                                                                      ],
+                                                  "frontendRoutes":  [
+                                                                         "analytics"
+                                                                     ],
+                                                  "frontendFeatures":  [
+                                                                           "analytics"
+                                                                       ]
+                                              },
+                      "03-capacity-intelligence":  {
+                                                       "backendApps":  [
+                                                                           "capacity"
+                                                                       ],
+                                                       "backendPackages":  [
+
+                                                                           ],
+                                                       "frontendRoutes":  [
+                                                                              "capacity"
+                                                                          ],
+                                                       "frontendFeatures":  [
+                                                                                "capacity"
+                                                                            ]
+                                                   },
+                      "04-ai-investigation":  {
+                                                  "backendApps":  [
+                                                                      "investigations",
+                                                                      "knowledge"
+                                                                  ],
+                                                  "backendPackages":  [
+                                                                          "ai_engine"
+                                                                      ],
+                                                  "frontendRoutes":  [
+                                                                         "ai-assistant",
+                                                                         "investigations",
+                                                                         "knowledge"
+                                                                     ],
+                                                  "frontendFeatures":  [
+                                                                           "ai",
+                                                                           "investigations"
+                                                                       ]
+                                              },
+                      "05-quality-risk-improvement":  {
+                                                          "backendApps":  [
+                                                                              "risk_management",
+                                                                              "audits",
+                                                                              "improvements"
+                                                                          ],
+                                                          "backendPackages":  [
+
+                                                                              ],
+                                                          "frontendRoutes":  [
+                                                                                 "risk",
+                                                                                 "audits",
+                                                                                 "improvements",
+                                                                                 "lean",
+                                                                                 "reports",
+                                                                                 "problem-solving"
+                                                                             ],
+                                                          "frontendFeatures":  [
+                                                                                   "improvements",
+                                                                                   "audits"
+                                                                               ]
+                                                      },
+                      "06-approvals-governance":  {
+                                                      "backendApps":  [
+                                                                          "approvals"
+                                                                      ],
+                                                      "backendPackages":  [
+
+                                                                          ],
+                                                      "frontendRoutes":  [
+
+                                                                         ],
+                                                      "frontendFeatures":  [
+
+                                                                           ]
+                                                  },
+                      "07-configuration":  {
+                                               "backendApps":  [
+                                                                   "configuration"
+                                                               ],
+                                               "backendPackages":  [
+
+                                                                   ],
+                                               "frontendRoutes":  [
+
+                                                                  ],
+                                               "frontendFeatures":  [
+                                                                        "configuration"
+                                                                    ]
+                                           },
+                      "08-process-control-quality":  {
+                                                         "backendApps":  [
+                                                                             "process_control"
+                                                                         ],
+                                                         "backendPackages":  [
+
+                                                                             ],
+                                                         "frontendRoutes":  [
+                                                                                "process-monitoring"
+                                                                            ],
+                                                         "frontendFeatures":  [
+                                                                                  "process_control"
+                                                                              ]
+                                                     },
+                      "09-golden-profiles-transfers":  {
+                                                           "backendApps":  [
+                                                                               "golden_profiles"
+                                                                           ],
+                                                           "backendPackages":  [
+
+                                                                               ],
+                                                           "frontendRoutes":  [
+                                                                                  "golden-profiles",
+                                                                                  "transfers"
+                                                                              ],
+                                                           "frontendFeatures":  [
+                                                                                    "golden_profiles"
+                                                                                ]
+                                                       },
+                      "10-customer-quality-governance":  {
+                                                             "backendApps":  [
+                                                                                 "customer_quality"
+                                                                             ],
+                                                             "backendPackages":  [
+
+                                                                                 ],
+                                                             "frontendRoutes":  [
+                                                                                    "customer-quality"
+                                                                                ],
+                                                             "frontendFeatures":  [
+                                                                                      "customer_quality"
+                                                                                  ]
+                                                         }
+                  },
+    "blockedPaths":  [
+                         ".git/",
+                         ".env",
+                         ".env."
+                     ],
+    "allowedPaths":  [
+                         ".env.example"
+                     ]
 }

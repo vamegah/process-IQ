@@ -30,7 +30,7 @@ backend/apps/
   accounts/ organizations/ production/ quality/
   investigations/ analytics_engine/ capacity/ improvements/
   risk_management/ audits/ knowledge/ approvals/ audit_logs/
-  configuration/
+  configuration/ process_control/ golden_profiles/ customer_quality/
 backend/ai_engine/
   orchestrator/ agents/ tools/ prompts/ schemas/ evaluations/
 ```

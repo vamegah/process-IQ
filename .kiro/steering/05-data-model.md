@@ -60,6 +60,24 @@ unless it is a pure lookup/join table.
   `criteria_evaluations`, `integration_roadmap_items`,
   `integration_readiness_checks`, `data_contracts`, `integration_mock_connectors`
 
+ERD v1.1 additions (ADR-010; 38 tables from the package plus `customers` and `customer_products`):
+- Capacity (spec 03): `capacity_pool_views`, `capacity_pool_entries`, `capacity_plan_freezes`,
+  `labor_skill_requirements`, `demand_capacity_scenario_templates`
+- Investigations and knowledge (specs 04, 05): `investigation_drafts`, `investigation_timelines`,
+  `lesson_reuse_suggestions`, `problem_solving_workflows`, `problem_solving_steps`,
+  `investigation_patterns`, `shift_improvement_visibility`, `improvement_effectiveness_records`,
+  `knowledge_gap_records`, `voice_capture_records`, `procedure_change_impacts`
+- Approvals (spec 06): `engineering_change_proposals`
+- Process control and quality (spec 08): `process_signals`, `process_monitoring_models`,
+  `anomaly_events`, `control_plans`, `control_plan_items`, `recipe_registry`, `edge_data_contracts`,
+  `defect_classification_models`, `defect_classification_results`, `virtual_metrology_models`,
+  `virtual_metrology_predictions`, `msa_health_records`, `nonconformance_disposition_suggestions`,
+  `cleanliness_records`
+- Golden profiles and transfers (spec 09): `golden_profiles`, `golden_profile_bundles`,
+  `site_transfer_readiness`, `virtual_trial_runs`
+- Customer quality (spec 10): `customers`, `customer_products`, `customer_quality_views`,
+  `customer_evidence_packs`, `customer_evidence_pack_items`
+
 Tables a spec's design adds beyond this list need an ADR and an update here (R-06).
 
 ## Invariants (enforce in model validation, not just the UI)

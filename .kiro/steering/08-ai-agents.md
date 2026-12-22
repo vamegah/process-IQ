@@ -21,6 +21,14 @@ All agents are delivered by spec 04. Build order within this package:
 → `demand_forecasting` → `resource_optimization` → `fmea` → `kaizen`.
 Do not create them all at once (R-07).
 
+ERD v1.1 adds seven specialists (ADR-010), built with their owning spec:
+`pattern_detection` (spec 05), `recipe_context`, `defect_classification`,
+`virtual_metrology` (spec 08), `golden_batch`, `transfer_readiness` (spec 09),
+`customer_evidence` (spec 10, Phase 4). Spec 08 also extends `process_monitoring`
+to evaluate and triage anomaly events. Predictions and classifications always carry
+model version and confidence and are labeled as predictions. `golden_batch` and
+`transfer_readiness` only create proposals; they never apply a transfer or change a limit.
+
 `demand_forecasting` obtains every forecast value from the `forecast_demand`
 tool, which runs a deterministic method in `forecast_service`. It never
 predicts a number itself (R-02).
@@ -72,6 +80,17 @@ Rules for output:
 `create_fmea_draft`, `create_improvement_proposal`,
 `request_engineering_approval`, `calculate_capacity`, `analyze_capacity_gap`,
 `simulate_capacity_scenario`, `forecast_demand`.
+
+Added by ERD v1.1: `get_process_signals`, `calculate_multivariate_anomaly`,
+`get_recipe_context`, `get_control_plan`, `predict_defect_class`,
+`predict_virtual_metrology`, `get_msa_health`, `suggest_disposition`,
+`get_cleanliness_records`, `get_capacity_pool`, `convert_bottleneck_to_project`,
+`get_problem_solving_workflow`, `detect_investigation_patterns`,
+`generate_investigation_draft`, `get_knowledge_gaps`, `transcribe_voice_capture`,
+`suggest_lesson_reuse`, `get_procedure_change_impact`, `derive_golden_profile`,
+`evaluate_transfer_readiness`, `simulate_virtual_trial`, `get_customer_scoped_data`,
+`generate_customer_evidence_pack`, `generate_investigation_timeline`,
+`create_engineering_change_proposal`.
 
 Tools are thin wrappers over analytics_engine services or DB queries.
 Tools contain no statistics — they call the deterministic services.

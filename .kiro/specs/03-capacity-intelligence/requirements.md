@@ -180,3 +180,78 @@ ProcessIQ is an engineering intelligence layer next to UCT's planning systems. I
 1. WHEN a User requests a capacity report, THE Capacity_Module SHALL build it only from stored Capacity_Snapshots, Capacity_Scenarios and Analysis_Results.
 2. THE Capacity_Module SHALL allow filtering a capacity report by Site, ProductionLine, Product and period.
 3. THE Capacity_Module SHALL list in every capacity report the data gaps and skipped adjustments that limit its accuracy.
+
+<!-- ERD v1.1 additions (ADR-010). Requirements 14 to 19 extend this spec; Requirements 1 to 13 are unchanged.
+     ERD v1.1 coverage: FR-CAPX-01, FR-CAPX-02 (feasibility part), FR-CAPX-03, FR-CAPX-05 to FR-CAPX-09,
+     FR-CFG-CAPX-01 to 06, AC-CAPX-01, AC-CAPX-03 to AC-CAPX-05, AC-40, AC-41, AC-43.
+     FR-CAPX-03 restates FR-CAP-05 and is met by Requirement 4 plus Requirement 14 (ADR-010 decision 6).
+     FR-CAPX-04 (bottleneck to improvement project) is in spec 05 Requirement 19, because improvement
+     projects are built there. The readiness-gate link of FR-CAPX-02 is in spec 09 Requirement 4. -->
+
+### Requirement 14: Product-mix capacity settings
+
+**User Story:** As a Capacity Planner, I want changeover, yield and maintenance allowances set per line, so that product-mix-aware capacity uses each line's real conditions.
+
+#### Acceptance Criteria
+
+1. THE Capacity_Module SHALL store per ProductionLine the changeover time, yield adjustment and maintenance allowance used by capacity analysis.
+2. WHEN a capacity analysis runs, THE Capacity_Module SHALL pass the line's settings to the Analytics_Engine together with the product mix.
+3. WHEN two products with different changeover times are mixed differently on the same line, THE Capacity_Module SHALL return different available capacity for the two mixes.
+
+### Requirement 15: Labor skill modeling
+
+**User Story:** As a Production Supervisor, I want labor capacity limited by skills, qualifications, shifts and overtime, so that headcount alone does not overstate capacity.
+
+#### Acceptance Criteria
+
+1. THE Capacity_Module SHALL store labor skill requirements per Workstation with skill code, required level and qualified Users.
+2. WHEN labor capacity is calculated, THE Capacity_Module SHALL count only hours of qualified Users at the required level, within their shifts and overtime limits.
+3. WHEN the same headcount is analyzed with and without skill requirements, THE Capacity_Module SHALL return a lower or equal labor capacity with skill requirements and report the difference.
+4. THE Capacity_Module SHALL make skill definitions and qualification sources configurable.
+5. THE Capacity_Module SHALL expose `GET, POST /api/v1/capacity/labor-skills/`.
+
+### Requirement 16: Scenario templates
+
+**User Story:** As a Capacity Planner, I want ready-made scenario templates, so that common what-if questions start from a known setup.
+
+#### Acceptance Criteria
+
+1. THE Capacity_Module SHALL provide scenario templates of type demand increase, shift addition, cycle-time reduction and downtime reduction, each with parameters and status.
+2. WHEN a User applies a template, THE Capacity_Module SHALL create a Capacity_Scenario from it and log every assumption the template supplied.
+3. THE Capacity_Module SHALL make the template library configurable and SHALL seed the four default templates.
+4. THE Capacity_Module SHALL expose `GET, POST /api/v1/capacity/scenario-templates/`.
+
+### Requirement 17: Capacity plan freeze
+
+**User Story:** As an Operations Manager, I want approved capacity plans frozen, so that a committed plan cannot be changed silently.
+
+#### Acceptance Criteria
+
+1. WHEN a User calls `POST /api/v1/capacity/plans/{id}/freeze/` on an approved Capacity_Plan, THE Capacity_Module SHALL create a pending Approval_Request of Action_Type `capacity_plan_freeze`.
+2. WHEN a freeze is approved, THE Capacity_Module SHALL record the approver, freeze reason and effective period.
+3. IF code attempts to change a frozen Capacity_Plan, THEN THE Capacity_Module SHALL reject the operation.
+4. WHEN a User edits a frozen Capacity_Plan, THE Capacity_Module SHALL create a new version that needs approval and keep the frozen version unchanged.
+5. THE Capacity_Module SHALL make the freeze policy and re-open approval requirements configurable.
+
+### Requirement 18: Configuration defaults for capacity extensions
+
+**User Story:** As an Administrator, I want safe defaults for the capacity extensions, so that pooling and freezing behave predictably before UCT confirms them.
+
+#### Acceptance Criteria
+
+1. WHEN the ProcessIQ_Backend is first deployed, THE Capacity_Module SHALL seed multi-site pooling as disabled until configured and freeze approval by the Operations Manager Role, each with the Pending_Confirmation_Flag.
+
+### Requirement 19: Multi-site capacity pooling (Phase 4)
+
+**User Story:** As an Operations Manager, I want capacity and demand compared across sites by product family, so that I can see where work could move.
+
+#### Acceptance Criteria
+
+1. THE Capacity_Module SHALL store capacity pool views with name, Sites, Product_Families, status and owner.
+2. WHEN a User opens a pool view, THE Capacity_Module SHALL show available capacity, required capacity and constraint flags per Site and ProductionLine, calculated by the Analytics_Engine.
+3. THE Capacity_Module SHALL show only Sites that are Accessible_Sites of the caller.
+4. THE Capacity_Module SHALL mark each Capacity_Pool_Entry's transfer feasibility as `eligible`, `conditional` or `blocked` from the configured site-pair rules.
+5. THE Capacity_Module SHALL allow Capacity_Pool_Entries to be linked to bottlenecks, Investigations and ImprovementProjects.
+6. THE Capacity_Module SHALL expose `GET, POST /api/v1/capacity/pool-views/` and `GET /api/v1/capacity/pool-views/{id}/entries/`.
+
+Additional glossary terms for Requirements 14 to 19: **Capacity_Pool_Entry** is one Site and ProductionLine row of a pool view with available capacity, required capacity, constraint flags and transfer feasibility. **Pending_Confirmation_Flag** is defined in spec 07. **Investigation** is defined in spec 04 and **ImprovementProject** in spec 05.
