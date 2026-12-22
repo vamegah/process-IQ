@@ -7,6 +7,18 @@
         "chatSessionId": "sess_f69e37c6-6892-4a76-9d42-d990c1997434",
         "timestamp": 1797910220446
       }
+    ],
+    "3.3 Return the error shape for requests that never reach a DRF view": [
+      {
+        "executionId": "a72a305e-5e7f-4b34-9cab-a39027ecae4e",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797971082810
+      },
+      {
+        "executionId": "a72a305e-5e7f-4b34-9cab-a39027ecae4e",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797971207206
+      }
     ]
   }
 }

@@ -9,6 +9,11 @@ from django.urls import include, path
 
 api_v1_patterns = []
 
+handler400 = "config.common.error_views.bad_request"
+handler403 = "config.common.error_views.permission_denied"
+handler404 = "config.common.error_views.page_not_found"
+handler500 = "config.common.error_views.server_error"
+
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/v1/", include((api_v1_patterns, "api"), namespace="v1")),
