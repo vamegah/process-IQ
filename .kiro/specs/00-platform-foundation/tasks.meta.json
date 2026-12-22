@@ -3,6 +3,10 @@
     "3.4 Write property test for error shape and request id": {
       "status": "passed",
       "lastRunTimestamp": 1797971642469
+    },
+    "9.2 Write property test for login failures": {
+      "status": "passed",
+      "lastRunTimestamp": 1797981407809
     }
   },
   "executionHistory": {
@@ -188,6 +192,18 @@
         "executionId": "15fc205d-8642-4086-8bef-2dad6d5d5c9a",
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1797980337841
+      }
+    ],
+    "9.2 Write property test for login failures": [
+      {
+        "executionId": "1dcf44a5-8ecb-48d0-a8ca-c18cb1479ec6",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797981341621
+      },
+      {
+        "executionId": "1dcf44a5-8ecb-48d0-a8ca-c18cb1479ec6",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797981446837
       }
     ]
   }
