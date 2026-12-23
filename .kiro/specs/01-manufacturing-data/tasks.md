@@ -14,7 +14,7 @@ This plan builds spec 01 (manufacturing data) from `design.md` under ERD v1.0 (A
   - Files: `backend/requirements/base.txt`
   - _Requirements: 2.3, 2.6_
 
-- [ ] 1.2 Add object storage and ClamAV to the Compose stack and settings
+- [x] 1.2 Add object storage and ClamAV to the Compose stack and settings
   - Before starting: confirm the S3-compatible server image with the user (the `minio/minio` image was withdrawn from Docker Hub; ADR-015 proposes `pgsty/silo:RELEASE.2026-12-16T00-00-00Z`)
   - `docker-compose.yml`: `storage` service (S3-compatible, health check, data volume) and `clamav` service (`clamav/clamav:1.5.5-debian`, health check, signature volume); backend and celery-worker depend on them
   - `.env.example`: `S3_ENDPOINT_URL`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_BUCKET_NAME`, `S3_QUARANTINE_BUCKET_NAME`, `S3_REGION_NAME`, `CLAMD_HOST`, `CLAMD_PORT`, `CLAMD_TIMEOUT_SECONDS`, `IMPORT_SCANNER_CLASS`, `IMPORT_MAX_UPLOAD_BYTES`, `IMPORT_MAX_ROWS`, `IMPORT_MAX_ROW_ERRORS`, with placeholders only (R-16)

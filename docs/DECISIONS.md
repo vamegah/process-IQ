@@ -1,4 +1,4 @@
-# Architecture Decision Records — UCT ProcessIQ
+# Architecture Decision Records â€” UCT ProcessIQ
 
 ADRs are append-only (R-18). Never edit a past ADR. To change a decision, add a new ADR that supersedes the old one and reference it by number.
 
@@ -8,7 +8,7 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
-## ADR-001 — Modular Django monolith, no microservices
+## ADR-001 â€” Modular Django monolith, no microservices
 
 - **Status:** proposed
 - **Date:** 2026-12-21
@@ -26,7 +26,7 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
-## ADR-002 — Token authentication with djangorestframework-simplejwt
+## ADR-002 â€” Token authentication with djangorestframework-simplejwt
 
 - **Status:** proposed
 - **Date:** 2026-12-21
@@ -43,7 +43,7 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
-## ADR-003 — Property-based and frontend test tooling
+## ADR-003 â€” Property-based and frontend test tooling
 
 - **Status:** proposed
 - **Date:** 2026-12-21
@@ -62,7 +62,7 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
-## ADR-004 — Add POST /production/workstations/
+## ADR-004 â€” Add POST /production/workstations/
 
 - **Status:** proposed
 - **Date:** 2026-12-21
@@ -78,7 +78,7 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
-## ADR-005 — Add the public /login route
+## ADR-005 â€” Add the public /login route
 
 - **Status:** proposed
 - **Date:** 2026-12-21
@@ -94,7 +94,7 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
-## ADR-006 — Confirm Vitest and React Testing Library as the frontend test runner
+## ADR-006 â€” Confirm Vitest and React Testing Library as the frontend test runner
 
 - **Status:** proposed
 - **Date:** 2026-12-21
@@ -111,7 +111,7 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
-## ADR-007 — ERD v1.0 becomes the product baseline
+## ADR-007 â€” ERD v1.0 becomes the product baseline
 
 - **Status:** proposed
 - **Date:** 2026-12-22
@@ -135,7 +135,7 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
-## ADR-009 — Deactivated sites are hidden from users
+## ADR-009 â€” Deactivated sites are hidden from users
 
 - **Status:** proposed
 - **Date:** 2026-12-22
@@ -149,7 +149,7 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
-## ADR-010 — ERD v1.1 additions and their conflict resolutions
+## ADR-010 â€” ERD v1.1 additions and their conflict resolutions
 
 - **Status:** proposed
 - **Date:** 2026-12-22
@@ -179,7 +179,7 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
-## ADR-008 — axe-core and vitest-axe for automated accessibility checks
+## ADR-008 â€” axe-core and vitest-axe for automated accessibility checks
 
 - **Status:** proposed
 - **Date:** 2026-12-23
@@ -197,7 +197,7 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
-## ADR-011 — Frontend session proxy route
+## ADR-011 â€” Frontend session proxy route
 
 - **Status:** accepted (user-approved in task 16.1)
 - **Date:** 2026-12-24
@@ -218,7 +218,7 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
-## ADR-012 — Next 16 proxy file convention for route protection
+## ADR-012 â€” Next 16 proxy file convention for route protection
 
 - **Status:** accepted (user-approved in task 16.2)
 - **Date:** 2026-12-24
@@ -235,7 +235,7 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
-## ADR-013 — Data source changes return 409 `approval_required` until spec 06
+## ADR-013 â€” Data source changes return 409 `approval_required` until spec 06
 
 - **Status:** accepted (user-approved resolution of the spec 01 review)
 - **Date:** 2026-12-24
@@ -253,7 +253,7 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
-## ADR-014 — Endpoints added for spec 01
+## ADR-014 â€” Endpoints added for spec 01
 
 - **Status:** accepted (user-approved resolution of the spec 01 review)
 - **Date:** 2026-12-24
@@ -286,7 +286,7 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
-## ADR-015 — Dependencies for spec 01: openpyxl, django-storages with boto3, ClamAV
+## ADR-015 â€” Dependencies for spec 01: openpyxl, django-storages with boto3, ClamAV
 
 - **Status:** accepted for openpyxl, django-storages, boto3 and the ClamAV daemon image (user-approved). Proposed for the object storage server image, which needs user confirmation (see below).
 - **Date:** 2026-12-24
@@ -312,7 +312,7 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
-## ADR-016 — Spec 01 placement and record design
+## ADR-016 â€” Spec 01 placement and record design
 
 - **Status:** proposed
 - **Date:** 2026-12-24
@@ -339,6 +339,14 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
+## ADR-017 — Object storage server image confirmed
+- **Status:** accepted
+- **Date:** 2026-12-24
+- **Relates to:** ADR-015 (item 3)
+**Context.** ADR-015 proposed pgsty/silo:RELEASE.2026-12-16T00-00-00Z as the S3-compatible server, because the minio/minio image was withdrawn from Docker Hub, and asked for user confirmation.
+**Decision.** The user confirmed the image. Docker Compose uses exactly pgsty/silo:RELEASE.2026-12-16T00-00-00Z for the storage service. The tag was checked with docker manifest inspect and pulled on 2026-12-24.
+**Consequences.** ADR-015 stays as written. Its open confirmation is closed by this entry.
+---
 ## Backlog
 
 Items noticed during work that are not in any task (R-10). Add them here instead of implementing them.

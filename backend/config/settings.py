@@ -185,5 +185,56 @@ SPECTACULAR_SETTINGS = {
 
 CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", "http://localhost:3000")
 
+# Import file storage (ADR-015, task 1.2). Two private S3-compatible buckets: uploaded files and quarantine.
+_S3_REQUIRED = (
+    "S3_ENDPOINT_URL",
+    "S3_ACCESS_KEY_ID",
+    "S3_SECRET_ACCESS_KEY",
+    "S3_BUCKET_NAME",
+    "S3_QUARANTINE_BUCKET_NAME",
+    "S3_REGION_NAME",
+)
+if PROCESSIQ_ENVIRONMENT in ("staging", "production"):
+    _missing_s3 = [name for name in _S3_REQUIRED if not env(name)]
+    if _missing_s3:
+        raise ImproperlyConfigured(
+            f"PROCESSIQ_ENVIRONMENT={PROCESSIQ_ENVIRONMENT} requires these environment variables: "
+            f"{', '.join(_missing_s3)}. See .env.example."
+        )
+
+
+def _s3_storage(bucket_setting):
+    return {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": env(bucket_setting) or None,
+            "endpoint_url": env("S3_ENDPOINT_URL") or None,
+            "access_key": env("S3_ACCESS_KEY_ID") or None,
+            "secret_key": env("S3_SECRET_ACCESS_KEY") or None,
+            "region_name": env("S3_REGION_NAME") or None,
+            "default_acl": "private",
+            "querystring_auth": False,
+            "addressing_style": "path",
+            "signature_version": "s3v4",
+            "file_overwrite": False,
+        },
+    }
+
+
+# Django's built-in defaults are repeated so adding the named storages keeps them intact.
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    "import_files": _s3_storage("S3_BUCKET_NAME"),
+    "import_quarantine": _s3_storage("S3_QUARANTINE_BUCKET_NAME"),
+}
+# Import limits and scanner (ADR-016 item 10, ADR-015 item 5).
+IMPORT_MAX_UPLOAD_BYTES = env_int("IMPORT_MAX_UPLOAD_BYTES", 8388608)
+IMPORT_MAX_ROWS = env_int("IMPORT_MAX_ROWS", 100000)
+IMPORT_MAX_ROW_ERRORS = env_int("IMPORT_MAX_ROW_ERRORS", 5000)
+IMPORT_SCANNER_CLASS = env("IMPORT_SCANNER_CLASS") or "apps.production.ingestion.scanner.ClamdScanner"
+CLAMD_HOST = env("CLAMD_HOST", "localhost")
+CLAMD_PORT = env_int("CLAMD_PORT", 3310)
+CLAMD_TIMEOUT_SECONDS = env_int("CLAMD_TIMEOUT_SECONDS", 30)
 CELERY_BROKER_URL = env("CELERY_BROKER_URL", "redis://localhost:6379/1")
 CELERY_TIMEZONE = "UTC"
