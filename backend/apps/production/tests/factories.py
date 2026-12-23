@@ -1,7 +1,17 @@
-﻿import itertools
+import itertools
 
 from apps.organizations.tests.factories import make_department, make_organization, make_site
-from apps.production.models import Product, ProductFamily, ProductionLine, ProductionOrder, Workstation
+from decimal import Decimal
+
+from apps.production.models import (
+    ProcessMetric,
+    Product,
+    ProductFamily,
+    ProductionLine,
+    ProductionOrder,
+    UnitDefinition,
+    Workstation,
+)
 
 _counter = itertools.count(1)
 
@@ -53,3 +63,19 @@ def make_workstation(**overrides):
     if "sequence" not in params:
         params["sequence"] = next(_counter)
     return Workstation.objects.create(**params)
+
+def make_unit_definition(**overrides):
+    n = next(_counter)
+    params = {"name": f"unit{n}", "dimension": f"dim{n}", "conversion_factor": Decimal("1")}
+    params.update(overrides)
+    return UnitDefinition.objects.create(**params)
+
+
+def make_process_metric(**overrides):
+    params = {"name": f"Metric {next(_counter)}", "lower_spec_limit": Decimal("1"), "upper_spec_limit": Decimal("2")}
+    params.update(overrides)
+    if "workstation" not in params:
+        params["workstation"] = make_workstation()
+    if "unit" not in params:
+        params["unit"] = make_unit_definition()
+    return ProcessMetric.objects.create(**params)

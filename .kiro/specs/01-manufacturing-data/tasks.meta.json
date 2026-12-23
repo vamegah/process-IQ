@@ -120,6 +120,18 @@
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1798060001735
       }
+    ],
+    "4.1 Create UnitDefinition and ProcessMetric": [
+      {
+        "executionId": "984afd34-b639-43e7-a452-bfab1368d3f6",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798061595617
+      },
+      {
+        "executionId": "984afd34-b639-43e7-a452-bfab1368d3f6",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798065766429
+      }
     ]
   }
 }

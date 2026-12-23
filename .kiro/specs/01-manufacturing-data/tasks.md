@@ -60,7 +60,7 @@ This plan builds spec 01 (manufacturing data) from `design.md` under ERD v1.0 (A
   - Files: `backend/apps/production/tests/**`
 
 - [ ] 4. Units and process metric definitions
-- [ ] 4.1 Create UnitDefinition and ProcessMetric
+- [x] 4.1 Create UnitDefinition and ProcessMetric
   - `UnitDefinition` (append-only, unique name, factor greater than 0) and `ProcessMetric` (unique per workstation and name, both limits required, `clean()` and a check constraint for lower less than upper) with migration
   - `services.py`: `create_unit_definition`, `create_process_metric`, `base_value(measured_value, unit)` in `Decimal`
   - Example tests `test_unit_definition_fields`, `test_process_metric_fields`
