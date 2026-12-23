@@ -49,7 +49,7 @@ This plan builds spec 01 (manufacturing data) from `design.md` under ERD v1.0 (A
   - Files: `backend/apps/production/permissions.py`, `backend/apps/production/views.py`, `backend/apps/production/serializers.py`, `backend/apps/production/urls.py`, `backend/apps/production/tests/**`
   - _Requirements: 1.1, 1.2, 1.3, 1.4_
 
-- [ ] 3.3 Write property test for product uniqueness
+- [x] 3.3 Write property test for product uniqueness
   - **Property 1: Product codes are unique per Organization**
   - **Validates: Requirements 1.1, 1.2**
   - Files: `backend/apps/production/tests/**`
