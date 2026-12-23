@@ -113,12 +113,12 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - **Validates: Requirements 1.2, 1.3, 7.2**
   - Files: `backend/apps/accounts/tests/**`
 
-- [x] 9.3 Write property test for Production login rejection
+- [ ] 9.3 Write property test for Production login rejection
   - **Property 13: Production rejects every local login**
   - **Validates: Requirements 1.8**
   - Files: `backend/apps/accounts/tests/**`
 
-- [ ] 9.4 Implement user and role endpoints
+- [x] 9.4 Implement user and role endpoints
   - `GET /users/me/` (id, email, full name, UserSiteRole assignments), `GET /roles/`
   - `GET /users/`: only users with a role at sites where the caller is Administrator; 403 when the caller is Administrator nowhere
   - Files: `backend/apps/accounts/**`, `backend/config/urls.py`
