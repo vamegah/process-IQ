@@ -390,6 +390,18 @@
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1797993170099
       }
+    ],
+    "12.8 Write property test for hierarchy invariants": [
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797993196674
+      },
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797993400116
+      }
     ]
   }
 }

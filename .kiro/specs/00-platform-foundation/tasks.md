@@ -177,7 +177,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - **Validates: Requirements 4.6**
   - Files: `backend/apps/production/tests/**`
 
-- [ ] 12.8 Write property test for hierarchy invariants
+- [x] 12.8 Write property test for hierarchy invariants
   - **Property 6: Hierarchy invariants hold**
   - **Validates: Requirements 4.3, 5.2, 5.3**
   - Files: `backend/apps/production/tests/**`
