@@ -1,5 +1,6 @@
 # Continuous integration for UCT ProcessIQ.
 # Runs the .kiro/steering/03-verification.md commands on every push and on every pull request into main.
+# The backend and frontend jobs also build the Next app and the Docker images (nothing is pushed).
 # Branch protection on main requires the jobs below to pass before a pull request can merge.
 
 name: CI
@@ -87,6 +88,9 @@ jobs:
       - name: Tests
         # pytest exit code 5 means no tests were collected, which is a pass.
         run: python -m pytest -q || [ $? -eq 5 ]
+      - name: Docker image build
+        # Preinstalled Docker only; the image is not pushed. Same context as docker-compose.yml.
+        run: docker build -t processiq-backend:ci .
 
   frontend:
     name: Frontend checks
@@ -118,3 +122,12 @@ jobs:
       - name: Tests
         if: hashFiles('frontend/package.json') != ''
         run: npm test --if-present -- --run
+      - name: Build
+        if: hashFiles('frontend/package.json') != ''
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npm run build
+      - name: Docker image build
+        if: hashFiles('frontend/Dockerfile') != ''
+        # Preinstalled Docker only; the image is not pushed. Same context as docker-compose.yml.
+        run: docker build --pull=false -t processiq-frontend:ci .
