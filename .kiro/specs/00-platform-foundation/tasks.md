@@ -157,7 +157,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/apps/production/**`, `backend/config/urls.py`
   - _Requirements: 3.2, 3.3, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 5.1, 5.2, 5.3, 5.4_
 
-- [ ] 12.4 Write property test for cross-site access
+- [x] 12.4 Write property test for cross-site access
   - **Property 2: Cross-site access is forbidden, not empty**
   - **Validates: Requirements 3.2, 3.3**
   - Files: `backend/apps/production/tests/**`
