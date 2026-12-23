@@ -36,7 +36,7 @@ This plan builds spec 01 (manufacturing data) from `design.md` under ERD v1.0 (A
   - Run `python manage.py check`, `python manage.py makemigrations --check --dry-run` and `python -m pytest -q`; ask the user if anything is unclear before continuing
 
 - [ ] 3. Products, Product_Families and Production_Orders
-- [ ] 3.1 Create the catalog models and services
+- [x] 3.1 Create the catalog models and services
   - `ProductFamily`, `Product` (unique organization, code, revision) and `ProductionOrder` (positive quantity, unique per site, `clean()` checks the line's Site) with migration
   - `services.py`: `create_product_family`, `create_product`, `create_production_order`, each calling `record_event()` in the same transaction
   - Files: `backend/apps/production/models.py`, `backend/apps/production/services.py`, `backend/apps/production/migrations/**`, `backend/apps/production/tests/**`
