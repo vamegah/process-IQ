@@ -179,6 +179,24 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
+## ADR-008 — axe-core and vitest-axe for automated accessibility checks
+
+- **Status:** proposed
+- **Date:** 2026-12-23
+- **Needed by:** tasks 15 and 19.3
+
+**Context.** Requirement 9.9 needs automated WCAG 2.1 AA checks on the shell pages. The frontend test runner is Vitest with React Testing Library (ADR-003, ADR-006), which has no accessibility checker.
+
+**Decision.** Use `axe-core` with `vitest-axe` inside the Vitest and React Testing Library tests, configured for WCAG 2.1 AA rules.
+
+**Consequences.**
+- New frontend dev dependencies: `axe-core` and `vitest-axe`, each pinned to an exact version.
+- The checks run as part of `npm test`.
+- `@hookform/resolvers` (pinned) connects React Hook Form to Zod, the pairing named in `09-frontend-nextjs.md`.
+- Automated checks catch only a subset of WCAG issues, so manual review is still needed.
+
+---
+
 ## Backlog
 
 Items noticed during work that are not in any task (R-10). Add them here instead of implementing them.

@@ -206,7 +206,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
 - [x] 14. Checkpoint
   - Run all backend verification commands; ask the user if anything is unclear before continuing
 
-- [ ] 15. Frontend project setup
+- [x] 15. Frontend project setup
   - Record ADR-008 (`axe-core` and `vitest-axe` for WCAG 2.1 AA checks) in `docs/DECISIONS.md`
   - Create the Next.js App Router project in `frontend/` with TypeScript, Tailwind CSS and ESLint, using a pinned create-next-app version and exact versions in `package.json`
   - Add TanStack Query, Zustand, React Hook Form, Zod, Vitest, React Testing Library, fast-check, `axe-core` and `vitest-axe` at exact versions; add a `test` script
