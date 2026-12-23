@@ -1,5 +1,5 @@
 {
-    "currentSpec":  "00-platform-foundation",
+    "currentSpec":  "01-manufacturing-data",
     "note":  "Areas of the current spec and every earlier spec are open; areas of later specs are blocked (R-07). To start a spec, set currentSpec to its name. Areas not listed for any spec (backend/config, frontend/src/components, docs, ...) are not phase-gated.",
     "specOrder":  [
                       "00-platform-foundation",

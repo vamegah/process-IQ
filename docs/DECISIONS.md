@@ -235,6 +235,110 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
+## ADR-013 — Data source changes return 409 `approval_required` until spec 06
+
+- **Status:** accepted (user-approved resolution of the spec 01 review)
+- **Date:** 2026-12-24
+- **Needed by:** spec 01 tasks for the Data Source Registry (Requirement 7.6)
+- **Relates to:** ADR-007 (approvals arrive with spec 06), R-04, R-07
+
+**Context.** Requirement 7.6 says enabling a non-file Data_Source or changing a Priority_Rank creates a pending Approval_Request. `ApprovalRequest` is delivered by spec 06, which comes after spec 01 in the build order (R-07), so spec 01 cannot create one.
+
+**Decision.** In spec 01, a request to enable a non-file Data_Source (a Source_Type other than csv, excel or manual) or to change a Priority_Rank is rejected with HTTP 409 and error code `approval_required` in a Controlled_Error_Response. Nothing is applied, and one AuditLog row records the attempt (action `data_source.change_blocked`, with the requested values). Spec 06 replaces the 409 with creation of a pending `ApprovalRequest` of Action_Type `data_source_change`, and applies the change only after approval. Requirement 7.6 is not rewritten; a note under it points here (requirements are approved, R-18 style append-only).
+
+**Consequences.**
+- In spec 01 no non-file Data_Source can be enabled and no Priority_Rank can change through the API. Ranks are set when a Data_Source is created. Mock connector syncs therefore run only on sources enabled by service-level tests until spec 06 lands.
+- Spec 06 must remove the 409 path in the Data Source service and add the approval flow. A note is appended to `.kiro/specs/06-approvals-governance/requirements.md`.
+- No agent can enable a source or change a rank (R-04, T8).
+
+---
+
+## ADR-014 — Endpoints added for spec 01
+
+- **Status:** accepted (user-approved resolution of the spec 01 review)
+- **Date:** 2026-12-24
+- **Needed by:** spec 01 endpoint tasks (R-17.2)
+- **Relates to:** ADR-004 (same pattern for `POST /production/workstations/`), ADR-007
+
+**Context.** The closed endpoint list in `.kiro/steering/06-api-contracts.md` lacks endpoints that the approved spec 01 requirements need. Each addition below is the smallest set that satisfies a stated requirement (R-10). No existing contract line changes.
+
+**Decision.** Add these endpoints in the section `## Added by ADR-014 (spec 01)` of `06-api-contracts.md`:
+
+| Endpoint | Needed by |
+|---|---|
+| `GET, POST /production/products/` | 1.1, 1.2 (create a Product; list Products so orders can name one) |
+| `GET, POST /production/product-families/` | 1.1 (the optional Product_Family must be creatable) |
+| `POST /production/orders/` | 1.3 (the contract has only `GET`) |
+| `GET /production/imports/` | 13.1 (Import_Run history for a Site) |
+| `GET /production/records/{record_type}/{id}/` | 5.4 (current revision and number of earlier revisions) |
+| `GET /production/records/{record_type}/{id}/lineage/` | 6.2 (Lineage_Record of a Manufacturing_Record) |
+| `GET /production/data-quality/` | 11.1 (counts per record type for a Site and period) |
+| `GET, POST /production/units/` | 12.1, 3.6 (define Unit_Definitions; row validation needs them) |
+| `POST /production/metrics/` | 12.3, 12.4 (the contract has only `GET /production/metrics/`) |
+
+**URL pattern for records.** `{record_type}` is one of `production`, `defect`, `inspection`, `measurement`, `downtime`, `capacity-input`, and `{id}` is the stable `record_key` shared by all revisions of one record. A generic pair of endpoints serves all six types. Six per-type pairs would add twelve contract lines for identical behavior, and the existing `/quality/defects/` and `/quality/inspections/` entries are list and create endpoints that stay as they are. The generic pair sits under `/production/` because all record types share one revision and lineage design.
+
+**Reuse of an existing line.** `GET /production/metrics/` is read as the list of process metric definitions (Requirement 12.3), because spec 01 stores no other metric data. Measured KPI values come from analytics in spec 02. Only `POST /production/metrics/` is new.
+
+**Not added.** No endpoint to withdraw or correct a record (corrections arrive through imports; withdrawal is a service function, Requirement 5.3), no equipment endpoint (equipment is resolved by code at import), no `POST /quality/inspections/` implementation beyond the existing contract line (not needed by any spec 01 requirement), and no endpoint to download an uploaded file.
+
+**Consequences.** `06-api-contracts.md` is updated in the same change as this ADR. Each endpoint task checks its route against that file. Frontend sub-routes `/production/imports` and `/production/data-quality` are not new top-level routes (see ADR-016).
+
+---
+
+## ADR-015 — Dependencies for spec 01: openpyxl, django-storages with boto3, ClamAV
+
+- **Status:** accepted for openpyxl, django-storages, boto3 and the ClamAV daemon image (user-approved). Proposed for the object storage server image, which needs user confirmation (see below).
+- **Date:** 2026-12-24
+- **Needed by:** spec 01 tasks for storage, scanning and Excel parsing (R-01)
+- **Style:** same as ADR-003, ADR-006 and ADR-008. Exact pins below were looked up on 2026-12-24 and are installed and verified by the task that adds them.
+
+**Context.** Requirement 2 needs Excel parsing, object storage for uploaded files and malware scanning. None of the current dependencies provide them.
+
+**Decision.**
+1. **Excel parsing:** `openpyxl==3.1.5` (backend runtime). It reads `.xlsx` only, in read-only mode with cached values (`data_only=True`). Legacy `.xls` files are rejected by content check.
+2. **Object storage client:** `django-storages[s3]==1.14.6` and `boto3==1.45.7` (backend runtime). A named storage `import_files` in Django `STORAGES` points at an S3-compatible bucket. Settings come from environment variables (R-16): `S3_ENDPOINT_URL`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_BUCKET_NAME`, `S3_QUARANTINE_BUCKET_NAME`, `S3_REGION_NAME`. `.env.example` lists them with placeholders. The task that adds them pins the transitive packages `botocore` and `s3transfer` if the dependency-pins check requires it.
+3. **S3-compatible server for Docker Compose:** the user accepted MinIO. **Finding:** the `minio/minio` and `minio/mc` repositories were withdrawn from Docker Hub in 2026 and the upstream community edition is source-only, so `minio/minio` cannot be pulled. Proposed replacement: `pgsty/silo:RELEASE.2026-12-16T00-00-00Z`, a community-maintained fork of the MinIO server that keeps the S3 API, the `MINIO_*` variables and the `/minio/health/live` route. This replacement needs the user's confirmation before the Compose task runs. The decision to use S3-compatible storage does not change.
+4. **Malware scanning:** the `clamav/clamav:1.5.5-debian` image (clamd listening on TCP 3310, signatures preloaded) and a small in-repo client over clamd's `INSTREAM` protocol. No Python client package is added.
+5. **Scanner interface.** `apps/production/ingestion/scanner.py` defines a `Scanner` protocol with one method, `scan(stream) -> ScanResult`. `ClamdScanner` implements it. Settings choose the class by dotted path (`IMPORT_SCANNER_CLASS`). Tests use a `FakeScanner` that flags content containing the EICAR test string, so no test needs ClamAV. A scanner error (daemon down, timeout) never counts as clean: the Import_Run fails and nothing is parsed.
+
+**CI.** The backend CI job runs with the fake scanner and Django's `InMemoryStorage` for `import_files`, so it needs neither ClamAV nor an S3 server. `INSTREAM` framing is unit-tested against a small in-process TCP server that speaks the clamd reply format. An optional manual check runs the Compose stack (`docker compose up clamav storage`) and uploads the EICAR file. ClamAV is not started in CI because its signature download is large and slow.
+
+**Consequences.**
+- `backend/requirements/base.txt` gains `openpyxl`, `django-storages[s3]` and `boto3`. `docker-compose.yml` gains `storage` and `clamav` services and a volume for each. `.env.example` gains the variables above.
+- Compatibility risk: `django-storages` 1.14.6 lists Django up to 5.1 in its classifiers, and the project runs Django 6.1.4. The first task that installs it must run `manage.py check` and the S3 storage import and stop and ask if it fails.
+- `defusedxml` is not added. openpyxl documents it as protection against XML entity expansion in untrusted `.xlsx` files. Spec 01 limits compressed size, total uncompressed size and row count instead. Whether to add `defusedxml` is an open question for the user.
+- Quarantined files live in a second private bucket and are never read by the application after the move.
+
+---
+
+## ADR-016 — Spec 01 placement and record design
+
+- **Status:** proposed
+- **Date:** 2026-12-24
+- **Needed by:** spec 01 design and tasks
+- **Relates to:** ADR-001, ADR-007, ADR-013, ADR-014, R-02, R-06, R-07, R-15
+
+**Context.** Spec 01 adds manufacturing records, imports, lineage and a Data Source Registry. The layout in `01-architecture.md` places Data Source endpoints under `/config/`, but the `configuration` app belongs to spec 07 and is blocked by the phase-scope policy (R-07). Several design choices are not fixed by the requirements.
+
+**Decision.**
+1. **Placement.** Models, services, serializers and tasks for products, orders, production, downtime and capacity input records, imports, lineage, units, metric definitions and Data Sources live in `apps/production`. Defects, inspection records, measurement records and equipment live in `apps/quality`, as the layout states. The Data Source endpoints keep their `/config/data-sources/` URLs, routed from `apps/production/urls.py`. Spec 07 may move the code to `apps/configuration` through its own ADR. Import code is a subpackage `apps/production/ingestion/`.
+2. **No new tables.** Every table is already listed in `05-data-model.md`. The listed table `data_source_schedules` is not built, because no spec 01 requirement needs scheduling (R-10).
+3. **Record revisions.** Every Manufacturing_Record table stores one row per revision with `record_key`, `revision` and `status` (`active` or `withdrawn`). The current revision is the row with the highest `revision` for a `record_key`. No revision row is ever updated or deleted. A correction or a withdrawal appends a row. The ORM blocks updates and deletes on every record table. A PostgreSQL trigger in a migration also blocks `UPDATE` and `DELETE` on `measurement_records` (Requirement 5.2). This is the only raw SQL, and it is inside a migration.
+4. **Natural key.** Each record carries a deterministic `natural_key` hash of the fields that identify it (per record type, listed in the design). Equal natural keys at one Site mean "the same Manufacturing_Record" for corrections and for conflict resolution (Requirement 8).
+5. **Direct Site column.** Each record also stores `site_id`, validated against the Site reached through its workstation or order line, to make scoping and counting cheap.
+6. **Manual Data_Source.** Each Site also gets an enabled `manual` Data_Source on creation, because Requirement 4.9 stores defects with the `manual` Source_Type and a Lineage_Record needs a Data_Source. Requirement 7.2 names only csv and excel; the extra source does not weaken Requirement 7.3.
+7. **Unique ranks.** `priority_rank` is unique per Site, so two sources never tie.
+8. **R-02 boundary.** Unit conversion to the base unit and the data quality counts and ratio are deterministic storage-layer queries and one multiplication or division of stored integers and decimals. They are not statistics, and `apps/analytics_engine` is a spec 02 area that cannot be built yet (R-07). Requirement 11.3 also requires database queries. They live in `apps/production/services` and are tested against an independent brute-force count. No spec 01 code computes a mean, a deviation, a capability index or any other statistic.
+9. **Frontend routes.** The import page and the data quality page are sub-routes `/production/imports` and `/production/data-quality`, following the precedent of `/admin/configuration`. Requirement 13.1 places the import page under `/production`. No top-level route is added.
+10. **Parsing limits.** CSV is UTF-8 (BOM allowed). Excel is the first worksheet of an `.xlsx` file. Header is row 1. Defaults: 8 MiB file size (`IMPORT_MAX_UPLOAD_BYTES`), 100000 rows (`IMPORT_MAX_ROWS`), 5000 stored row errors (`IMPORT_MAX_ROW_ERRORS`). The size default keeps requests below the Next.js proxy body limit.
+11. **Local time edge cases.** A timestamp without a timezone that falls in a DST gap or overlap in the Site's timezone is rejected as ambiguous (Requirement 3.5), instead of being guessed.
+12. **Equipment.** Rows name equipment by code. The import service finds the `equipment` row for the Site and code or creates it. No equipment endpoint is added.
+
+**Consequences.** Spec 07 inherits the Data Source code location and decides whether to move it. Spec 02 reads current revisions through the shared `current()` queryset. A later spec that needs scheduling adds `data_source_schedules` through its own ADR.
+
+---
+
 ## Backlog
 
 Items noticed during work that are not in any task (R-10). Add them here instead of implementing them.

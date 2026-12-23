@@ -133,6 +133,16 @@ Configuration groups 23.17 to 23.22 are served by the owning spec's endpoints an
 
 No endpoint in this file may write to an external system.
 
+## Added by ADR-014 (spec 01)
+Products (1.1, 1.2): GET/POST `/production/products/` · GET/POST `/production/product-families/`
+Orders (1.3): POST `/production/orders/`
+Imports (13.1): GET `/production/imports/`
+Records (5.4, 6.2): GET `/production/records/{record_type}/{id}/` · GET `/production/records/{record_type}/{id}/lineage/`
+(`record_type` is production, defect, inspection, measurement, downtime or capacity-input; `{id}` is the record key shared by all revisions)
+Data quality (11.1): GET `/production/data-quality/`
+Units and metrics (12, 3.6): GET/POST `/production/units/` · POST `/production/metrics/`
+(`GET /production/metrics/` lists process metric definitions)
+
 ## Standards
 - Pagination, filtering, sorting on all list endpoints.
 - Typed serializers; request validation errors → 400 with field details.

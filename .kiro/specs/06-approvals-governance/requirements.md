@@ -198,3 +198,5 @@ Specs 01, 03, 04 and 05 create pending Approval_Requests. This spec routes and d
 3. THE ProcessIQ_Backend SHALL apply separation of duties (Requirement 3) to every additional Action_Type.
 
 Additional glossary terms for Requirements 12 and 13: **Engineering_Change_Proposal** is a controlled proposal to change a validated parameter or work instruction, with its risk assessment, decided by an Approval_Request. **Tool_Registry** is defined in spec 04.
+
+**Note from spec 01 (ADR-013, appended 2026-12-24):** Spec 01 answers a request to enable a non-file Data_Source or to change a Priority_Rank with HTTP 409 and error code `approval_required`, applies nothing and appends an AuditLog row. Spec 06 must replace that 409 in the Data Source service with creation of a pending Approval_Request of Action_Type `data_source_change`, and apply the change only after approval.
