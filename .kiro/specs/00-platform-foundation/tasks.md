@@ -203,7 +203,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/config/urls.py`, `backend/config/common/tests/**`, `backend/apps/accounts/**`, `backend/apps/organizations/**`, `backend/apps/production/**`
   - _Requirements: 3.4, 7.6, 10.1, 10.4_
 
-- [ ] 14. Checkpoint
+- [x] 14. Checkpoint
   - Run all backend verification commands; ask the user if anything is unclear before continuing
 
 - [ ] 15. Frontend project setup
