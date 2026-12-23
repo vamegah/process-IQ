@@ -167,7 +167,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - **Validates: Requirements 2.3, 4.4, 5.4**
   - Files: `backend/apps/production/tests/**`, `backend/apps/accounts/tests/**`
 
-- [ ] 12.6 Write property test for per-site roles
+- [x] 12.6 Write property test for per-site roles
   - **Property 4: The role at the resource's site decides**
   - **Validates: Requirements 3.5, 4.1, 4.2, 5.1**
   - Files: `backend/apps/production/tests/**`
