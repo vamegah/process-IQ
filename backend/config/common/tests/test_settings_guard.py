@@ -20,10 +20,28 @@ _BASE_ENV = {
 }
 
 
+# Task 1.2 requires these in staging/production. Placeholders only, not credentials.
+_S3_NAMES = (
+    "S3_ENDPOINT_URL",
+    "S3_ACCESS_KEY_ID",
+    "S3_SECRET_ACCESS_KEY",
+    "S3_BUCKET_NAME",
+    "S3_QUARANTINE_BUCKET_NAME",
+    "S3_REGION_NAME",
+)
+_S3_PLACEHOLDERS = {name: "test-placeholder" for name in _S3_NAMES}
+
+
 def load_settings(**overrides):
-    """Import config.settings in a fresh interpreter with a controlled environment."""
+    """Import config.settings in a fresh interpreter with a controlled environment.
+
+    settings.py loads the repo-root .env with override=False, so a variable that is present in
+    the subprocess environment (even as an empty string) wins over .env. S3 variables are always
+    set explicitly here so a developer's local .env cannot mask or change the result.
+    """
     env = {k: v for k, v in os.environ.items() if k in {"SYSTEMROOT", "PATH"}}
     env.update(_BASE_ENV)
+    env.update(_S3_PLACEHOLDERS)
     env.update(overrides)
     code = (
         "import config.settings as s; "
@@ -43,6 +61,24 @@ def test_production_defaults_local_idp_off():
     result = load_settings(PROCESSIQ_ENVIRONMENT="production", PROCESSIQ_LOCAL_IDP_ENABLED="")
     assert result.returncode == 0, result.stderr
     assert result.stdout.split() == ["production", "False"]
+
+
+@pytest.mark.parametrize("environment", ["production", "staging"])
+def test_missing_s3_variables_fail_startup_naming_them(environment):
+    result = load_settings(
+        PROCESSIQ_ENVIRONMENT=environment,
+        PROCESSIQ_LOCAL_IDP_ENABLED="",
+        **{name: "" for name in _S3_NAMES},
+    )
+    assert result.returncode != 0
+    assert "ImproperlyConfigured" in result.stderr
+    for name in _S3_NAMES:
+        assert name in result.stderr
+
+
+def test_local_environment_does_not_require_s3_variables():
+    result = load_settings(PROCESSIQ_ENVIRONMENT="local", **{name: "" for name in _S3_NAMES})
+    assert result.returncode == 0, result.stderr
 
 
 def test_invalid_environment_is_rejected():
