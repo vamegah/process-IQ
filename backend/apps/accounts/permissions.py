@@ -49,6 +49,29 @@ def filter_to_accessible_sites(queryset, user, site_field="site"):
     return queryset.filter(**{f"{site_field}__in": accessible_site_ids(user)})
 
 
+ADMINISTRATOR = "Administrator"
+
+
+def administrator_site_ids(user):
+    """Ids of active Sites where the user holds the Administrator role (ADR-009)."""
+    from apps.accounts.models import UserSiteRole
+
+    if not (user and user.is_authenticated and user.is_active):
+        return set()
+    return set(
+        UserSiteRole.objects.filter(user=user, role__name=ADMINISTRATOR, site__is_active=True).values_list(
+            "site_id", flat=True
+        )
+    )
+
+
+class IsAdministratorAtAnySite(BasePermission):
+    message = "Administrator role at at least one site is required."
+
+    def has_permission(self, request, view):
+        return bool(administrator_site_ids(request.user))
+
+
 class HasSiteRole(BasePermission):
     message = "You do not have access to this site or lack the required role."
 
