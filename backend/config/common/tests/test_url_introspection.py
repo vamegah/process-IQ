@@ -9,6 +9,7 @@ from rest_framework.views import APIView
 
 from apps.accounts.permissions import HasSiteRole, IsAdministratorAtAnySite
 from apps.audit_logs.models import AuditLog
+from apps.production.permissions import HasOrganizationRole
 
 EXPECTED_ENDPOINTS = {
     "/api/v1/auth/login/": {"post"},
@@ -20,11 +21,19 @@ EXPECTED_ENDPOINTS = {
     "/api/v1/sites/": {"get"},
     "/api/v1/production/lines/": {"get", "post"},
     "/api/v1/production/workstations/": {"get", "post"},
+    "/api/v1/production/products/": {"get", "post"},
+    "/api/v1/production/product-families/": {"get", "post"},
+    "/api/v1/production/orders/": {"get", "post"},
 }
 
 # Explicit AllowAny exceptions (login and refresh; the schema route is checked separately).
 ALLOW_ANY_PATHS = {"/api/v1/auth/login/", "/api/v1/auth/refresh/"}
-SITE_OWNED_PATHS = {"/api/v1/production/lines/", "/api/v1/production/workstations/"}
+SITE_OWNED_PATHS = {
+    "/api/v1/production/lines/",
+    "/api/v1/production/workstations/",
+    "/api/v1/production/orders/",
+}
+ORGANIZATION_OWNED_PATHS = {"/api/v1/production/products/", "/api/v1/production/product-families/"}
 UNSAFE = {"post", "put", "patch", "delete"}
 
 
@@ -77,6 +86,8 @@ def test_every_view_has_permissions():
         assert IsAuthenticated in perms, path
         if path in SITE_OWNED_PATHS:
             assert HasSiteRole in perms, path
+        if path in ORGANIZATION_OWNED_PATHS:
+            assert HasOrganizationRole in perms, path
         if path == "/api/v1/users/":
             assert IsAdministratorAtAnySite in perms, path
 

@@ -8,10 +8,19 @@ from rest_framework.permissions import IsAuthenticated
 from apps.accounts.permissions import HasSiteRole, filter_to_accessible_sites
 from config.common.idempotency import IDEMPOTENCY_HEADER, IdempotentCreateMixin, stored_response
 
-from .models import ProductionLine, Workstation
-from .serializers import ProductionLineSerializer, WorkstationSerializer
+from .models import Product, ProductFamily, ProductionLine, ProductionOrder, Workstation
+from .permissions import HasOrganizationRole, filter_to_accessible_organizations
+from .serializers import (
+    ProductFamilySerializer,
+    ProductionLineSerializer,
+    ProductionOrderSerializer,
+    ProductSerializer,
+    WorkstationSerializer,
+)
 
 WRITE_ROLES = ["Manufacturing Engineer", "Administrator"]
+CATALOG_WRITE_ROLES = ["Manufacturing Engineer", "Data Owner", "Administrator"]
+ORDER_WRITE_ROLES = ["Manufacturing Engineer", "Production Supervisor", "Administrator"]
 
 IDEMPOTENCY_PARAMETER = OpenApiParameter(
     name=IDEMPOTENCY_HEADER,
@@ -126,6 +135,110 @@ class WorkstationListCreateView(_SiteScopedListCreateView):
         parameters=[IDEMPOTENCY_PARAMETER],
         request=WorkstationSerializer,
         responses={201: WorkstationSerializer},
+    )
+    def post(self, request, *args, **kwargs):
+        return super().post(request, *args, **kwargs)
+
+class _OrganizationScopedListCreateView(IdempotentCreateMixin, generics.ListCreateAPIView):
+    """Products and Product_Families: Organization-scoped (HasOrganizationRole)."""
+
+    permission_classes = [IsAuthenticated, HasOrganizationRole]
+    required_roles = {"POST": CATALOG_WRITE_ROLES}
+
+    def get_queryset(self):
+        return filter_to_accessible_organizations(self.queryset, self.request.user)
+
+    def get_organization_for_create(self, request):
+        """Organization named in the body (POST only), checked by HasOrganizationRole.
+
+        On a repeat whose Idempotency-Key has a stored response, the `organization_id` of the
+        original response is returned so the current access and role are checked at the original
+        Organization and create() can replay. Otherwise a missing or malformed `organization`
+        is a 400; an unknown or inaccessible one is a 403.
+        """
+        if request.method != "POST":
+            return None
+        stored = stored_response(request)
+        if stored is not None:
+            return stored["data"]["organization_id"]
+        return _required_uuid(request, "organization")
+
+
+class ProductFamilyListCreateView(_OrganizationScopedListCreateView):
+    """List Product_Families of the caller's Organizations; create one."""
+
+    serializer_class = ProductFamilySerializer
+    queryset = ProductFamily.objects.all()
+    filterset_fields = ["organization"]
+    ordering_fields = ["name", "created_at"]
+    ordering = ["name", "id"]
+
+    @extend_schema(responses={200: ProductFamilySerializer(many=True)})
+    def get(self, request, *args, **kwargs):
+        return super().get(request, *args, **kwargs)
+
+    @extend_schema(
+        parameters=[IDEMPOTENCY_PARAMETER], request=ProductFamilySerializer, responses={201: ProductFamilySerializer}
+    )
+    def post(self, request, *args, **kwargs):
+        return super().post(request, *args, **kwargs)
+
+
+class ProductListCreateView(_OrganizationScopedListCreateView):
+    """List Products of the caller's Organizations; create one (code and revision unique per Organization)."""
+
+    serializer_class = ProductSerializer
+    queryset = Product.objects.all()
+    filterset_fields = ["organization", "family", "status", "code"]
+    ordering_fields = ["code", "name", "revision", "created_at"]
+    ordering = ["code", "revision", "id"]
+
+    @extend_schema(responses={200: ProductSerializer(many=True)})
+    def get(self, request, *args, **kwargs):
+        return super().get(request, *args, **kwargs)
+
+    @extend_schema(
+        parameters=[IDEMPOTENCY_PARAMETER], request=ProductSerializer, responses={201: ProductSerializer}
+    )
+    def post(self, request, *args, **kwargs):
+        return super().post(request, *args, **kwargs)
+
+
+class ProductionOrderListCreateView(_SiteScopedListCreateView):
+    """List orders at the caller's Accessible_Sites; create an order (Site taken from its ProductionLine)."""
+
+    required_roles = {"POST": ORDER_WRITE_ROLES}
+    serializer_class = ProductionOrderSerializer
+    queryset = ProductionOrder.objects.select_related("site", "production_line", "product")
+    filterset_fields = ["production_line", "product"]
+    ordering_fields = ["order_number", "quantity", "created_at"]
+    ordering = ["order_number", "id"]
+
+    def get_site_for_create(self, request):
+        """Site of the production line named in the body (POST only), checked by HasSiteRole.
+
+        On a repeat whose Idempotency-Key has a stored response, the `site_id` of the original
+        response is returned. Otherwise a missing, malformed or unknown `production_line` is a 400.
+        """
+        if request.method != "POST":
+            return None
+        stored = stored_response(request)
+        if stored is not None:
+            return stored["data"]["site_id"]
+        line_id = _required_uuid(request, "production_line")
+        site_id = ProductionLine.objects.filter(pk=line_id).values_list("site_id", flat=True).first()
+        if site_id is None:
+            raise ValidationError({"production_line": ["Production line does not exist."]})
+        return site_id
+
+    @extend_schema(parameters=[SITE_ID_PARAMETER], responses={200: ProductionOrderSerializer(many=True)})
+    def get(self, request, *args, **kwargs):
+        return super().get(request, *args, **kwargs)
+
+    @extend_schema(
+        parameters=[IDEMPOTENCY_PARAMETER],
+        request=ProductionOrderSerializer,
+        responses={201: ProductionOrderSerializer},
     )
     def post(self, request, *args, **kwargs):
         return super().post(request, *args, **kwargs)
