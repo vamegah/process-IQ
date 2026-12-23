@@ -197,7 +197,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - **Validates: Requirements 7.3, 7.5**
   - Files: `backend/apps/production/tests/**`
 
-- [ ] 13. OpenAPI schema and URL introspection
+- [x] 13. OpenAPI schema and URL introspection
   - Serve the schema at `/api/schema/`; annotate every view with drf-spectacular
   - Introspection tests: `test_schema_lists_endpoints`, `test_every_view_has_permissions`, `test_no_audit_log_write_routes`, and a check that every API route is under `/api/v1/`
   - Files: `backend/config/urls.py`, `backend/config/common/tests/**`, `backend/apps/accounts/**`, `backend/apps/organizations/**`, `backend/apps/production/**`
