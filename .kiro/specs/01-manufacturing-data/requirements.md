@@ -121,6 +121,7 @@ Defects are registered here as data. Nonconformance management, corrective actio
 4. WHEN a Data_Source with a Source_Type other than csv, excel or manual is registered, THE ProcessIQ_Backend SHALL store it with enabled set to false and read-only set to true.
 5. IF a request sets read-only to false on any Data_Source, THEN THE ProcessIQ_Backend SHALL reject it.
 6. WHEN a User requests to enable a non-file Data_Source or change a Priority_Rank, THE ProcessIQ_Backend SHALL create a pending Approval_Request and SHALL NOT apply the change until that request is approved.
+   *Note (ADR-013, spec 06):* until spec 06 delivers the Approval_Request, spec 01 answers such a request with HTTP 409 and error code `approval_required`, applies nothing and appends an AuditLog row for the attempt. Spec 06 replaces that 409 with a pending Approval_Request.
 7. WHEN a Data_Source change takes effect, THE ProcessIQ_Backend SHALL append an AuditLog row with the values before and after the change.
 8. THE ProcessIQ_Backend SHALL expose the Data_Source endpoints `GET, POST /api/v1/config/data-sources/`, `PATCH /api/v1/config/data-sources/{id}/`, `GET, POST /api/v1/config/data-sources/{id}/mappings/`, `POST /api/v1/config/data-sources/{id}/test-connection/`, `POST /api/v1/config/data-sources/{id}/sync/` and `GET /api/v1/config/data-sources/health/`.
 
