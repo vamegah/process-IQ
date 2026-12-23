@@ -503,6 +503,37 @@
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1798000694537
       }
+    ],
+    "16.1 Implement the API client and query setup": [
+      {
+        "executionId": "d09b2d5c-aa2f-4ec5-ac07-99e803a41fab",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798002059637
+      },
+      {
+        "executionId": "d09b2d5c-aa2f-4ec5-ac07-99e803a41fab",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798003427727
+      }
+    ],
+    "16.2 Implement login and route protection": [
+      {
+        "executionId": "d09b2d5c-aa2f-4ec5-ac07-99e803a41fab",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798003461476
+      },
+      {
+        "executionId": "d09b2d5c-aa2f-4ec5-ac07-99e803a41fab",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798032815948
+      }
+    ],
+    "16. Frontend API client, session and route protection": [
+      {
+        "executionId": "d09b2d5c-aa2f-4ec5-ac07-99e803a41fab",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798032816384
+      }
     ]
   }
 }

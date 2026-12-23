@@ -197,6 +197,44 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 
 ---
 
+## ADR-011 — Frontend session proxy route
+
+- **Status:** accepted (user-approved in task 16.1)
+- **Date:** 2026-12-24
+- **Needed by:** tasks 16.1, 16.2
+
+**Context.** Tokens are stored in httpOnly, Secure, SameSite=Strict cookies and browser code never reads them (Requirement 9.2). TanStack Query hooks run in the browser, so they cannot attach the `Authorization: Bearer` header the backend requires.
+
+**Decision.** Add a same-origin Next.js route handler at `frontend/src/app/api/proxy/[...path]/route.ts`. It reads the access cookie, forwards the request to `${API_BASE_URL}/<path>/` with the Bearer header, and on a backend 401 calls `/auth/refresh/` once, rewrites the cookies and retries the original request once. If refresh fails it clears both cookies and returns the 401. It forwards only to the configured base URL, rejects unsafe path segments, and does not proxy `auth/login` (the login server action in 16.2). The browser `apiClient` calls only `/api/proxy/`. `API_BASE_URL` already exists in `.env.example` and is reused.
+
+**Alternatives rejected.**
+- Server-only `apiClient`: server components cannot set refreshed cookies, and client-side hooks could not use it.
+- Backend cookie authentication: changes the backend, CORS and CSRF handling, which is outside spec 00's agreed design (ADR-002).
+
+**Consequences.**
+- This is a frontend route, not a backend endpoint, so the closed inventory in `06-api-contracts.md` is unchanged.
+- The proxy is a second hop on every browser API call.
+- Authorization stays server-side in the backend (Requirement 9.3).
+
+---
+
+## ADR-012 — Next 16 proxy file convention for route protection
+
+- **Status:** accepted (user-approved in task 16.2)
+- **Date:** 2026-12-24
+- **Needed by:** task 16.2
+- **Relates to:** ADR-005
+
+**Context.** ADR-005 and the spec name `frontend/src/middleware.ts` for redirecting visitors without a session cookie to `/login`. Next.js 16.5.3 deprecated the `middleware` file convention and renamed it `proxy`; the build prints a deprecation warning for `middleware.ts`.
+
+**Decision.** Use `frontend/src/proxy.ts`, exporting a `proxy` function and the same `config.matcher`. Behaviour is unchanged. It is hand-renamed, without the Next codemod (R-01). It is Next's route-protection proxy and is distinct from the API session proxy in `src/app/api/proxy/` and `src/services/proxy.ts` (ADR-011).
+
+**Consequences.**
+- References to `middleware.ts` in the spec for 16.2 are superseded by `proxy.ts`. ADR-005's wording "Next.js middleware" means this file.
+- The login server action reaches the backend through `src/services/auth.ts`, so `services/` stays the only caller of `fetch`.
+
+---
+
 ## Backlog
 
 Items noticed during work that are not in any task (R-10). Add them here instead of implementing them.
