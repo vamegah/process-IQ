@@ -139,7 +139,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
 - [x] 11. Checkpoint
   - Run the backend verification commands; ask the user if anything is unclear before continuing
 
-- [ ] 12. Production lines and workstations
+- [x] 12. Production lines and workstations
 - [x] 12.1 Create the ProductionLine and Workstation models
   - `ProductionLine` (site, department, name, status) with department/site match in `clean()`; `Workstation` (production_line, name, sequence, status) with positive `sequence` unique per line; `on_delete=PROTECT`
   - Files: `backend/apps/production/**`, `backend/config/settings*.py`
@@ -192,7 +192,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - **Validates: Requirements 4.1, 6.3, 6.4, 7.4**
   - Files: `backend/apps/production/tests/**`
 
-- [ ] 12.11 Write property test for the audit log
+- [x] 12.11 Write property test for the audit log
   - **Property 9: Audit log is append-only and complete**
   - **Validates: Requirements 7.3, 7.5**
   - Files: `backend/apps/production/tests/**`
