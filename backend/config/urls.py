@@ -10,6 +10,7 @@ from django.urls import include, path
 api_v1_patterns = [
     path("", include("apps.accounts.urls")),
     path("", include("apps.organizations.urls")),
+    path("", include("apps.production.urls")),
 ]
 
 handler400 = "config.common.error_views.bad_request"
