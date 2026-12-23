@@ -226,7 +226,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `frontend/src/app/login/**`, `frontend/src/proxy.ts`, `frontend/src/services/**`, `.kiro/specs/00-platform-foundation/design.md`, `docs/DECISIONS.md`
   - _Requirements: 1.1, 1.2, 9.2_
 
-- [ ] 17. Application shell and shared components
+- [x] 17. Application shell and shared components
 - [x] 17.1 Implement layout, navigation, site selector and timezone formatting
   - `src/components/layout/` and `src/components/navigation/`: app shell, navigation entries for `/dashboard`, `/production`, `/admin`, keyboard-operable site selector bound to the store
   - `src/utils/datetime.ts`: `formatInSiteTimezone(utcIso, ianaZone)` with `Intl.DateTimeFormat`
@@ -244,7 +244,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `frontend/src/components/common/**`, `frontend/tests/**`
   - _Requirements: 8.2, 8.3, 8.4, 8.5, 9.4_
 
-- [ ] 17.4 Write property test for demonstration labels
+- [x] 17.4 Write property test for demonstration labels
   - **Property 12: Demonstration values are always labeled**
   - **Validates: Requirements 8.5**
   - Files: `frontend/src/components/common/**`, `frontend/tests/**`

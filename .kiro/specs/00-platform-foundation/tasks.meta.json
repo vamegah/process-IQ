@@ -570,6 +570,25 @@
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1798039121555
       }
+    ],
+    "17.4 Write property test for demonstration labels": [
+      {
+        "executionId": "a4228dd2-40b2-40d9-8998-75342a0dfc36",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798039813592
+      },
+      {
+        "executionId": "a4228dd2-40b2-40d9-8998-75342a0dfc36",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798039912575
+      }
+    ],
+    "17. Application shell and shared components": [
+      {
+        "executionId": "a4228dd2-40b2-40d9-8998-75342a0dfc36",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798039912741
+      }
     ]
   }
 }
