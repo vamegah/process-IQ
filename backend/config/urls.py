@@ -6,6 +6,8 @@ Only endpoints listed in .kiro/steering/06-api-contracts.md may be added.
 
 from django.contrib import admin
 from django.urls import include, path
+from drf_spectacular.views import SpectacularAPIView
+from rest_framework.permissions import AllowAny
 
 api_v1_patterns = [
     path("", include("apps.accounts.urls")),
@@ -20,5 +22,11 @@ handler500 = "config.common.error_views.server_error"
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    # Requirement 10.4. The schema describes endpoints only and exposes no data.
+    path(
+        "api/schema/",
+        SpectacularAPIView.as_view(permission_classes=[AllowAny], authentication_classes=[]),
+        name="schema",
+    ),
     path("api/v1/", include((api_v1_patterns, "api"), namespace="v1")),
 ]

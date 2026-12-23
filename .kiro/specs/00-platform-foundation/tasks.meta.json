@@ -457,6 +457,18 @@
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1797994466773
       }
+    ],
+    "13. OpenAPI schema and URL introspection": [
+      {
+        "executionId": "bde09ae0-a393-43d8-88f3-78ef0603a01b",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797995105443
+      },
+      {
+        "executionId": "bde09ae0-a393-43d8-88f3-78ef0603a01b",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797995507551
+      }
     ]
   }
 }
