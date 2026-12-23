@@ -182,7 +182,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - **Validates: Requirements 4.3, 5.2, 5.3**
   - Files: `backend/apps/production/tests/**`
 
-- [ ] 12.9 Write property test for protected deletion
+- [x] 12.9 Write property test for protected deletion
   - **Property 7: Protected deletion reports its blockers**
   - **Validates: Requirements 5.5**
   - Files: `backend/apps/production/tests/**`
