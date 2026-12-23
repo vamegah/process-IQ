@@ -534,6 +534,18 @@
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1798032816384
       }
+    ],
+    "17.1 Implement layout, navigation, site selector and timezone formatting": [
+      {
+        "executionId": "001fa650-ef83-4286-9c2e-0a0b68b444e3",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798033874038
+      },
+      {
+        "executionId": "001fa650-ef83-4286-9c2e-0a0b68b444e3",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798034219318
+      }
     ]
   }
 }

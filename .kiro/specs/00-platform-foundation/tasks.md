@@ -227,7 +227,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - _Requirements: 1.1, 1.2, 9.2_
 
 - [ ] 17. Application shell and shared components
-- [ ] 17.1 Implement layout, navigation, site selector and timezone formatting
+- [x] 17.1 Implement layout, navigation, site selector and timezone formatting
   - `src/components/layout/` and `src/components/navigation/`: app shell, navigation entries for `/dashboard`, `/production`, `/admin`, keyboard-operable site selector bound to the store
   - `src/utils/datetime.ts`: `formatInSiteTimezone(utcIso, ianaZone)` with `Intl.DateTimeFormat`
   - Example test `test_shell_keyboard_navigation`
