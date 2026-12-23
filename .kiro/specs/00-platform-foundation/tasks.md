@@ -255,19 +255,19 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `frontend/src/app/dashboard/**`, `frontend/tests/**`
   - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6_
 
-- [ ] 19. Production and admin routes
-- [ ] 19.1 Implement the production route
+- [x] 19. Production and admin routes
+- [x] 19.1 Implement the production route
   - `src/app/production/` and `src/features/production/`: lines and workstations for the selected site with loading, empty and error states; timestamps in the site timezone; 403 shows a "not authorized for this site" error
   - Example test `test_production_empty_state`
   - Files: `frontend/src/app/production/**`, `frontend/src/features/production/**`, `frontend/tests/**`
   - _Requirements: 9.4, 9.5, 9.6, 9.7_
 
-- [ ] 19.2 Implement the admin route
+- [x] 19.2 Implement the admin route
   - `src/app/admin/`: user list from `GET /users/`; a 403 from the backend renders the error state
   - Files: `frontend/src/app/admin/**`, `frontend/tests/**`
   - _Requirements: 2.3, 2.4, 9.3, 9.4_
 
-- [ ] 19.3 Add automated accessibility checks for the shell pages
+- [x] 19.3 Add automated accessibility checks for the shell pages
   - `test_shell_pages_axe`: render `/login`, `/dashboard`, `/production` and `/admin` and run axe-core with WCAG 2.1 AA rules through `vitest-axe`; fix any violations in the pages
   - Files: `frontend/tests/**`, `frontend/src/app/**`, `frontend/src/components/**`
   - _Requirements: 9.8, 9.9_
