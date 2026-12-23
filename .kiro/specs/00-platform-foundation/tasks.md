@@ -187,7 +187,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - **Validates: Requirements 5.5**
   - Files: `backend/apps/production/tests/**`
 
-- [ ] 12.10 Write property test for keys and timestamps
+- [x] 12.10 Write property test for keys and timestamps
   - **Property 8: Stored records have UUID keys and UTC timestamps**
   - **Validates: Requirements 4.1, 6.3, 6.4, 7.4**
   - Files: `backend/apps/production/tests/**`
