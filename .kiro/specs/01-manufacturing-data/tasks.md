@@ -7,7 +7,7 @@ This plan builds spec 01 (manufacturing data) from `design.md` under ERD v1.0 (A
 ## Tasks
 
 - [ ] 1. Dependencies and environment
-- [ ] 1.1 Add the Python dependencies and verify them
+- [x] 1.1 Add the Python dependencies and verify them
   - Add exact pins to `backend/requirements/base.txt`: `openpyxl==3.1.5`, `django-storages[s3]==1.14.6`, `boto3==1.45.7` (ADR-015); pin `botocore` and `s3transfer` to the versions pip resolves if the dependency-pins check requires it
   - Install into `backend/.venv`, then run `python manage.py check` and `python -c "import storages.backends.s3, openpyxl"`
   - `django-storages` 1.14.6 lists Django up to 5.1 and the project runs Django 6.1.4: if the import or the check fails, stop and ask the user (R-17)
