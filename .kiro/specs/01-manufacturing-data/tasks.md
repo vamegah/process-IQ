@@ -6,7 +6,7 @@ This plan builds spec 01 (manufacturing data) from `design.md` under ERD v1.0 (A
 
 ## Tasks
 
-- [ ] 1. Dependencies and environment
+- [x] 1. Dependencies and environment
 - [x] 1.1 Add the Python dependencies and verify them
   - Add exact pins to `backend/requirements/base.txt`: `openpyxl==3.1.5`, `django-storages[s3]==1.14.6`, `boto3==1.45.7` (ADR-015); pin `botocore` and `s3transfer` to the versions pip resolves if the dependency-pins check requires it
   - Install into `backend/.venv`, then run `python manage.py check` and `python -c "import storages.backends.s3, openpyxl"`
@@ -24,7 +24,7 @@ This plan builds spec 01 (manufacturing data) from `design.md` under ERD v1.0 (A
   - Files: `docker-compose.yml`, `.env.example`, `backend/config/settings.py`, `backend/config/settings_test.py`, `backend/apps/production/management/**`
   - _Requirements: 2.4, 2.6_
 
-- [ ] 1.3 Implement the scanner interface, ClamdScanner, FakeScanner and storage helpers
+- [x] 1.3 Implement the scanner interface, ClamdScanner, FakeScanner and storage helpers
   - `apps/production/ingestion/scanner.py`: `ScanResult`, `ScannerUnavailable`, the `Scanner` protocol and `get_scanner()` from `IMPORT_SCANNER_CLASS`; `ClamdScanner` over clamd TCP `INSTREAM` (length-prefixed chunks, zero-length terminator, reply parsing, timeout); any socket or protocol error raises `ScannerUnavailable`, never a clean result
   - `apps/production/ingestion/testing.py`: `FakeScanner` that flags content containing the EICAR test string and can be set to raise `ScannerUnavailable`
   - `apps/production/ingestion/storage.py`: `store_upload`, `open_upload`, `quarantine_upload` (copy to the quarantine storage, then delete from `import_files`); object keys `imports/<site_id>/<run_id>/<sha256>`
