@@ -234,7 +234,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `frontend/src/components/layout/**`, `frontend/src/components/navigation/**`, `frontend/src/utils/**`, `frontend/src/app/layout.tsx`, `frontend/tests/**`
   - _Requirements: 8.6, 9.1, 9.7, 9.8_
 
-- [ ] 17.2 Write property test for timezone formatting
+- [x] 17.2 Write property test for timezone formatting
   - **Property 14: Timestamps render in the site's timezone**
   - **Validates: Requirements 9.7**
   - Files: `frontend/src/utils/**`, `frontend/tests/**`

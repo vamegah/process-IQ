@@ -546,6 +546,18 @@
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1798034219318
       }
+    ],
+    "17.2 Write property test for timezone formatting": [
+      {
+        "executionId": "4c296d32-52bd-489e-90e7-8b3369f411f6",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798038429296
+      },
+      {
+        "executionId": "4c296d32-52bd-489e-90e7-8b3369f411f6",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798038701572
+      }
     ]
   }
 }
