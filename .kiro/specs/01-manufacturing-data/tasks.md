@@ -35,7 +35,7 @@ This plan builds spec 01 (manufacturing data) from `design.md` under ERD v1.0 (A
 - [x] 2. Checkpoint - Ensure all tests pass
   - Run `python manage.py check`, `python manage.py makemigrations --check --dry-run` and `python -m pytest -q`; ask the user if anything is unclear before continuing
 
-- [ ] 3. Products, Product_Families and Production_Orders
+- [x] 3. Products, Product_Families and Production_Orders
 - [x] 3.1 Create the catalog models and services
   - `ProductFamily`, `Product` (unique organization, code, revision) and `ProductionOrder` (positive quantity, unique per site, `clean()` checks the line's Site) with migration
   - `services.py`: `create_product_family`, `create_product`, `create_production_order`, each calling `record_event()` in the same transaction
@@ -54,7 +54,7 @@ This plan builds spec 01 (manufacturing data) from `design.md` under ERD v1.0 (A
   - **Validates: Requirements 1.1, 1.2**
   - Files: `backend/apps/production/tests/**`
 
-- [ ] 3.4 Write property test for order creation
+- [x] 3.4 Write property test for order creation
   - **Property 2: Production_Order creation requires valid references**
   - **Validates: Requirements 1.3**
   - Files: `backend/apps/production/tests/**`

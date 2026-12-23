@@ -101,6 +101,25 @@
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1798058196313
       }
+    ],
+    "3.4 Write property test for order creation": [
+      {
+        "executionId": "c3e9f62c-88ae-49c0-a405-b4ba3d598918",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798059415547
+      },
+      {
+        "executionId": "c3e9f62c-88ae-49c0-a405-b4ba3d598918",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798060001479
+      }
+    ],
+    "3. Products, Product_Families and Production_Orders": [
+      {
+        "executionId": "c3e9f62c-88ae-49c0-a405-b4ba3d598918",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1798060001735
+      }
     ]
   }
 }
