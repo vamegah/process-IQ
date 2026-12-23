@@ -22,3 +22,8 @@ packaging==26.3
 
 # ADR-002: token authentication
 djangorestframework-simplejwt==5.5.1
+
+# ADR-015: Excel import and S3-compatible object storage
+openpyxl==3.1.5
+django-storages[s3]==1.14.6
+boto3==1.45.7
