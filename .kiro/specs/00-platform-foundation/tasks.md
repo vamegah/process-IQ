@@ -162,7 +162,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - **Validates: Requirements 3.2, 3.3**
   - Files: `backend/apps/production/tests/**`
 
-- [ ] 12.5 Write property test for list scoping
+- [x] 12.5 Write property test for list scoping
   - **Property 3: List results stay inside the caller's scope**
   - **Validates: Requirements 2.3, 4.4, 5.4**
   - Files: `backend/apps/production/tests/**`, `backend/apps/accounts/tests/**`
