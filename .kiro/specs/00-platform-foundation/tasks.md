@@ -145,7 +145,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/apps/production/**`, `backend/config/settings*.py`
   - _Requirements: 4.1, 5.1, 6.1_
 
-- [ ] 12.2 Implement production services
+- [x] 12.2 Implement production services
   - `apps/production/services.py`: create and update functions that validate invariants and call `record_event()` in the same transaction; delete functions that turn `ProtectedError` into a 409 `protected` error listing the blocking records
   - Example test `test_workstation_protect_on_delete`
   - Files: `backend/apps/production/**`
