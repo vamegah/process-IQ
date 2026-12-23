@@ -125,7 +125,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - _Requirements: 2.1, 2.2, 2.3, 2.4_
 
 - [ ] 10. Site list endpoint
-- [ ] 10.1 Implement GET /sites/
+- [x] 10.1 Implement GET /sites/
   - Returns exactly the caller's Accessible_Sites, paginated
   - Example test `test_site_scoping_list`
   - Files: `backend/apps/organizations/**`, `backend/config/urls.py`
