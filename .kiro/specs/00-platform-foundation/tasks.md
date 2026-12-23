@@ -239,7 +239,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - **Validates: Requirements 9.7**
   - Files: `frontend/src/utils/**`, `frontend/tests/**`
 
-- [ ] 17.3 Implement shared state components and the KPI tile
+- [x] 17.3 Implement shared state components and the KPI tile
   - `src/components/common/`: loading, empty and error state components; `IllustrativeDataBadge`; `KpiTile` with a `source` prop of `"records"` or `"demo"`
   - Files: `frontend/src/components/common/**`, `frontend/tests/**`
   - _Requirements: 8.2, 8.3, 8.4, 8.5, 9.4_
