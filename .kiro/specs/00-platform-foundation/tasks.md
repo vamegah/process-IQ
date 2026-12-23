@@ -136,7 +136,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - **Validates: Requirements 3.1**
   - Files: `backend/apps/organizations/tests/**`
 
-- [ ] 11. Checkpoint
+- [x] 11. Checkpoint
   - Run the backend verification commands; ask the user if anything is unclear before continuing
 
 - [ ] 12. Production lines and workstations
