@@ -11,10 +11,10 @@ afterEach(() => cleanup());
 
 describe("shared state components", () => {
   it("LoadingState is a polite status with a text label", () => {
-    render(<LoadingState label="Loading dashboard…" />);
+    render(<LoadingState label="Loading dashboardâ€¦" />);
     const el = screen.getByRole("status");
     expect(el).toHaveAttribute("aria-live", "polite");
-    expect(el).toHaveTextContent("Loading dashboard…");
+    expect(el).toHaveTextContent("Loading dashboardâ€¦");
   });
 
   it("EmptyState shows the message", () => {
