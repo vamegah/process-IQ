@@ -213,17 +213,17 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `frontend/**` (project files only, no feature code), `docs/DECISIONS.md`
   - _Requirements: 9.1, 9.9_
 
-- [ ] 16. Frontend API client, session and route protection
-- [ ] 16.1 Implement the API client and query setup
+- [x] 16. Frontend API client, session and route protection
+- [x] 16.1 Implement the API client and query setup
   - `src/services/apiClient.ts`: the only `fetch` caller; adds the access token, maps Controlled_Error_Response to a typed error, retries once through `/auth/refresh/` on 401
   - `src/hooks/`: TanStack Query provider and hooks for `/users/me/` and `/sites/`; `src/stores/`: Zustand store for the selected site; `src/types/`: API types
-  - Files: `frontend/src/services/**`, `frontend/src/hooks/**`, `frontend/src/stores/**`, `frontend/src/types/**`
+  - Files: `frontend/src/services/**`, `frontend/src/hooks/**`, `frontend/src/stores/**`, `frontend/src/types/**`, `frontend/src/app/api/proxy/**`, `docs/DECISIONS.md`, `.kiro/specs/00-platform-foundation/design.md`
   - _Requirements: 1.1, 3.1, 8.6_
 
-- [ ] 16.2 Implement login and route protection
+- [x] 16.2 Implement login and route protection
   - `src/app/login/`: login form (React Hook Form + Zod) and server action that stores tokens in httpOnly, Secure, SameSite=Strict cookies; shows the generic error on 401 and the throttle message on 429
-  - `src/middleware.ts`: redirect to `/login` when no session cookie is present
-  - Files: `frontend/src/app/login/**`, `frontend/src/middleware.ts`
+  - `src/proxy.ts`: redirect to `/login` when no session cookie is present
+  - Files: `frontend/src/app/login/**`, `frontend/src/proxy.ts`, `frontend/src/services/**`, `.kiro/specs/00-platform-foundation/design.md`, `docs/DECISIONS.md`
   - _Requirements: 1.1, 1.2, 9.2_
 
 - [ ] 17. Application shell and shared components

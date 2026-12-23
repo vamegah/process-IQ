@@ -140,17 +140,18 @@ A site id in the request body is used only after it passes check 2. A test walks
 | `frontend/src/app/dashboard/` | `/dashboard`: selected site and eight KPI tiles |
 | `frontend/src/app/production/` | `/production`: lines and workstations for the selected site |
 | `frontend/src/app/admin/` | `/admin`: user list for Administrators |
-| `frontend/src/middleware.ts` | Redirects to `/login` when no session cookie is present (Requirement 9.2) |
+| `frontend/src/proxy.ts` | Route protection: redirects to `/login` when no session cookie is present (Requirement 9.2). Next 16 renamed middleware to proxy (ADR-012). Distinct from the API session proxy |
 | `frontend/src/components/layout/` | App shell, site selector |
 | `frontend/src/components/navigation/` | Navigation entries for `/dashboard`, `/production`, `/admin` |
 | `frontend/src/components/common/` | Loading, empty and error state components, `IllustrativeDataBadge`, `KpiTile` |
 | `frontend/src/features/production/` | Line and workstation hooks and tables |
-| `frontend/src/services/` | `apiClient`, the only place that calls `fetch` |
+| `frontend/src/app/api/proxy/` | Same-origin session proxy route handler under the frontend `/api` prefix, at `/api/proxy/<path>` (ADR-011). Not a page route. Reads the httpOnly access cookie, forwards to `API_BASE_URL`, refreshes once on a backend 401. Not a backend endpoint |
+| `frontend/src/services/` | `apiClient` (browser, calls only `/api/proxy/`), `proxy.ts`, `auth.ts` (login request) and `session.ts` (server-only), the only place that calls `fetch` |
 | `frontend/src/hooks/` | TanStack Query hooks per resource |
 | `frontend/src/stores/` | Zustand store for the selected site |
 | `frontend/src/utils/datetime.ts` | `formatInSiteTimezone(utcIso, ianaZone)` using `Intl.DateTimeFormat` |
 
-**Sessions.** The `/login` server action calls `POST /api/v1/auth/login/` and stores both tokens in httpOnly, Secure, SameSite=Strict cookies. Browser code never reads the tokens. On a 401, `apiClient` tries `/auth/refresh/` once, then sends the user to `/login`. Hiding navigation entries is only a convenience; the backend still enforces every permission (Requirement 9.3).
+**Sessions.** The `/login` server action calls `POST /api/v1/auth/login/` through `services/auth.ts` (`services/` stays the only `fetch` caller) and stores both tokens in httpOnly, Secure, SameSite=Strict cookies. Browser code never reads the tokens. The browser `apiClient` calls only the same-origin proxy at `/api/proxy/<path>` (ADR-011). The proxy adds the `Authorization: Bearer` header from the access cookie and forwards to the backend. On a backend 401 the proxy calls `/auth/refresh/` once with the refresh cookie. If that succeeds it rewrites the cookies and retries the original request once. If it fails, the proxy clears both cookies and returns the 401 Controlled_Error_Response, and `apiClient` sends the user to `/login`. The proxy only forwards to the configured `API_BASE_URL`, rejects unsafe path segments, and does not proxy `auth/login`. Hiding navigation entries is only a convenience; the backend still enforces every permission (Requirement 9.3).
 
 **Dashboard.** Eight KPI tiles: First Pass Yield, Open Defects, OEE, Active Improvements, Capacity Utilization, Demand Forecast, Capacity Gap and Remaining Capacity. Each takes a `source` prop of `"records"` or `"demo"`. In this spec every tile uses `"demo"` values defined in one file marked `// DEMO_DATA`, and each renders `IllustrativeDataBadge` (Requirement 8.1, 8.5, R-08). Later specs switch tiles to `"records"` as data appears. The selected site comes from the Zustand store, set from `GET /sites/` (Requirement 8.6). Zero accessible sites shows the empty state (Requirement 8.4).
 
