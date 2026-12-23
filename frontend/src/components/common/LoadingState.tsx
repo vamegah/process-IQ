@@ -1,5 +1,5 @@
 /** Loading state (Requirements 8.2, 9.4). */
-export function LoadingState({ label = "Loading…" }: { label?: string }) {
+export function LoadingState({ label = "Loadingâ€¦" }: { label?: string }) {
   return (
     <div role="status" aria-live="polite">
       {label}
