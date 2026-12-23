@@ -20,4 +20,11 @@ os.environ.setdefault("DB_PASSWORD", "test-only-placeholder")
 
 from .settings import *  # noqa: E402,F401,F403
 
+# No S3 server or ClamAV in tests. FakeScanner is created in task 1.3; it is only named here.
+STORAGES = {
+    **STORAGES,
+    "import_files": {"BACKEND": "django.core.files.storage.InMemoryStorage"},
+    "import_quarantine": {"BACKEND": "django.core.files.storage.InMemoryStorage"},
+}
+IMPORT_SCANNER_CLASS = "apps.production.ingestion.testing.FakeScanner"
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
