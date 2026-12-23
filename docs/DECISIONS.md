@@ -240,3 +240,13 @@ No dependency, endpoint, model or agent is added without an ADR here (R-01, AGEN
 Items noticed during work that are not in any task (R-10). Add them here instead of implementing them.
 
 - **BL-001 Database-level append-only protection for `audit_logs`** (noticed in task 8.1, PR #15). The ORM blocks updates and deletes, but raw SQL with the application's database role could still change rows. Before production, add a PostgreSQL trigger that rejects `UPDATE` and `DELETE` on `audit_logs`, or revoke those privileges from the application role. Proposed home: spec 06 security baseline (Requirement 11). Needs a migration and a test that raw `UPDATE`/`DELETE` fail.
+- **BL-002 Restrict `/api/schema/` outside development** (noticed in task 13, PR #29). The schema endpoint allows any caller with no authentication. Proposed home: spec 06 security baseline.
+- **BL-003 Test for an expired refresh token** (Requirement 1.5; noticed in task 20, PR #41). No test covers the session ending when the refresh token has expired. Proposed home: next frontend spec.
+- **BL-004 Test for the paginated response shape of `GET /production/lines/`** (Requirement 4.5; noticed in task 20, PR #41). Proposed home: next frontend spec.
+- **BL-005 Keyboard tests beyond the shell and site selector** (Requirement 9.8; noticed in task 20, PR #41). Production and admin tables and the login form have no keyboard-operation tests. Proposed home: next frontend spec.
+- **BL-006 Real-browser accessibility check** (noticed in task 19.3, PR #39). jsdom cannot evaluate colour contrast or the `html lang` attribute. A browser test runner would need its own ADR (R-01).
+- **BL-007 Replace the create-next-app template at `/`** (noticed in tasks 17.1 and 18, PRs #33 and #38). `/` is not in the ADR-005 route list, so decide between a redirect to `/dashboard` and removing the route. Proposed home: spec 00 follow-up.
+- **BL-008 Fetch all pages for sites, production lines, workstations and admin users** (noticed in tasks 16.1 and 19, PRs #32 and #39). The frontend reads only the first page (PAGE_SIZE 50), so larger lists are cut off. Proposed home: next frontend spec.
+- **BL-009 Derive cookie max-age from the JWT lifetime environment variables** (noticed in task 16.1, PR #32). The ADR-002 defaults are hardcoded and drift if the lifetimes are changed. Proposed home: spec 00 follow-up.
+- **BL-010 Skip retries on 4xx in production hooks** (noticed in task 19.1, PR #39). The hooks retry 403 responses before showing the not-authorized error; set `retry` to skip 4xx. Proposed home: next frontend spec.
+- **BL-011 Move ESLint from 9.39.5 to 10.x** (noticed in task 15, PR #31). 9.39.5 is deprecated; upgrade once eslint-config-next supports 10.x. Proposed home: next frontend spec.
