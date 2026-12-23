@@ -55,7 +55,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/config/settings.py`, `backend/config/settings_test.py`, `backend/config/common/tests/**`, `.env.example`
   - _Requirements: 1.9, 10.6, 10.8_
 
-- [ ] 4. Checkpoint
+- [x] 4. Checkpoint
   - Run `python manage.py check`, `python manage.py makemigrations --check --dry-run` and `python -m pytest -q`; ask the user if anything is unclear before continuing
 
 - [x] 5. Accounts: User and Role models
@@ -98,7 +98,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/apps/audit_logs/**`, `backend/config/settings*.py`
   - _Requirements: 7.4, 7.5, 7.6_
 
-- [ ] 9. Authentication and user endpoints
+- [x] 9. Authentication and user endpoints
 - [x] 9.1 Implement login, refresh and logout
   - Add the simplejwt blacklist app (ADR-002); list its two tables in `05-data-model.md` (R-06)
   - `POST /auth/login/` by email and password, with the `login` throttle; identical 401 `invalid_credentials` body for unknown email, wrong password, inactive account and a disabled local IdP
@@ -113,7 +113,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - **Validates: Requirements 1.2, 1.3, 7.2**
   - Files: `backend/apps/accounts/tests/**`
 
-- [ ] 9.3 Write property test for Production login rejection
+- [x] 9.3 Write property test for Production login rejection
   - **Property 13: Production rejects every local login**
   - **Validates: Requirements 1.8**
   - Files: `backend/apps/accounts/tests/**`
