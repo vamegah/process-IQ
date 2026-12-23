@@ -107,6 +107,36 @@ def test_in_progress_lock_returns_409():
     assert test_urls.IDEMPOTENT_RECORDS == []
 
 
+def _request_for(user, key):
+    class Req:
+        headers = {} if key is None else {"Idempotency-Key": key}
+
+    req = Req()
+    req.user = user
+    return req
+
+
+def test_stored_response_absent_header_is_none():
+    post(client_for(1), {"name": "a"}, "k1")
+    assert idempotency.stored_response(_request_for(FakeUser(1), None)) is None
+
+
+def test_stored_response_other_user_is_none():
+    post(client_for(1), {"name": "a"}, "k1")
+    assert idempotency.stored_response(_request_for(FakeUser(2), "k1")) is None
+
+
+def test_stored_response_returns_stored_dict():
+    first = post(client_for(1), {"name": "a"}, "k1")
+    stored = idempotency.stored_response(_request_for(FakeUser(1), "k1"))
+    assert stored == {"status": 201, "data": first.json()}
+
+
+@pytest.mark.parametrize("key", ["", "x" * 256, "bad\nkey"])
+def test_stored_response_invalid_key_is_none(key):
+    assert idempotency.stored_response(_request_for(FakeUser(1), key)) is None
+
+
 def test_lock_released_after_request():
     post(client_for(1), {"fail": True}, "k1")
     assert cache.get(idempotency._cache_key(1, "k1", ":lock")) is None

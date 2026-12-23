@@ -47,6 +47,21 @@ def _replay(stored):
     return response
 
 
+def stored_response(request):
+    """Return the stored ``{"status", "data"}`` for this user and Idempotency-Key, else None.
+
+    Applies the mixin's rules: the user must be authenticated and the header present and valid.
+    An invalid key returns None here; the mixin still answers it with a 400 later. Views use this
+    to authorize a replay against the original resource instead of the repeat's body.
+    """
+    raw_key = request.headers.get(IDEMPOTENCY_HEADER)
+    user = request.user
+    if raw_key is None or not getattr(user, "is_authenticated", False) or _key_error(raw_key):
+        return None
+    user_id = getattr(user, "pk", None) or getattr(user, "id", None)
+    return cache.get(_cache_key(user_id, raw_key))
+
+
 class IdempotentCreateMixin:
     """Wraps `create()`; place before the class that defines `create()` in the bases."""
 

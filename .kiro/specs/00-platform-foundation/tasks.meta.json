@@ -19,6 +19,11 @@
     "12.4 Write property test for cross-site access": {
       "status": "passed",
       "lastRunTimestamp": 1797991985259
+    },
+    "12.7 Write property test for idempotent creates": {
+      "status": "failed",
+      "failingExample": "endpoint='/api/v1/production/lines/', key='0', repeats=[{'ref': 'unknown_uuid', ...}] -> repeat body {'site': <random uuid>, 'department': <random uuid>} returned 403 permission_denied instead of replaying the first 201",
+      "lastRunTimestamp": 1797992720359
     }
   },
   "executionHistory": {
@@ -372,6 +377,18 @@
         "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1797992509828
+      }
+    ],
+    "12.7 Write property test for idempotent creates": [
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797992553698
+      },
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797993170099
       }
     ]
   }

@@ -233,6 +233,47 @@ def test_idempotent_repeat_with_different_body_creates_one_record():
 
 
 @pytest.mark.django_db
+def test_idempotent_repeat_naming_inaccessible_site_replays_original():
+    site, other = make_site(), make_site()
+    dept = make_department(site=site)
+    other_dept = make_department(site=other)
+    client = client_for(engineer_at(site))
+    headers = {"HTTP_IDEMPOTENCY_KEY": "key-2"}
+    first = client.post(LINES, line_payload(site, dept), format="json", **headers)
+    second = client.post(LINES, line_payload(other, other_dept, name="Other"), format="json", **headers)
+    assert first.status_code == second.status_code == 201
+    assert second.json() == first.json()
+    assert ProductionLine.objects.count() == 1
+
+
+@pytest.mark.django_db
+def test_idempotent_repeat_with_missing_parent_replays_original():
+    site = make_site()
+    line = make_production_line(site=site)
+    client = client_for(engineer_at(site))
+    headers = {"HTTP_IDEMPOTENCY_KEY": "key-3"}
+    first = client.post(STATIONS, {"production_line": str(line.id), "name": "S", "sequence": 1}, format="json", **headers)
+    second = client.post(STATIONS, {"name": "S"}, format="json", **headers)
+    assert first.status_code == second.status_code == 201
+    assert second.json() == first.json()
+    assert Workstation.objects.count() == 1
+
+
+@pytest.mark.django_db
+def test_idempotent_repeat_after_role_removed_is_403():
+    site = make_site()
+    dept = make_department(site=site)
+    user = engineer_at(site)
+    client = client_for(user)
+    headers = {"HTTP_IDEMPOTENCY_KEY": "key-4"}
+    assert client.post(LINES, line_payload(site, dept), format="json", **headers).status_code == 201
+    user.site_roles.all().delete()
+    second = client.post(LINES, line_payload(site, dept), format="json", **headers)
+    assert second.status_code == 403
+    assert ProductionLine.objects.count() == 1
+
+
+@pytest.mark.django_db
 def test_unauthenticated_is_401():
     assert APIClient().get(LINES).status_code == 401
     assert APIClient().post(STATIONS, {}, format="json").status_code == 401

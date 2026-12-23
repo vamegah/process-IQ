@@ -172,7 +172,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - **Validates: Requirements 3.5, 4.1, 4.2, 5.1**
   - Files: `backend/apps/production/tests/**`
 
-- [ ] 12.7 Write property test for idempotent creates
+- [x] 12.7 Write property test for idempotent creates
   - **Property 5: Idempotent creates**
   - **Validates: Requirements 4.6**
   - Files: `backend/apps/production/tests/**`
