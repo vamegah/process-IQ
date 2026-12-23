@@ -280,6 +280,18 @@
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1797986315728
       }
+    ],
+    "12.1 Create the ProductionLine and Workstation models": [
+      {
+        "executionId": "264b9340-b55b-47c5-94f8-2efcdb1d79aa",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797986821209
+      },
+      {
+        "executionId": "264b9340-b55b-47c5-94f8-2efcdb1d79aa",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797987509238
+      }
     ]
   }
 }

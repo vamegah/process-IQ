@@ -76,6 +76,7 @@ INSTALLED_APPS = [
     "apps.accounts",
     "apps.organizations",
     "apps.audit_logs",
+    "apps.production",
 ]
 
 AUTH_USER_MODEL = "accounts.User"

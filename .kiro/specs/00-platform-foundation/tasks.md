@@ -140,7 +140,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Run the backend verification commands; ask the user if anything is unclear before continuing
 
 - [ ] 12. Production lines and workstations
-- [ ] 12.1 Create the ProductionLine and Workstation models
+- [x] 12.1 Create the ProductionLine and Workstation models
   - `ProductionLine` (site, department, name, status) with department/site match in `clean()`; `Workstation` (production_line, name, sequence, status) with positive `sequence` unique per line; `on_delete=PROTECT`
   - Files: `backend/apps/production/**`, `backend/config/settings*.py`
   - _Requirements: 4.1, 5.1, 6.1_
