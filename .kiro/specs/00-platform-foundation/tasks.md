@@ -272,7 +272,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `frontend/tests/**`, `frontend/src/app/**`, `frontend/src/components/**`
   - _Requirements: 9.8, 9.9_
 
-- [ ] 20. Traceability and final verification
+- [x] 20. Traceability and final verification
   - Fill `docs/TRACEABILITY.md`: every acceptance criterion of spec 00 mapped to its task and test
   - Run every command in `03-verification.md` and report in the required format
   - Start the Docker Compose stack and confirm migrations apply and all services start; confirm the CI run on the pull request passes
