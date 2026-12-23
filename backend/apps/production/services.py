@@ -1,4 +1,6 @@
-﻿"""Production services: validate invariants, write the change and its AuditLog row in one transaction."""
+"""Production services: validate invariants, write the change and its AuditLog row in one transaction."""
+
+from decimal import Decimal
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import IntegrityError, transaction
@@ -7,7 +9,15 @@ from rest_framework import exceptions, status
 
 from apps.audit_logs.services import record_event
 
-from .models import Product, ProductFamily, ProductionLine, ProductionOrder, Workstation
+from .models import (
+    Product,
+    ProductFamily,
+    ProcessMetric,
+    ProductionLine,
+    ProductionOrder,
+    UnitDefinition,
+    Workstation,
+)
 
 PROTECTED_MESSAGE = "This record cannot be deleted because other records depend on it."
 
@@ -147,3 +157,35 @@ def delete_production_line(actor, line):
 
 def delete_workstation(actor, workstation):
     _delete(actor, workstation, "workstation")
+
+
+def create_unit_definition(actor, *, name, dimension, conversion_factor):
+    unit = UnitDefinition(name=name, dimension=dimension, conversion_factor=conversion_factor)
+    return _create(actor, unit, "unit_definition", ("name", "dimension", "conversion_factor"))
+
+
+def create_process_metric(actor, *, workstation, name, unit, lower_spec_limit, upper_spec_limit):
+    metric = ProcessMetric(
+        workstation=workstation,
+        name=name,
+        unit=unit,
+        lower_spec_limit=lower_spec_limit,
+        upper_spec_limit=upper_spec_limit,
+    )
+    return _create(
+        actor,
+        metric,
+        "process_metric",
+        ("workstation", "name", "unit", "lower_spec_limit", "upper_spec_limit"),
+    )
+
+
+def base_value(measured_value, unit):
+    """Unit conversion (not a statistic): measured_value * unit.conversion_factor, in Decimal.
+
+    Accepts Decimal, int or str. Float (and bool) is rejected so binary rounding never enters.
+    No quantization is applied; the result uses the default Decimal context (28 digits).
+    """
+    if isinstance(measured_value, (float, bool)) or not isinstance(measured_value, (Decimal, int, str)):
+        raise TypeError("measured_value must be Decimal, int or str, not float.")
+    return Decimal(measured_value) * Decimal(unit.conversion_factor)

@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django.core.exceptions import ValidationError
 from django.db import models
 
@@ -124,3 +126,93 @@ class ProductionOrder(TimeStampedModel):
 
     def __str__(self):
         return self.order_number
+
+class UnitDefinitionImmutableError(Exception):
+    """Raised on any attempt to update or delete a UnitDefinition row (R-15, ADR-016)."""
+
+
+class UnitDefinitionQuerySet(models.QuerySet):
+    def update(self, **kwargs):
+        raise UnitDefinitionImmutableError("UnitDefinition rows cannot be updated.")
+
+    def bulk_update(self, objs, fields, batch_size=None):
+        raise UnitDefinitionImmutableError("UnitDefinition rows cannot be updated.")
+
+    def delete(self):
+        raise UnitDefinitionImmutableError("UnitDefinition rows cannot be deleted.")
+
+
+class UnitDefinition(TimeStampedModel):
+    """A unit and its factor to the dimension's base unit (base unit factor is 1). Append-only.
+
+    A wrong unit is replaced by a new name, because a change would alter the base value of
+    stored measurements. Affine units (degrees Celsius/Fahrenheit) need an offset and are not
+    supported by a pure factor.
+    """
+
+    name = models.CharField(max_length=50, unique=True)
+    dimension = models.CharField(max_length=50)
+    conversion_factor = models.DecimalField(max_digits=28, decimal_places=12)
+
+    objects = UnitDefinitionQuerySet.as_manager()
+
+    class Meta:
+        db_table = "unit_definitions"
+        constraints = [
+            models.CheckConstraint(condition=models.Q(conversion_factor__gt=0), name="unit_factor_positive"),
+        ]
+
+    def clean(self):
+        super().clean()
+        if self.conversion_factor is not None and self.conversion_factor <= Decimal("0"):
+            raise ValidationError({"conversion_factor": "Conversion factor must be greater than 0."})
+
+    def save(self, *args, **kwargs):
+        if not self._state.adding:
+            raise UnitDefinitionImmutableError("UnitDefinition rows cannot be updated.")
+        kwargs["force_insert"] = True
+        kwargs["force_update"] = False
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise UnitDefinitionImmutableError("UnitDefinition rows cannot be deleted.")
+
+    def __str__(self):
+        return self.name
+
+
+class ProcessMetric(TimeStampedModel):
+    workstation = models.ForeignKey(Workstation, on_delete=models.PROTECT, related_name="process_metrics")
+    name = models.CharField(max_length=200)
+    unit = models.ForeignKey(UnitDefinition, on_delete=models.PROTECT, related_name="process_metrics")
+    lower_spec_limit = models.DecimalField(max_digits=28, decimal_places=12)
+    upper_spec_limit = models.DecimalField(max_digits=28, decimal_places=12)
+
+    class Meta:
+        db_table = "process_metrics"
+        constraints = [
+            models.UniqueConstraint(fields=["workstation", "name"], name="unique_process_metric_per_workstation"),
+            models.CheckConstraint(
+                condition=models.Q(lower_spec_limit__lt=models.F("upper_spec_limit")),
+                name="process_metric_lower_lt_upper",
+            ),
+        ]
+
+    @property
+    def site(self):
+        """The Site reached through the workstation; used for authorization."""
+        return self.workstation.site
+
+    def clean(self):
+        super().clean()
+        if (
+            self.lower_spec_limit is not None
+            and self.upper_spec_limit is not None
+            and self.lower_spec_limit >= self.upper_spec_limit
+        ):
+            raise ValidationError(
+                {"lower_spec_limit": "Lower specification limit must be less than the upper specification limit."}
+            )
+
+    def __str__(self):
+        return self.name
