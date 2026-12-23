@@ -55,7 +55,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/config/settings.py`, `backend/config/settings_test.py`, `backend/config/common/tests/**`, `.env.example`
   - _Requirements: 1.9, 10.6, 10.8_
 
-- [ ] 4. Checkpoint
+- [x] 4. Checkpoint
   - Run `python manage.py check`, `python manage.py makemigrations --check --dry-run` and `python -m pytest -q`; ask the user if anything is unclear before continuing
 
 - [x] 5. Accounts: User and Role models
@@ -98,7 +98,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/apps/audit_logs/**`, `backend/config/settings*.py`
   - _Requirements: 7.4, 7.5, 7.6_
 
-- [ ] 9. Authentication and user endpoints
+- [x] 9. Authentication and user endpoints
 - [x] 9.1 Implement login, refresh and logout
   - Add the simplejwt blacklist app (ADR-002); list its two tables in `05-data-model.md` (R-06)
   - `POST /auth/login/` by email and password, with the `login` throttle; identical 401 `invalid_credentials` body for unknown email, wrong password, inactive account and a disabled local IdP
@@ -113,7 +113,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - **Validates: Requirements 1.2, 1.3, 7.2**
   - Files: `backend/apps/accounts/tests/**`
 
-- [ ] 9.3 Write property test for Production login rejection
+- [x] 9.3 Write property test for Production login rejection
   - **Property 13: Production rejects every local login**
   - **Validates: Requirements 1.8**
   - Files: `backend/apps/accounts/tests/**`
@@ -139,7 +139,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
 - [x] 11. Checkpoint
   - Run the backend verification commands; ask the user if anything is unclear before continuing
 
-- [ ] 12. Production lines and workstations
+- [x] 12. Production lines and workstations
 - [x] 12.1 Create the ProductionLine and Workstation models
   - `ProductionLine` (site, department, name, status) with department/site match in `clean()`; `Workstation` (production_line, name, sequence, status) with positive `sequence` unique per line; `on_delete=PROTECT`
   - Files: `backend/apps/production/**`, `backend/config/settings*.py`
@@ -157,42 +157,42 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/apps/production/**`, `backend/config/urls.py`
   - _Requirements: 3.2, 3.3, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 5.1, 5.2, 5.3, 5.4_
 
-- [ ] 12.4 Write property test for cross-site access
+- [x] 12.4 Write property test for cross-site access
   - **Property 2: Cross-site access is forbidden, not empty**
   - **Validates: Requirements 3.2, 3.3**
   - Files: `backend/apps/production/tests/**`
 
-- [ ] 12.5 Write property test for list scoping
+- [x] 12.5 Write property test for list scoping
   - **Property 3: List results stay inside the caller's scope**
   - **Validates: Requirements 2.3, 4.4, 5.4**
   - Files: `backend/apps/production/tests/**`, `backend/apps/accounts/tests/**`
 
-- [ ] 12.6 Write property test for per-site roles
+- [x] 12.6 Write property test for per-site roles
   - **Property 4: The role at the resource's site decides**
   - **Validates: Requirements 3.5, 4.1, 4.2, 5.1**
   - Files: `backend/apps/production/tests/**`
 
-- [ ] 12.7 Write property test for idempotent creates
+- [x] 12.7 Write property test for idempotent creates
   - **Property 5: Idempotent creates**
   - **Validates: Requirements 4.6**
   - Files: `backend/apps/production/tests/**`
 
-- [ ] 12.8 Write property test for hierarchy invariants
+- [x] 12.8 Write property test for hierarchy invariants
   - **Property 6: Hierarchy invariants hold**
   - **Validates: Requirements 4.3, 5.2, 5.3**
   - Files: `backend/apps/production/tests/**`
 
-- [ ] 12.9 Write property test for protected deletion
+- [x] 12.9 Write property test for protected deletion
   - **Property 7: Protected deletion reports its blockers**
   - **Validates: Requirements 5.5**
   - Files: `backend/apps/production/tests/**`
 
-- [ ] 12.10 Write property test for keys and timestamps
+- [x] 12.10 Write property test for keys and timestamps
   - **Property 8: Stored records have UUID keys and UTC timestamps**
   - **Validates: Requirements 4.1, 6.3, 6.4, 7.4**
   - Files: `backend/apps/production/tests/**`
 
-- [ ] 12.11 Write property test for the audit log
+- [x] 12.11 Write property test for the audit log
   - **Property 9: Audit log is append-only and complete**
   - **Validates: Requirements 7.3, 7.5**
   - Files: `backend/apps/production/tests/**`

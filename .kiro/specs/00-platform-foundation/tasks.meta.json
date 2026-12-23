@@ -15,6 +15,27 @@
     "10.2 Write property test for the site list": {
       "status": "passed",
       "lastRunTimestamp": 1797985812772
+    },
+    "12.4 Write property test for cross-site access": {
+      "status": "passed",
+      "lastRunTimestamp": 1797991985259
+    },
+    "12.7 Write property test for idempotent creates": {
+      "status": "failed",
+      "failingExample": "endpoint='/api/v1/production/lines/', key='0', repeats=[{'ref': 'unknown_uuid', ...}] -> repeat body {'site': <random uuid>, 'department': <random uuid>} returned 403 permission_denied instead of replaying the first 201",
+      "lastRunTimestamp": 1797992720359
+    },
+    "12.9 Write property test for protected deletion": {
+      "status": "passed",
+      "lastRunTimestamp": 1797993688847
+    },
+    "12.10 Write property test for keys and timestamps": {
+      "status": "passed",
+      "lastRunTimestamp": 1797994218622
+    },
+    "12.11 Write property test for the audit log": {
+      "status": "passed",
+      "lastRunTimestamp": 1797994456346
     }
   },
   "executionHistory": {
@@ -90,6 +111,11 @@
         "executionId": "4c7e58d5-91c9-4792-9e83-8de27958d78a",
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1797974038030
+      },
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797991853416
       }
     ],
     "5.1 Create the custom User model and Role model": [
@@ -224,6 +250,11 @@
         "executionId": "30e2799a-06e7-4988-9423-d78d2a81f793",
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1797981901770
+      },
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797991855623
       }
     ],
     "9.4 Implement user and role endpoints": [
@@ -315,6 +346,116 @@
         "executionId": "db756301-991d-419b-bdb6-e9899416c4c8",
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1797990599239
+      }
+    ],
+    "9. Authentication and user endpoints": [
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797991855834
+      }
+    ],
+    "12.4 Write property test for cross-site access": [
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797991883581
+      },
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797991995713
+      }
+    ],
+    "12.5 Write property test for list scoping": [
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797992026341
+      },
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797992225677
+      }
+    ],
+    "12.6 Write property test for per-site roles": [
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797992252672
+      },
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797992509828
+      }
+    ],
+    "12.7 Write property test for idempotent creates": [
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797992553698
+      },
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797993170099
+      }
+    ],
+    "12.8 Write property test for hierarchy invariants": [
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797993196674
+      },
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797993400116
+      }
+    ],
+    "12.9 Write property test for protected deletion": [
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797993424076
+      },
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797993696988
+      }
+    ],
+    "12.10 Write property test for keys and timestamps": [
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797993725106
+      },
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797994242976
+      }
+    ],
+    "12.11 Write property test for the audit log": [
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797994268450
+      },
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797994466454
+      }
+    ],
+    "12. Production lines and workstations": [
+      {
+        "executionId": "41745f35-27cd-4ce3-9686-a5cc89d7d015",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797994466773
       }
     ]
   }

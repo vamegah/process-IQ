@@ -6,7 +6,7 @@ from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated
 
 from apps.accounts.permissions import HasSiteRole, filter_to_accessible_sites
-from config.common.idempotency import IDEMPOTENCY_HEADER, IdempotentCreateMixin
+from config.common.idempotency import IDEMPOTENCY_HEADER, IdempotentCreateMixin, stored_response
 
 from .models import ProductionLine, Workstation
 from .serializers import ProductionLineSerializer, WorkstationSerializer
@@ -61,12 +61,18 @@ class ProductionLineListCreateView(_SiteScopedListCreateView):
     def get_site_for_create(self, request):
         """Site named in the body (POST only), checked by HasSiteRole.
 
-        A missing or malformed `site` raises a 400 here, because HasSiteRole would otherwise
+        On a repeat whose Idempotency-Key has a stored response, the body is not parsed and the
+        site of the original response is returned, so HasSiteRole checks the current user's access
+        and role at the original site and create() can replay.
+        Otherwise a missing or malformed `site` raises a 400 here, because HasSiteRole would
         deny the request (403) when no site can be resolved. An unknown site id is returned
         as is and is denied with 403, the same as an inaccessible site.
         """
         if request.method != "POST":
             return None
+        stored = stored_response(request)
+        if stored is not None:
+            return stored["data"]["site_id"]
         return _required_uuid(request, "site")
 
     @extend_schema(parameters=[SITE_ID_PARAMETER], responses={200: ProductionLineSerializer(many=True)})
@@ -95,11 +101,17 @@ class WorkstationListCreateView(_SiteScopedListCreateView):
     def get_site_for_create(self, request):
         """Site of the production line named in the body (POST only), checked by HasSiteRole.
 
-        A missing, malformed or unknown `production_line` raises a 400 with that field key
+        On a repeat whose Idempotency-Key has a stored response, the body is not parsed and the
+        `site_id` of the original response is returned, so HasSiteRole checks the current user's
+        access and role at the original site and create() can replay.
+        Otherwise a missing, malformed or unknown `production_line` raises a 400 with that field key
         (Requirement 5.2) instead of the 403 HasSiteRole gives when no site can be resolved.
         """
         if request.method != "POST":
             return None
+        stored = stored_response(request)
+        if stored is not None:
+            return stored["data"]["site_id"]
         line_id = _required_uuid(request, "production_line")
         site_id = ProductionLine.objects.filter(pk=line_id).values_list("site_id", flat=True).first()
         if site_id is None:
