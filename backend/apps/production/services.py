@@ -1,4 +1,4 @@
-"""Production services: validate invariants, write the change and its AuditLog row in one transaction."""
+﻿"""Production services: validate invariants, write the change and its AuditLog row in one transaction."""
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import IntegrityError, transaction
@@ -7,7 +7,7 @@ from rest_framework import exceptions, status
 
 from apps.audit_logs.services import record_event
 
-from .models import ProductionLine, Workstation
+from .models import Product, ProductFamily, ProductionLine, ProductionOrder, Workstation
 
 PROTECTED_MESSAGE = "This record cannot be deleted because other records depend on it."
 
@@ -118,6 +118,27 @@ def create_workstation(
 
 def update_workstation(actor, workstation, **changes):
     return _update(actor, workstation, changes, WORKSTATION_UPDATABLE, "workstation", WORKSTATION_UPDATABLE)
+
+
+def create_product_family(actor, *, organization, name):
+    family = ProductFamily(organization=organization, name=name)
+    return _create(actor, family, "product_family", ("organization", "name"))
+
+
+def create_product(
+    actor, *, organization, code, name, revision, family=None, status=Product._meta.get_field("status").default
+):
+    product = Product(organization=organization, family=family, code=code, name=name, revision=revision, status=status)
+    return _create(actor, product, "product", ("organization", "family", "code", "name", "revision", "status"))
+
+
+def create_production_order(actor, *, site, product, production_line, order_number, quantity):
+    order = ProductionOrder(
+        site=site, product=product, production_line=production_line, order_number=order_number, quantity=quantity
+    )
+    return _create(
+        actor, order, "production_order", ("site", "product", "production_line", "order_number", "quantity")
+    )
 
 
 def delete_production_line(actor, line):
