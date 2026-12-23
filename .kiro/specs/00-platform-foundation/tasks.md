@@ -249,7 +249,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - **Validates: Requirements 8.5**
   - Files: `frontend/src/components/common/**`, `frontend/tests/**`
 
-- [ ] 18. Dashboard route
+- [x] 18. Dashboard route
   - `src/app/dashboard/`: selected site and eight KPI tiles (First Pass Yield, Open Defects, OEE, Active Improvements, Capacity Utilization, Demand Forecast, Capacity Gap, Remaining Capacity); demo values in one file marked `// DEMO_DATA`, each tile labeled; loading, error and no-site empty states
   - Example tests `test_dashboard_loading_state`, `test_dashboard_eight_tiles`, `test_dashboard_illustrative_label`
   - Files: `frontend/src/app/dashboard/**`, `frontend/tests/**`
