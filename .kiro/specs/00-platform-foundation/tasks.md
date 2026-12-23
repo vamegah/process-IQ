@@ -151,7 +151,7 @@ This plan builds spec 00 (platform foundation) from `design.md` under ERD v1.0 (
   - Files: `backend/apps/production/**`
   - _Requirements: 5.5, 7.3_
 
-- [ ] 12.3 Implement the line and workstation endpoints
+- [x] 12.3 Implement the line and workstation endpoints
   - `GET, POST /production/lines/` and `GET, POST /production/workstations/` with `HasSiteRole` (POST requires Manufacturing Engineer or Administrator at the site), idempotency, pagination, filtering and sorting; workstations ordered by `sequence`
   - Example tests `test_production_line_create`, `test_department_site_mismatch`, `test_workstation_sequence_required`, `test_site_scoping_403`
   - Files: `backend/apps/production/**`, `backend/config/urls.py`
