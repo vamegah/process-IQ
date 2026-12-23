@@ -32,7 +32,7 @@ This plan builds spec 01 (manufacturing data) from `design.md` under ERD v1.0 (A
   - Files: `backend/apps/production/ingestion/**`, `backend/apps/production/tests/**`
   - _Requirements: 2.4, 2.5, 2.6_
 
-- [ ] 2. Checkpoint - Ensure all tests pass
+- [x] 2. Checkpoint - Ensure all tests pass
   - Run `python manage.py check`, `python manage.py makemigrations --check --dry-run` and `python -m pytest -q`; ask the user if anything is unclear before continuing
 
 - [ ] 3. Products, Product_Families and Production_Orders
