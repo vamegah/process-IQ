@@ -42,7 +42,7 @@ This plan builds spec 01 (manufacturing data) from `design.md` under ERD v1.0 (A
   - Files: `backend/apps/production/models.py`, `backend/apps/production/services.py`, `backend/apps/production/migrations/**`, `backend/apps/production/tests/**`
   - _Requirements: 1.1, 1.2, 1.3_
 
-- [ ] 3.2 Implement the catalog endpoints
+- [x] 3.2 Implement the catalog endpoints
   - `apps/production/permissions.py`: `HasOrganizationRole` (Organizations of the caller's Accessible_Sites; 403 for any other Organization)
   - `GET, POST /production/products/` and `/production/product-families/`; `GET, POST /production/orders/` with `HasSiteRole` (Site from the ProductionLine named in the body), idempotency, pagination, filtering and sorting
   - Example tests `test_product_create`, `test_order_list_scoped`
