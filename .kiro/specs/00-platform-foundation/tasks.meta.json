@@ -11,6 +11,10 @@
     "9.3 Write property test for Production login rejection": {
       "status": "passed",
       "lastRunTimestamp": 1797981866705
+    },
+    "10.2 Write property test for the site list": {
+      "status": "passed",
+      "lastRunTimestamp": 1797985812772
     }
   },
   "executionHistory": {
@@ -244,6 +248,25 @@
         "executionId": "182ce632-926c-4f3c-919c-0e7fb40b4ab3",
         "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
         "timestamp": 1797985351050
+      }
+    ],
+    "10.2 Write property test for the site list": [
+      {
+        "executionId": "0755e3e8-0137-46d7-a1f0-438f77deccbf",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797985666335
+      },
+      {
+        "executionId": "0755e3e8-0137-46d7-a1f0-438f77deccbf",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797985822376
+      }
+    ],
+    "10. Site list endpoint": [
+      {
+        "executionId": "0755e3e8-0137-46d7-a1f0-438f77deccbf",
+        "chatSessionId": "sess_5b4b269a-c813-4211-af9b-2453b67c6392",
+        "timestamp": 1797985822547
       }
     ]
   }
